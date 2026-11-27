@@ -478,6 +478,13 @@ figure{margin:0}
 .tchip{border:1px solid var(--line-light);color:var(--marfim)}
 .tchip:hover{background:var(--marfim);color:var(--grafite);border-color:var(--marfim)}
 
+.filmbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:var(--marfim)}
+.filmbox[open]{display:grid;place-items:center;animation:lbIn .4s var(--ease)}
+.filmbox::backdrop{background:#000}
+.filmbox__video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.filmbox__close{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.3);color:#fff}
+.filmbox__close span{position:absolute;left:14px;right:14px;top:50%;height:1.5px;background:currentColor;transform:rotate(45deg)}
+.filmbox__close span+span{transform:rotate(-45deg)}
 .tourbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#2b221a;color:var(--marfim)}
 .tourbox[open]{display:grid;grid-template-rows:auto 1fr;animation:lbIn .5s var(--ease)}
 .tourbox::backdrop{background:rgba(18,20,15,.9)}

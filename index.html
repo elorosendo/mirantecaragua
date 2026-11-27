@@ -108,7 +108,7 @@
       <p class="hero__lede">A vida que você imagina começa aqui.</p>
       <div class="hero__ctas">
         <a class="btn btn--light" href="#casa">Conheça a casa <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="btn btn--ghost-light" href="#filme"><svg aria-hidden="true"><use href="#play"/></svg> Assista ao filme</a>
+        <a class="btn btn--ghost-light js-open-film" href="#filme"><svg aria-hidden="true"><use href="#play"/></svg> Assista ao filme</a>
       </div>
       <a class="hero__photos js-hero-photos" href="#galeria">Ver todas as fotos <span class="js-photo-count"></span></a>
     </div>
@@ -439,6 +439,12 @@
   <svg aria-hidden="true"><use href="#wa"/></svg>
   <span>Conversar pelo WhatsApp</span>
 </a>
+
+<!-- Filme em tela cheia -->
+<dialog class="filmbox" aria-label="Filme da residência">
+  <button class="filmbox__close" type="button" aria-label="Fechar o filme"><span></span><span></span></button>
+  <video class="filmbox__video" controls playsinline preload="none"></video>
+</dialog>
 
 <!-- Visita 360 em tela cheia -->
 <dialog class="tourbox" aria-label="Visita 360°">

@@ -356,6 +356,38 @@
     onScroll();
   });
 
+  /* ---------- filme em tela cheia ---------- */
+  const filmbox = $(".filmbox"), fvideo = $(".filmbox__video");
+  function openFilm(posterKey) {
+    if (!fvideo.src) {
+      fvideo.src = S.film.src;
+      if (posterKey) fvideo.poster = `${S.images[posterKey].base}-1600.webp`;
+    }
+    filmbox.showModal();
+    document.body.classList.add("is-locked");
+    onScroll();
+    fvideo.play().catch(() => {});
+    // tela cheia nativa onde o navegador permite; no iPhone o próprio diálogo já ocupa a tela
+    const fs = filmbox.requestFullscreen || filmbox.webkitRequestFullscreen;
+    if (fs) { try { const r = fs.call(filmbox); if (r && r.catch) r.catch(() => {}); } catch (e) { /* sem permissão */ } }
+    fvideo.focus({ preventScroll: true });
+  }
+  function closeFilm() { if (filmbox.open) filmbox.close(); }
+  $(".filmbox__close").addEventListener("click", closeFilm);
+  filmbox.addEventListener("close", () => {
+    fvideo.pause();
+    const fe = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fe) (document.exitFullscreen || document.webkitExitFullscreen).call(document).catch?.(() => {});
+    document.body.classList.remove("is-locked");
+    onScroll();
+  });
+  // saiu da tela cheia nativa (Esc, gesto): fecha o player junto
+  ["fullscreenchange", "webkitfullscreenchange"].forEach((ev) => document.addEventListener(ev, () => {
+    if (!(document.fullscreenElement || document.webkitFullscreenElement) && filmbox.open && filmbox.dataset.fs) closeFilm();
+    filmbox.dataset.fs = (document.fullscreenElement || document.webkitFullscreenElement) ? "1" : "";
+  }));
+  fvideo.addEventListener("ended", closeFilm);
+
   /* ---------- filme ---------- */
   function renderFilm() {
     const box = $(".js-film");
@@ -369,14 +401,9 @@
       p.setAttribute("aria-label", "Reproduzir o filme da residência");
       if (posterKey) p.append(img(posterKey, { sizes: S.film.portrait ? "(min-width:900px) 50vh, 100vw" : "100vw" }));
       p.insertAdjacentHTML("beforeend", `<span class="film__play"><svg aria-hidden="true"><use href="#play"/></svg></span>`);
-      p.addEventListener("click", () => {
-        const v = document.createElement("video");
-        v.src = S.film.src; v.controls = true; v.playsInline = true; v.preload = "metadata";
-        if (posterKey) v.poster = `${S.images[posterKey].base}-1600.webp`;
-        box.replaceChildren(v);
-        v.play().catch(() => {});
-        v.focus();
-      });
+      p.addEventListener("click", () => openFilm(posterKey));
+      // o botão "Assista ao filme" do topo também abre o player em tela cheia
+      $$(".js-open-film").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openFilm(posterKey); }));
       box.append(p);
       meta.textContent = `Filme da residência · ${S.film.duration} · som e reprodução iniciados por você.`;
       return;
@@ -630,7 +657,7 @@
 
     if (dock && !dock.hidden) {
       const c = $("#contato").getBoundingClientRect();
-      const show = y > vh * 0.85 && c.top > vh * 0.9 && !root.classList.contains("menu-open") && !lb.open && !tourbox.open;
+      const show = y > vh * 0.85 && c.top > vh * 0.9 && !root.classList.contains("menu-open") && !lb.open && !tourbox.open && !filmbox.open;
       dock.classList.toggle("is-on", show);
     }
   }
