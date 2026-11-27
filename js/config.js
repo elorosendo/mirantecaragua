@@ -105,11 +105,18 @@ window.SITE = {
   ],
 
   /* ---------- Plantas ---------- */
+  /* src: versão para a página (1000 px de largura); zoom: versão para ampliar (2000 px).
+     Planta vazia = não aparece. Com duas ou mais, surge o seletor. */
   plans: [
-    { id: "cotada",    label: "Cotada",     src: "", alt: "Planta baixa cotada, sem móveis" },     // ex.: "assets/plantas/p01-cotada.webp"
-    { id: "mobiliada", label: "Mobiliada",  src: "", alt: "Planta baixa mobiliada e cotada" },     // ex.: "assets/plantas/p02-mobiliada.webp"
+    {
+      id: "cotada", label: "Cotada",
+      src: "assets/plantas/planta-cotada-1000.webp",
+      zoom: "assets/plantas/planta-cotada-2000.webp",
+      alt: "Planta baixa cotada da residência térrea em terreno de 6,00 × 31,10 m: da rua para os fundos, estacionamento descoberto, sala de estar, cozinha, banheiro social e lavanderia externa, quarto 3, quarto 2, banheiro da suíte, suíte e quintal; corredor interno de 0,90 m e passagem lateral externa de 1,95 m.",
+    },
+    { id: "mobiliada", label: "Mobiliada", src: "", zoom: "", alt: "Planta baixa mobiliada e cotada" }, // ex.: "assets/plantas/planta-mobiliada-1000.webp"
   ],
-  planDownload: "",          // ex.: "assets/plantas/planta-cotada.pdf"
+  planDownload: "assets/plantas/planta-baixa-cotada.pdf",
 
   /* ---------- Localização ----------
      Preencher SOMENTE após confirmação. Campos vazios = ocultos. */

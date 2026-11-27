@@ -318,10 +318,14 @@
     const ok = await Promise.all(S.plans.map((p) => probe(p.src)));
     const plans = S.plans.filter((_, i) => ok[i]);
 
-    if (S.planDownload) { const a = $(".js-plan-dl"); a.href = S.planDownload; a.hidden = false; }
+    if (S.planDownload) {
+      const a = $(".js-plan-dl");
+      a.href = S.planDownload; a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
+    }
 
     if (!plans.length) {
       tog.remove();
+      stage.classList.add("is-empty");
       stage.disabled = true;
       stage.removeAttribute("aria-label");
       stage.innerHTML = `<div class="plan__empty"><div><svg class="mark mark--lg" viewBox="0 0 48 64" aria-hidden="true"><use href="#mark"/></svg><p>Planta oficial em atualização</p><p>A versão cotada será publicada aqui assim que validada.</p></div></div>`;
@@ -331,7 +335,7 @@
     const im = new Image();
     im.decoding = "async"; im.loading = "lazy";
     stage.append(im);
-    stage.insertAdjacentHTML("beforeend", `<span class="zoom-hint">Toque para ampliar</span>`);
+    stage.insertAdjacentHTML("beforeend", `<span class="zoom-hint"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="1.8"/></svg>Ampliar</span>`);
     const set = (i) => {
       cur = i;
       im.src = plans[i].src; im.alt = plans[i].alt;
@@ -347,7 +351,7 @@
     } else tog.remove();
     set(0);
     stage.addEventListener("click", () =>
-      openLB(plans.map((p) => ({ src: p.src, alt: p.alt, cap: `Planta ${p.label.toLowerCase()}`, sub: "Toque na imagem para aproximar" })), cur, true)
+      openLB(plans.map((p) => ({ src: p.zoom || p.src, alt: p.alt, cap: `Planta ${p.label.toLowerCase()}`, sub: "Role para percorrer · toque para aproximar" })), cur, true)
     );
   }
 
@@ -551,6 +555,8 @@
   function showLB() {
     const s = slides[li];
     lbStage.classList.remove("is-zoom");
+    lbStage.scrollTop = 0;
+    lbStage.scrollLeft = 0;
     lbImg.style.opacity = 0;
     const n = new Image();
     n.onload = () => { lbImg.src = s.src; lbImg.alt = s.alt; lbImg.style.opacity = 1; };
@@ -580,7 +586,7 @@
   let tx = null, ty = 0;
   lbStage.addEventListener("touchstart", (e) => { if (e.touches.length === 1 && !lbStage.classList.contains("is-zoom")) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
   lbStage.addEventListener("touchend", (e) => {
-    if (tx === null) return;
+    if (tx === null || lb.classList.contains("lb--plan")) return; // na planta, o gesto vertical é rolagem
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
     else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) lb.close();
