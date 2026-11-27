@@ -47,7 +47,7 @@ window.SITE = {
     facadeDay:   { base: "assets/img/a01-fachada-dia",     alt: "Fachada frontal da casa ao entardecer, com a janela da sala, jardim, faixas de piso no estacionamento e a passagem lateral gramada" },
     living:      { base: "assets/img/a02-sala-cozinha",    alt: "Sala de estar vista do balcão da cozinha, com sofá, mesa de centro, rack de madeira e janela" },
     kitchen:     { base: "assets/img/a02-cozinha",         alt: "Cozinha com armários verde-oliva, geladeira, balcão com pia e banquetas; ao fundo, o corredor dos quartos" },
-    suite:       { base: "assets/img/a03-suite",           alt: "Suíte com cama de casal, armário e janela com luz natural",                              optional: true },
+    suite:       { base: "assets/img/a03-suite",           alt: "Suíte com cama de casal, criados-mudos, guarda-roupa verde-oliva e janela com cortina" },
     kids:        { base: "assets/img/a04-quarto-infantil", alt: "Segundo quarto ambientado como quarto infantil, com cama de solteiro, armário e escrivaninha" },
     flex:        { base: "assets/img/a05-quarto-flexivel", alt: "Terceiro quarto ambientado como home office e quarto de hóspedes" },
     suiteBath:   { base: "assets/img/a06-banheiro-suite",  alt: "Banheiro da suíte com bancada escura, box de vidro e janela" },
