@@ -274,7 +274,28 @@
         tourChips.push(n);
       });
       $(".js-tour-rooms").hidden = false;
-    } else nav.hidden = true;
+
+      // setas: na seção deslizam os botões; na tela cheia vão ao ambiente anterior/próximo
+      const strip = $(".js-tour-chips"), arrows = $(".js-chips-arrows");
+      const page = (d) => strip.scrollBy({ left: d * strip.clientWidth * 0.7, behavior: reduce ? "auto" : "smooth" });
+      $(".js-chips-prev").addEventListener("click", () => page(-1));
+      $(".js-chips-next").addEventListener("click", () => page(1));
+      const fit = () => { arrows.hidden = strip.scrollWidth <= strip.clientWidth + 2; };
+      fit(); window.addEventListener("resize", fit);
+      $$("img", strip).forEach((i) => i.addEventListener("load", fit));
+      scrollable(strip);
+      scrollable(nav);
+      const step = (d) => {
+        const i = tourChips.findIndex((c) => c.hasAttribute("aria-current"));
+        openTour(tours[(i + d + tours.length) % tours.length]);
+      };
+      $(".js-tour-prev").addEventListener("click", () => step(-1));
+      $(".js-tour-next").addEventListener("click", () => step(1));
+    } else {
+      nav.hidden = true;
+      $(".js-tour-prev").hidden = true;
+      $(".js-tour-next").hidden = true;
+    }
 
     $$(".js-open-tour").forEach((btn) => {
       const x = tours.find((t) => t.id === btn.dataset.tour);
@@ -284,6 +305,36 @@
     });
   }
   const tourbox = $(".tourbox"), tframe = $(".tourbox__frame");
+  // centraliza um botão dentro da sua faixa, sem mexer na rolagem da página
+  function centerIn(strip, el) {
+    const left = el.offsetLeft - strip.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2;
+    strip.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
+  }
+  // faixas com rolagem lateral: também respondem à rodinha do mouse e a arrastar
+  function scrollable(strip) {
+    strip.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const max = strip.scrollWidth - strip.clientWidth;
+      if (max <= 0) return;
+      const next = Math.min(max, Math.max(0, strip.scrollLeft + e.deltaY));
+      if (next === strip.scrollLeft) return;
+      e.preventDefault();
+      strip.scrollLeft = next;
+    }, { passive: false });
+    let down = false, sx = 0, sl = 0, moved = false;
+    strip.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      down = true; moved = false; sx = e.clientX; sl = strip.scrollLeft;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 5) moved = true;
+      if (moved) strip.scrollLeft = sl - dx;
+    });
+    window.addEventListener("pointerup", () => { down = false; });
+    strip.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  }
   function openTour(t) {
     tframe.title = `Visita 360° · ${t.room}`;
     tframe.src = t.src;
@@ -297,7 +348,7 @@
       onScroll();
     }
     const cur = tourChips.find((c) => c.hasAttribute("aria-current"));
-    if (cur) requestAnimationFrame(() => cur.scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" }));
+    if (cur) requestAnimationFrame(() => centerIn($(".js-tour-nav"), cur));
     tframe.addEventListener("load", () => {
       try {
         const w = tframe.contentWindow, d = w.document;

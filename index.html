@@ -183,7 +183,13 @@
     </div>
   </div>
   <div class="tour360__rooms js-tour-rooms" hidden>
-    <p class="wrap tour360__rooms-label">Escolha um ambiente</p>
+    <div class="wrap tour360__rooms-head">
+      <p class="tour360__rooms-label">Escolha um ambiente</p>
+      <div class="tour360__arrows js-chips-arrows">
+        <button class="round round--light js-chips-prev" type="button" aria-label="Ambientes anteriores"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#arrow"/></svg></button>
+        <button class="round round--light js-chips-next" type="button" aria-label="Mais ambientes"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
     <ul class="tour360__chips js-tour-chips" role="list" aria-label="Ambientes em 360°"></ul>
   </div>
   <div class="tour360__stage js-tour-stage"></div>
@@ -439,7 +445,9 @@
 <dialog class="tourbox" aria-label="Visita 360°">
   <div class="tourbox__top">
     <button class="tourbox__close" aria-label="Fechar visita 360°"><span></span><span></span></button>
+    <button class="tourbox__step js-tour-prev" type="button" aria-label="Ambiente anterior"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#arrow"/></svg></button>
     <nav class="tourbox__nav js-tour-nav" aria-label="Ambientes em 360°"></nav>
+    <button class="tourbox__step js-tour-next" type="button" aria-label="Próximo ambiente"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
   </div>
   <iframe class="tourbox__frame" title="Visita 360°" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>
 </dialog>

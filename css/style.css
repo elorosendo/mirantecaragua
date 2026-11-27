@@ -459,7 +459,10 @@ figure{margin:0}
 .tour-card__room{font-family:var(--serif);font-size:clamp(1.8rem,7vw,3rem);line-height:1;color:var(--marfim)}
 .tour-card__note{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:rgba(244,239,230,.75);text-align:right;max-width:46%}
 .tour360__rooms{margin-bottom:clamp(24px,5vw,40px);display:grid;gap:14px}
-.tour360__rooms-label{width:100%;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,239,230,.7)}
+.tour360__rooms-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tour360__arrows{display:flex;gap:8px}
+.tour360__arrows[hidden]{display:none}
+.tour360__rooms-label{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,239,230,.7)}
 .tour360__chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .tour360__chips::-webkit-scrollbar{display:none}
 .tour360__chips li{flex:none;scroll-snap-align:start}
@@ -475,7 +478,11 @@ figure{margin:0}
 .tourbox__close{flex:none;width:48px;height:48px;border-radius:50%;position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
 .tourbox__close span{position:absolute;left:14px;right:14px;top:50%;height:1.5px;background:currentColor;transform:rotate(45deg)}
 .tourbox__close span+span{transform:rotate(-45deg)}
-.tourbox__nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-right:8px;min-width:0;scroll-padding-inline:24px;-webkit-overflow-scrolling:touch}
+.tourbox__step{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--marfim);background:rgba(255,255,255,.08)}
+.tourbox__step svg{width:18px;height:18px}
+.tourbox__step:hover{background:rgba(255,255,255,.18)}
+.tourbox__step:last-child{margin-right:8px}
+.tourbox__nav{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;scroll-padding-inline:24px;-webkit-overflow-scrolling:touch}
 .tourbox__nav::-webkit-scrollbar{display:none}
 .tnav{background:rgba(255,255,255,.08);color:var(--marfim);min-height:44px;padding-right:16px;font-size:.85rem}
 .tnav img{width:36px;height:36px}
