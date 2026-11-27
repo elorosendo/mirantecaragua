@@ -475,7 +475,7 @@ figure{margin:0}
 .tour360__chips li{flex:none;scroll-snap-align:start}
 .tchip,.tnav{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:4px 18px 4px 4px;border-radius:999px;font-size:.9rem;font-weight:600;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
 .tchip img,.tnav img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
-.tchip{border:1px solid var(--line-light);color:var(--marfim)}
+.tchip{flex:0 0 auto;border:1px solid var(--line-light);color:var(--marfim)}
 .tchip:hover{background:var(--marfim);color:var(--grafite);border-color:var(--marfim)}
 
 .filmbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:var(--marfim)}
@@ -494,7 +494,7 @@ figure{margin:0}
 .tourbox__close span+span{transform:rotate(-45deg)}
 .tourbox__nav{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-right:8px;min-width:0;scroll-padding-inline:24px;-webkit-overflow-scrolling:touch}
 .tourbox__nav::-webkit-scrollbar{display:none}
-.tnav{background:rgba(255,255,255,.08);color:var(--marfim);min-height:44px;padding-right:16px;font-size:.85rem}
+.tnav{flex:0 0 auto;background:rgba(255,255,255,.08);color:var(--marfim);min-height:44px;padding-right:16px;font-size:.85rem}
 .tnav img{width:36px;height:36px}
 .tnav:hover{background:rgba(255,255,255,.16)}
 .tnav[aria-current]{background:var(--marfim);color:var(--grafite)}
