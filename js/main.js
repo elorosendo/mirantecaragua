@@ -147,7 +147,7 @@
     $$(".js-img[data-img]").forEach((fig) => {
       const k = fig.dataset.img;
       if (!avail.has(k)) return fig.remove();
-      const wide = fig.classList.contains("casa__feature") || fig.closest(".chapter--bleed");
+      const wide = fig.classList.contains("casa__feature") || fig.closest(".chapter--bleed");  // tela cheia ou quase
       fig.prepend(img(k, { sizes: wide ? "100vw" : "(min-width:900px) 60vw, 90vw" }));
     });
     $$(".js-img-el[data-img]").forEach((el) => {

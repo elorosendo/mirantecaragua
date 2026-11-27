@@ -45,8 +45,8 @@ window.SITE = {
      indicado em assets/img/. */
   images: {
     facadeDay:   { base: "assets/img/a01-fachada-dia",     alt: "Fachada frontal da casa ao entardecer, com a janela da sala, jardim, faixas de piso no estacionamento e a passagem lateral gramada" },
-    livingPreview: { base: "assets/img/a02-sala-cozinha-previa", alt: "Sala e cozinha integradas, com sofá, mesa de centro, bancada verde e banquetas" }, // versão reduzida (640 px) do A02 aprovado, usada só na miniatura
-    living:      { base: "assets/img/a02-sala-cozinha",    alt: "Sala e cozinha integradas, com sofá, mesa de centro e bancada",                         optional: true },
+    living:      { base: "assets/img/a02-sala-cozinha",    alt: "Sala de estar vista do balcão da cozinha, com sofá, mesa de centro, rack de madeira e janela" },
+    kitchen:     { base: "assets/img/a02-cozinha",         alt: "Cozinha com armários verde-oliva, geladeira, balcão com pia e banquetas; ao fundo, o corredor dos quartos" },
     suite:       { base: "assets/img/a03-suite",           alt: "Suíte com cama de casal, armário e janela com luz natural",                              optional: true },
     kids:        { base: "assets/img/a04-quarto-infantil", alt: "Segundo quarto ambientado como quarto infantil, com cama de solteiro, armário e escrivaninha" },
     flex:        { base: "assets/img/a05-quarto-flexivel", alt: "Terceiro quarto ambientado como home office e quarto de hóspedes" },
@@ -70,7 +70,8 @@ window.SITE = {
   /* ---------- Galeria (ordem = narrativa) ---------- */
   gallery: [
     { key: "facadeDay",  room: "Fachada",          note: "Chegar em casa" },
-    { key: "living",     room: "Sala e cozinha",   note: "Integradas, 6,70 m" },
+    { key: "living",     room: "Sala de estar",    note: "Integrada à cozinha" },
+    { key: "kitchen",    room: "Cozinha",          note: "Balcão com pia" },
     { key: "suite",      room: "Suíte",            note: "Descanso" },
     { key: "kids",       room: "Segundo quarto",   note: "Para crescer" },
     { key: "flex",       room: "Terceiro quarto",  note: "Trabalho e hóspedes" },
