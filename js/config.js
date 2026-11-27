@@ -93,7 +93,7 @@ window.SITE = {
     src: "assets/filme_final_leve.mp4",
     poster: "filmPoster",    // chave de imagem; se não existir usa o hero
     duration: "55 s",
-    portrait: true,          // vídeo vertical (898 × 1590): o quadro segue essa proporção
+    portrait: true,          // vídeo vertical (502 × 862): o quadro segue essa proporção
   },
 
   /* Clipes curtos (6 s) para momentos pontuais. Opcional. */

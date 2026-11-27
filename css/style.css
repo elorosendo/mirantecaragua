@@ -306,7 +306,7 @@ figure{margin:0}
 .film .ln:nth-child(2){padding-left:10vw}
 .film__frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:#11140e}
 .film__frame video{width:100%;height:100%;object-fit:cover;background:#000}
-.film__frame--portrait{aspect-ratio:898/1590}
+.film__frame--portrait{aspect-ratio:502/862}
 .film__frame--portrait video{object-fit:contain}
 .film__poster{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer}
 .film__poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
@@ -598,7 +598,7 @@ figure{margin:0}
   .casa__feature,.tour-card,.film__frame{--r:var(--r-img);border-radius:var(--r-img)}
   .film__frame{aspect-ratio:16/9;margin-inline:var(--gutter);max-width:calc(1680px - var(--gutter)*2)}
   @supports (margin-inline:max(0px)){.film__frame{margin-inline:max(var(--gutter),calc((100vw - 1680px)/2 + var(--gutter)))}}
-  .film__frame.film__frame--portrait{aspect-ratio:898/1590;height:min(86vh,980px);width:auto;max-width:none;margin-inline:auto}
+  .film__frame.film__frame--portrait{aspect-ratio:502/862;height:min(86vh,980px);width:auto;max-width:none;margin-inline:auto}
   .film__meta{text-align:center}
 
   .lot__head{grid-template-columns:auto 1fr;align-items:end;gap:40px}
