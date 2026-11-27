@@ -452,6 +452,15 @@
 
   /* ---------- contador ---------- */
   function initCount() {
+    // área construída oficial, quando informada, assume o destaque
+    const A = S.areas || {};
+    if (A.builtArea) {
+      const n = $(".js-area-num"), cap = $(".js-area-cap");
+      const f = (v) => Number(v).toFixed(2).replace(".", ",");
+      n.dataset.to = A.builtArea;
+      n.textContent = f(A.builtArea);
+      cap.innerHTML = `de área construída, num terreno de <b>6,00 × 31,10 m</b> (${f(A.lot)} m²). Da rua ao quintal:`;
+    }
     $$(".js-count").forEach((el) => {
       const to = parseFloat(el.dataset.to);
       const fmt = (v) => v.toFixed(2).replace(".", ",");

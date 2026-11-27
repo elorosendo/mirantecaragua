@@ -308,7 +308,7 @@ figure{margin:0}
 .plan{background:var(--areia);padding-block:var(--sec)}
 .lot{margin-bottom:clamp(64px,12vw,140px)}
 .lot__head{display:grid;gap:12px;margin-bottom:28px}
-.lot__dim{font-family:var(--serif);font-weight:300;font-size:clamp(6rem,30vw,16rem);line-height:.78;letter-spacing:-.05em;color:var(--oliva-deep);padding-bottom:.1em}
+.lot__dim{font-family:var(--serif);font-weight:300;font-size:clamp(5rem,24vw,15rem);white-space:nowrap;line-height:.78;letter-spacing:-.05em;color:var(--oliva-deep);padding-bottom:.1em}
 .lot__dim small{font-size:.28em;font-style:italic;letter-spacing:0}
 .lot__cap{max-width:34ch;color:var(--ink-soft)}
 .lot__bar{display:flex;height:clamp(120px,22vw,180px);gap:3px}

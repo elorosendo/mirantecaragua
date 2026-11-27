@@ -33,6 +33,7 @@ Tudo fica em `js/config.js`. **Campo vazio = elemento oculto.** O site nunca mos
 | Clipe do quintal | `clips.backyard` (MP4 curto, mudo) | vídeo em loop no fundo da seção "Ao ar livre" |
 | Plantas | `plans[].src` + `planDownload` | visualizador com alternância cotada/mobiliada e zoom |
 | Visitas 360° | `tours[]` (arquivo em `tours/` + poster) | seção "Visita 360°"; com 2 ou mais, aparece a lista de ambientes |
+| Área construída | `areas.builtArea` (m², ex.: `86.5`) | substitui a área do terreno no destaque da seção Arquitetura |
 | Localização | `location.confirmed: true` + campos | endereço, mapa e distâncias |
 
 ### Adicionar as imagens que faltam

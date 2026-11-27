@@ -120,6 +120,14 @@ window.SITE = {
 
   /* ---------- Localização ----------
      Preencher SOMENTE após confirmação. Campos vazios = ocultos. */
+  /* ---------- Áreas ----------
+     builtArea: área construída OFICIAL em m² (número, ex.: 86.5).
+     Enquanto vazia, a seção Arquitetura destaca a área do terreno. */
+  areas: {
+    builtArea: null,
+    lot: 186.6,          // 6,00 × 31,10 m
+  },
+
   location: {
     confirmed: false,
     neighborhood: "",        // ex.: "Estância Mirante"
