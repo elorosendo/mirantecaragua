@@ -216,7 +216,7 @@ function wall(o){
   if(op){if(op.z0>0)seg(p,q,0,op.z0);seg(p,q,op.z1,H);}else seg(p,q,0,H);
  }
 }
-var PLASTER='#dcc6a2',PLASTER2='#d6bf9a',COPING='#ecdfc4',WHITE='#f9f9f7',FR='#f2efe7';
+var PLASTER='#dcc6a2',PLASTER2='#d6bf9a',COPING='#ecdfc4',WHITE='#f9f9f7',FR='#17181a';
 
 /* ---- openings on the right wall of the house (x 3.875-4.05), per plan v3.1 ---- */
 var RW=[
@@ -244,16 +244,16 @@ function winRW(o){
   var s1a=a0+fb,s1b=m+0.03,s2a=m-0.03,s2b=a1-fb,fx0=3.975,fx1=4.0,t=0.032;
   function sash(p,q,xa,xb){box(xa,p,z0+fb,xb,q,z0+fb+t,FR,0);box(xa,p,z1-fb-t,xb,q,z1-fb,FR,0);box(xa,p,z0+fb,xb,p+t,z1-fb,FR,0);box(xa,q-t,z0+fb,xb,q,z1-fb,FR,0);}
   sash(s1a,s1b,3.96,3.985);sash(s2a,s2b,3.99,4.015);
-  box(3.9,s1a,z0+fb,3.96,s2b,z0+fb+0.012,'#d9d3c3',0);
-  box(4.015,m-0.035,(z0+z1)/2-0.1,4.025,m-0.02,(z0+z1)/2+0.1,'#9b988f',0); /* latch */
+  box(3.9,s1a,z0+fb,3.96,s2b,z0+fb+0.012,'#2a2b2e',0);
+  box(4.015,m-0.035,(z0+z1)/2-0.1,4.025,m-0.02,(z0+z1)/2+0.1,'#101113',0); /* latch */
  }else if(o.type==='awning'){
   box(3.95,a0+fb,z0+fb,3.97,a1-fb,z1-fb,'#e4eae6',7);
   var zm=(z0+z1)/2;
   box(3.96,a0+fb,zm-0.02,4.02,a1-fb,zm+0.02,FR,0);
   box(3.96,a0+fb,z0+fb,4.02,a1-fb,z0+fb+0.035,FR,0);box(3.96,a0+fb,z1-fb-0.035,4.02,a1-fb,z1-fb,FR,0);
   box(3.96,a0+fb,z0+fb,4.02,a0+fb+0.035,z1-fb,FR,0);box(3.96,a1-fb-0.035,z0+fb,4.02,a1-fb,z1-fb,FR,0);
-  box(4.02,m-0.01,z0+fb+0.02,4.034,m+0.01,zm-0.06,'#a9a69c',0); /* stay arm */
-  box(4.02,m-0.04,zm-0.09,4.036,m+0.04,zm-0.06,'#bdb9ae',0);
+  box(4.02,m-0.01,z0+fb+0.02,4.034,m+0.01,zm-0.06,'#101113',0); /* stay arm */
+  box(4.02,m-0.04,zm-0.09,4.036,m+0.04,zm-0.06,'#17181a',0);
  }
 }
 function doorD01(o){
@@ -268,12 +268,16 @@ function glazedDoorNiche(){
  /* D02: white aluminium glazed door, x 3.075-3.875, in street-side return of the niche (plane y=12.39, faces +y) */
  var a0=3.075,a1=3.875,y=12.39,h=2.1,f=0.05;
  box(a0,y-0.06,0,a0+f,y+0.01,h+f,FR,0);box(a1-f,y-0.06,0,a1,y+0.01,h+f,FR,0);box(a0,y-0.06,h,a1,y+0.01,h+f,FR,0);
- box(a0+f,y-0.03,0.0,a1-f,y-0.01,h,'#f1eee6',0);
+ box(a0+f,y-0.03,0.0,a1-f,y-0.01,h,'#222326',0);
  box(a0+f+0.05,y-0.012,0.55,a1-f-0.05,y-0.006,h-0.08,'#9fb2b6',5);
  box(a0+f,y-0.01,0.0,a1-f,y,0.16,FR,0);box(a0+f,y-0.01,0.52,a1-f,y,0.58,FR,0);box(a0+f,y-0.01,h-0.1,a1-f,y,h,FR,0);
  box(a0+f,y-0.01,0,a0+f+0.06,y,h,FR,0);box(a1-f-0.06,y-0.01,0,a1-f,y,h,FR,0);
  box(a0+f+0.04,y-0.006,0.95,a0+f+0.075,y+0.04,1.12,'#b5b2a8',0);
  box(a0-0.03,y,0,a1,y+0.04,0.01,'#9a98a0',3);
+ /* contas de vidro pretas */
+ var gx0=a0+f+0.06,gx1=a1-f-0.06,bw=0.012;
+ box(gx0,y-0.012,0.58,gx0+bw,y+0.005,h-0.1,FR,0);box(gx1-bw,y-0.012,0.58,gx1,y+0.005,h-0.1,FR,0);
+ box(gx0,y-0.012,0.58,gx1,y+0.005,0.58+bw,FR,0);box(gx0,y-0.012,h-0.1-bw,gx1,y+0.005,h-0.1,FR,0);
 }
 function plantBlob(x,y,z,s,rot){
  var g=['#4c7a3c','#5c8c46','#3f6e35','#68985a','#4f8240'];
@@ -525,7 +529,7 @@ window.addEventListener('keydown',function(e){
 /* approved photo comparison */
 function showPhoto(){var r=ROOMS[cur],list=PHOTOS[r.photo],p=list[Math.min(pidx,list.length-1)];
  document.getElementById('pimg').src=p.s;
- document.getElementById('pcap').textContent=p.l+' — referência de comparação; a vista 360° é um modelo 3D ilustrativo, não uma foto panorâmica.';
+ document.getElementById('pcap').textContent=p.l+' — referência de comparação; a vista 360° é um modelo 3D ilustrativo, não uma foto panorâmica. · Cor das esquadrias na foto anterior a esta revisão (referência histórica, não alterada)';
  var t=document.getElementById('ptabs');t.innerHTML='';
  if(list.length>1)list.forEach(function(q,i){var b=document.createElement('button');b.type='button';b.textContent=q.l;b.setAttribute('aria-pressed',i===pidx?'true':'false');b.addEventListener('click',function(){pidx=i;showPhoto();});t.appendChild(b);});
  document.getElementById('photo').classList.add('on');}
