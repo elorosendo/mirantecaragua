@@ -463,7 +463,7 @@
   function renderPlace() {
     const L = S.location, box = $(".js-place");
     if (!L.confirmed) {
-      box.innerHTML = `<p class="place__pending">Endereço, mapa e distâncias serão publicados assim que confirmados. Quer saber mais sobre a região agora? Fale com a gente.</p>`;
+      box.innerHTML = `<p class="place__pending">O endereço exato e as distâncias serão publicados assim que confirmados. Quer saber mais sobre a região? Fale com a gente.</p>`;
       return;
     }
     const frag = document.createDocumentFragment();
