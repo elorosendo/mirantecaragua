@@ -45,6 +45,7 @@ window.SITE = {
      indicado em assets/img/. */
   images: {
     facadeDay:   { base: "assets/img/a01-fachada-dia",     alt: "Fachada frontal da casa ao entardecer, com a janela da sala, jardim, faixas de piso no estacionamento e a passagem lateral gramada" },
+    livingPreview: { base: "assets/img/a02-sala-cozinha-previa", alt: "Sala e cozinha integradas, com sofá, mesa de centro, bancada verde e banquetas" }, // versão reduzida (640 px) do A02 aprovado, usada só na miniatura
     living:      { base: "assets/img/a02-sala-cozinha",    alt: "Sala e cozinha integradas, com sofá, mesa de centro e bancada",                         optional: true },
     suite:       { base: "assets/img/a03-suite",           alt: "Suíte com cama de casal, armário e janela com luz natural",                              optional: true },
     kids:        { base: "assets/img/a04-quarto-infantil", alt: "Segundo quarto ambientado como quarto infantil, com cama de solteiro, armário e escrivaninha" },

@@ -187,31 +187,23 @@
     $(".js-g-all").addEventListener("click", () => openLB(galleryItems.map(toSlide), 0));
   }
 
-  /* ---------- miniaturas nos números da casa ---------- */
+  /* ---------- miniaturas nos números da casa ----------
+     data-photos="a,b|c": lista de fotos; "b|c" usa a primeira disponível.
+     O círculo mostra a primeira foto; o toque abre todas em tela cheia. */
   function renderFactThumbs() {
     $$(".fact[data-photos]").forEach((li) => {
-      const keys = li.dataset.photos.split(",").map((k) => k.trim()).filter((k) => avail.has(k));
-      const tour = li.dataset.tour && (S.tours || []).find((t) => t.id === li.dataset.tour && t.src);
-      if (!keys.length && !tour) return;
+      const keys = li.dataset.photos.split(",")
+        .map((alt) => alt.split("|").map((k) => k.trim()).find((k) => avail.has(k)))
+        .filter(Boolean);
+      if (!keys.length) return;
+      li.classList.add("has-thumb");
       const b = document.createElement("button");
-      b.className = "thumbs";
-      const stack = document.createElement("span");
-      stack.className = "thumbs__stack";
-      const srcs = keys.length ? keys.slice(0, 3).map((k) => `${S.images[k].base}-800.webp`) : [`${tour.poster}-800.webp`];
-      srcs.forEach((src) => { const i = new Image(); i.src = src; i.alt = ""; i.loading = "lazy"; i.decoding = "async"; stack.append(i); });
-      const label = document.createElement("span");
-      label.className = "thumbs__label";
-      if (keys.length) {
-        label.textContent = keys.length === 1 ? "Ver foto" : `${keys.length} fotos`;
-        b.setAttribute("aria-label", `Ver ${keys.length === 1 ? "a foto" : `as ${keys.length} fotos`}: ${li.dataset.label}`);
-        b.addEventListener("click", () => openLB(keys.map((k) => toSlide({ key: k })), 0));
-      } else {
-        b.classList.add("thumbs--360");
-        label.textContent = "Visita 360°";
-        b.setAttribute("aria-label", `Entrar na visita 360° de ${tour.room}`);
-        b.addEventListener("click", () => openTour(tour));
-      }
-      b.append(stack, label);
+      b.className = "thumb";
+      b.setAttribute("aria-label", `Ver ${keys.length === 1 ? "a foto" : `as ${keys.length} fotos`}: ${li.dataset.label}`);
+      const i = new Image();
+      i.src = `${S.images[keys[0]].base}-800.webp`; i.alt = ""; i.loading = "lazy"; i.decoding = "async";
+      b.append(i);
+      b.addEventListener("click", () => openLB(keys.map((k) => toSlide({ key: k, room: roomOf(k) || li.dataset.label })), 0));
       li.append(b);
     });
   }
