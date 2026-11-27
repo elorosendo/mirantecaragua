@@ -209,10 +209,29 @@
     });
   }
 
-  /* ---------- visitas 360 ---------- */
+  /* ---------- visitas 360 ----------
+     A primeira visita fica em destaque; todas aparecem como botões logo
+     abaixo e numa barra no topo da tela cheia, para trocar de ambiente
+     sem fechar a visita. */
+  let tours = [], tourChips = [];
+  const tourChip = (t, cls) => {
+    const b = document.createElement("button");
+    b.className = cls;
+    b.type = "button";
+    if (t.poster) {
+      const i = new Image();
+      i.src = `${t.poster}-800.webp`; i.alt = ""; i.loading = "lazy"; i.decoding = "async";
+      b.append(i);
+    }
+    const sp = document.createElement("span");
+    sp.textContent = t.room;
+    b.append(sp);
+    b.addEventListener("click", () => openTour(t));
+    return b;
+  };
   function renderTours() {
     const sec = $("#visita-360");
-    const tours = (S.tours || []).filter((t) => t.src);
+    tours = (S.tours || []).filter((t) => t.src);
     if (!tours.length) {
       sec.remove();
       $$('a[href="#visita-360"]').forEach((a) => a.remove());
@@ -240,36 +259,56 @@
     card.addEventListener("click", () => openTour(t));
     $(".js-tour-stage").append(card);
 
+    // botões de ambiente na seção e na barra da tela cheia
+    const nav = $(".js-tour-nav");
     if (tours.length > 1) {
-      const list = $(".js-tour-list");
-      tours.forEach((x, i) => {
+      const list = $(".js-tour-chips");
+      tours.forEach((x) => {
         const li = document.createElement("li");
-        const b = document.createElement("button");
-        b.innerHTML = `<small>${pad(i + 1)}</small><span></span><svg aria-hidden="true"><use href="#arrow"/></svg>`;
-        b.querySelector("span").textContent = x.room;
+        const b = tourChip(x, "tchip");
         b.setAttribute("aria-label", `Entrar na visita 360° de ${x.room}`);
-        b.addEventListener("click", () => openTour(x));
         li.append(b);
         list.append(li);
+        const n = tourChip(x, "tnav");
+        nav.append(n);
+        tourChips.push(n);
       });
-      list.hidden = false;
-    }
+      $(".js-tour-rooms").hidden = false;
+    } else nav.hidden = true;
+
+    $$(".js-open-tour").forEach((btn) => {
+      const x = tours.find((t) => t.id === btn.dataset.tour);
+      if (!x) return;
+      btn.hidden = false;
+      btn.addEventListener("click", () => openTour(x));
+    });
   }
   const tourbox = $(".tourbox"), tframe = $(".tourbox__frame");
   function openTour(t) {
     tframe.title = `Visita 360° · ${t.room}`;
-    $(".tourbox__title").textContent = t.room;
     tframe.src = t.src;
-    tourbox.showModal();
-    document.body.classList.add("is-locked");
-    onScroll();
+    tourChips.forEach((c, i) => {
+      const on = tours[i] === t;
+      if (on) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current");
+    });
+    if (!tourbox.open) {
+      tourbox.showModal();
+      document.body.classList.add("is-locked");
+      onScroll();
+    }
+    const cur = tourChips.find((c) => c.hasAttribute("aria-current"));
+    if (cur) requestAnimationFrame(() => cur.scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" }));
     tframe.addEventListener("load", () => {
       try {
-        const w = tframe.contentWindow;
+        const w = tframe.contentWindow, d = w.document;
+        // a navegação entre ambientes é feita pela barra do site; esconde o seletor interno de um item só
+        const st = d.createElement("style");
+        st.textContent = "#rooms{display:none!important}";
+        d.head.append(st);
         w.focus();
-        // Esc dentro da visita: fecha o painel de referência primeiro, depois a visita
+        // Esc: fecha primeiro o painel aberto dentro da visita, depois a visita
         w.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && !w.document.querySelector("#ref.on")) tourbox.close();
+          if (e.key === "Escape" && !d.querySelector("#ref.on, #photo.on")) tourbox.close();
         }, true);
       } catch (e) { /* visita hospedada em outro domínio */ }
     }, { once: true });

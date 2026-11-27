@@ -110,7 +110,11 @@ window.SITE = {
       alt: "Vista 3D da cozinha integrada com bancada verde, banquetas e sala",
       note: "Demonstração ilustrativa · planta v3.1",
     },
-    // { id: "suite", room: "Suíte", src: "tours/suite.html", poster: "assets/img/tour-suite", alt: "...", note: "..." },
+    { id: "suite",           room: "Suíte",              src: "tours/suite.html",           poster: "assets/img/tour-suite",           alt: "Vista 3D da suíte com cama de casal, criados-mudos e guarda-roupa embutido",       note: "Demonstração ilustrativa · planta v3.1" },
+    { id: "banheiro-suite",  room: "Banheiro da suíte",  src: "tours/banheiro-suite.html",  poster: "assets/img/tour-banheiro-suite",  alt: "Vista 3D do banheiro da suíte com box de vidro, vaso e bancada",                    note: "Demonstração ilustrativa · planta v3.1" },
+    { id: "quarto-solteiro", room: "Quarto de solteiro", src: "tours/quarto-solteiro.html", poster: "assets/img/tour-quarto-solteiro", alt: "Vista 3D do quarto de solteiro com cama, guarda-roupa e mesa sob a janela",         note: "Demonstração ilustrativa · planta v3.1" },
+    { id: "lavanderia",      room: "Lavanderia",         src: "tours/lavanderia.html",      poster: "assets/img/tour-lavanderia",      alt: "Vista 3D da lavanderia externa aberta junto à passagem lateral",                     note: "Demonstração ilustrativa · planta v3.1" },
+    { id: "quintal",         room: "Quintal",            src: "tours/quintal.html",         poster: "assets/img/tour-quintal",         alt: "Vista 3D do quintal gramado com mesa e quatro cadeiras",                             note: "Demonstração ilustrativa · planta v3.1" },
   ],
 
   /* ---------- Plantas ---------- */

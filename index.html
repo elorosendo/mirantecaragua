@@ -158,14 +158,6 @@
       <li class="fact" data-reveal data-photos="facadeDay" data-label="Frente"><span class="fact__n fact__n--word">Garagem</span><span class="fact__l">descoberta, 6,00 × 5,40 m</span></li>
     </ol>
 
-    <div class="casa__pair">
-      <figure class="casa__feature reveal-img js-img" data-img="living">
-        <figcaption><span>Sala de estar</span><span class="tag-ill">Imagem ilustrativa</span></figcaption>
-      </figure>
-      <figure class="casa__kitchen reveal-img js-img" data-img="kitchen">
-        <figcaption><span>Cozinha</span><span class="tag-ill">Imagem ilustrativa</span></figcaption>
-      </figure>
-    </div>
   </div>
 
   <!-- Faixa de texto em movimento -->
@@ -194,7 +186,10 @@
     </div>
   </div>
   <div class="tour360__stage js-tour-stage"></div>
-  <ol class="wrap tour360__list js-tour-list" role="list" hidden></ol>
+  <div class="wrap tour360__rooms js-tour-rooms" hidden>
+    <p class="tour360__rooms-label">Escolha um ambiente</p>
+    <ul class="tour360__chips js-tour-chips" role="list"></ul>
+  </div>
 </section>
 
 <!-- ============ 04 AMBIENTES ============ -->
@@ -209,15 +204,23 @@
     </div>
   </div>
 
-  <!-- Capítulo: suíte (aparece quando A03 for enviada) -->
-  <article class="chapter chapter--right" data-requires="suite">
-    <figure class="chapter__img arch reveal-img js-img" data-img="suite"></figure>
-    <div class="chapter__txt wrap" data-reveal>
-      <p class="chapter__n">i.</p>
-      <h3 class="h3">A suíte</h3>
-      <p>Descanso com banheiro privativo, luz natural e o silêncio de quem chegou em casa.</p>
+  <!-- i. A suíte: bloco escuro com o quarto (A03, quando enviado) e o banheiro -->
+  <div class="baths suite" data-header="dark">
+    <div class="wrap baths__grid">
+      <div class="baths__txt" data-reveal>
+        <p class="chapter__n chapter__n--light">i.</p>
+        <h3 class="display display--sm">A suíte.<br><em>Descanso com banheiro só seu.</em></h3>
+        <p>Quarto principal de 3,70 × 3,20 m, com guarda-roupa embutido, e banheiro privativo de 2,65 × 1,45 m, com janela.</p>
+        <button class="btn btn--ghost-light js-open-tour" data-tour="suite" hidden>Ver a suíte em 360° <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <figure class="baths__img reveal-img js-img" data-img="suite" data-requires="suite">
+        <figcaption><span>Suíte</span><span class="tag-ill">Imagem ilustrativa</span></figcaption>
+      </figure>
+      <figure class="baths__img baths__img--2 reveal-img js-img" data-img="suiteBath">
+        <figcaption><span>Banheiro da suíte</span><span class="tag-ill">Imagem ilustrativa</span></figcaption>
+      </figure>
     </div>
-  </article>
+  </div>
 
   <article class="chapter chapter--bleed">
     <figure class="chapter__img reveal-img js-img" data-img="kids" data-parallax-img></figure>
@@ -239,22 +242,6 @@
     </div>
   </article>
 
-  <!-- Banhos: bloco escuro -->
-  <div class="baths" data-header="dark">
-    <div class="wrap baths__grid">
-      <div class="baths__txt" data-reveal>
-        <p class="eyebrow eyebrow--light">Dois banheiros</p>
-        <h3 class="display display--sm">Luz natural,<br><em>até no banho.</em></h3>
-        <p>A suíte tem banheiro próprio, com janela. O banheiro social, com ducha, fica para a família e as visitas.</p>
-      </div>
-      <figure class="baths__img reveal-img js-img" data-img="suiteBath">
-        <figcaption><span>Banheiro da suíte</span><span class="tag-ill">Imagem ilustrativa</span></figcaption>
-      </figure>
-      <figure class="baths__img baths__img--2 reveal-img js-img" data-img="socialBath" data-requires="socialBath">
-        <figcaption><span>Banheiro social</span></figcaption>
-      </figure>
-    </div>
-  </div>
 </section>
 
 <!-- ============ 05 EXTERIOR ============ -->
@@ -373,7 +360,6 @@
         <div><dt>Lavanderia aberta</dt><dd>recuo 1,15 × 2,45 m</dd></div>
         <div><dt>Estacionamento</dt><dd>6,00 × 5,40 m</dd></div>
         <div><dt>Portão</dt><dd>3,00 m</dd></div>
-        <p class="specs__note">Medidas em metros, conforme a planta baixa cotada atualizada; medidas internas indicadas como livres. Pé-direito provisório de 2,80 m. Paredes, aberturas e elementos fixos sujeitos à confirmação técnica e ao memorial descritivo. A planta prevalece sobre as imagens ilustrativas.</p>
       </dl>
     </div>
   </div>
@@ -456,7 +442,7 @@
 <dialog class="tourbox" aria-label="Visita 360°">
   <div class="tourbox__top">
     <button class="tourbox__close" aria-label="Fechar visita 360°"><span></span><span></span></button>
-    <p class="tourbox__title"></p>
+    <nav class="tourbox__nav js-tour-nav" aria-label="Ambientes em 360°"></nav>
   </div>
   <iframe class="tourbox__frame" title="Visita 360°" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>
 </dialog>
