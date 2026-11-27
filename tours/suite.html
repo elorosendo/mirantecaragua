@@ -348,7 +348,7 @@ function drawMap(){
  st.forEach(function(p){var cr=(ROOMS[cur].eye===p[0]),ex=X(p[0][0]),ey=Y(p[0][1]);
   mx.beginPath();mx.arc(ex,ey,fs(7),0,6.3);mx.fillStyle=cr?'#3d4528':'#efe4cf';mx.fill();mx.lineWidth=fs(1.6);mx.strokeStyle='#3d4528';mx.stroke();
   mx.font='700 '+fs(9)+'px Inter,system-ui,sans-serif';mx.fillStyle=cr?'#fbf7ec':'#3d4528';mx.textAlign='center';mx.textBaseline='middle';mx.fillText(p[1],ex,ey+fs(.5));});
- document.getElementById('mcap').textContent=big?'planta ilustrativa · v3.1 com correção do proprietário · fundo ↑':'planta · fundo ↑';
+ document.getElementById('mcap').textContent=big?'planta ilustrativa · fundo ↑':'planta · fundo ↑';
  document.getElementById('msub').textContent=big?'não é a planta original · toque p/ reduzir':'ilustrativa · toque p/ ampliar';
 }
 function toggleMap(){var b=mapEl.classList.toggle('big');mapEl.setAttribute('aria-expanded',b?'true':'false');document.body.classList.toggle('mapbig',b);drawMap();}
