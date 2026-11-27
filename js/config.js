@@ -88,6 +88,22 @@ window.SITE = {
     backyard: "",            // ex.: "assets/video/v02-quintal.mp4"
   },
 
+  /* ---------- Visitas 360° ----------
+     Cada visita é uma página HTML autocontida em /tours.
+     poster: base de imagem (<base>-800.webp e <base>-1600.webp).
+     A primeira da lista é a visita em destaque. Lista vazia = seção oculta. */
+  tours: [
+    {
+      id: "sala-cozinha",
+      room: "Sala e cozinha",
+      src: "tours/sala-cozinha.html",
+      poster: "assets/img/tour-sala-cozinha",
+      alt: "Vista 3D da cozinha integrada com bancada verde, banquetas e sala",
+      note: "Demonstração ilustrativa · planta v3.1",
+    },
+    // { id: "suite", room: "Suíte", src: "tours/suite.html", poster: "assets/img/tour-suite", alt: "...", note: "..." },
+  ],
+
   /* ---------- Plantas ---------- */
   plans: [
     { id: "cotada",    label: "Cotada",     src: "", alt: "Planta baixa cotada, sem móveis" },     // ex.: "assets/plantas/p01-cotada.webp"

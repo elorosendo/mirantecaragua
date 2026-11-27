@@ -49,6 +49,7 @@
     renderHero();
     renderFigures();
     renderGallery();
+    renderTours();
     renderFilm();
     renderPlans();
     renderPlace();
@@ -178,6 +179,78 @@
     const d = S.images[g.key];
     return { src: `${d.base}-1600.webp`, alt: d.alt, cap: g.room, sub: "Imagem ilustrativa" };
   };
+
+  /* ---------- visitas 360 ---------- */
+  function renderTours() {
+    const sec = $("#visita-360");
+    const tours = (S.tours || []).filter((t) => t.src);
+    if (!tours.length) {
+      sec.remove();
+      $$('a[href="#visita-360"]').forEach((a) => a.remove());
+      return;
+    }
+    const t = tours[0];
+    const card = document.createElement("button");
+    card.className = "tour-card";
+    card.setAttribute("aria-label", `Entrar na visita 360° de ${t.room}`);
+    if (t.poster) {
+      const i = new Image();
+      i.srcset = srcset(t.poster); i.sizes = "100vw"; i.src = `${t.poster}-1600.webp`;
+      i.alt = t.alt || ""; i.loading = "lazy"; i.decoding = "async";
+      card.append(i);
+    }
+    card.insertAdjacentHTML("beforeend", `
+      <span class="tour-badge" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 200 200"><defs><path id="ringp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+          <text font-family="Manrope, sans-serif" font-size="13" font-weight="600" letter-spacing="3.1" fill="currentColor"><textPath href="#ringp">ENTRAR · VISITA 360° · ARRASTE PARA OLHAR ·</textPath></text></svg>
+        <span class="core"><svg viewBox="0 0 24 24"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2.5"/></svg></span>
+      </span>
+      <span class="tour-card__cap"><span class="tour-card__room"></span><span class="tour-card__note"></span></span>`);
+    $(".tour-card__room", card).textContent = t.room;
+    $(".tour-card__note", card).textContent = t.note || "Demonstração ilustrativa";
+    card.addEventListener("click", () => openTour(t));
+    $(".js-tour-stage").append(card);
+
+    if (tours.length > 1) {
+      const list = $(".js-tour-list");
+      tours.forEach((x, i) => {
+        const li = document.createElement("li");
+        const b = document.createElement("button");
+        b.innerHTML = `<small>${pad(i + 1)}</small><span></span><svg aria-hidden="true"><use href="#arrow"/></svg>`;
+        b.querySelector("span").textContent = x.room;
+        b.setAttribute("aria-label", `Entrar na visita 360° de ${x.room}`);
+        b.addEventListener("click", () => openTour(x));
+        li.append(b);
+        list.append(li);
+      });
+      list.hidden = false;
+    }
+  }
+  const tourbox = $(".tourbox"), tframe = $(".tourbox__frame");
+  function openTour(t) {
+    tframe.title = `Visita 360° · ${t.room}`;
+    $(".tourbox__title").textContent = t.room;
+    tframe.src = t.src;
+    tourbox.showModal();
+    document.body.classList.add("is-locked");
+    onScroll();
+    tframe.addEventListener("load", () => {
+      try {
+        const w = tframe.contentWindow;
+        w.focus();
+        // Esc dentro da visita: fecha o painel de referência primeiro, depois a visita
+        w.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !w.document.querySelector("#ref.on")) tourbox.close();
+        }, true);
+      } catch (e) { /* visita hospedada em outro domínio */ }
+    }, { once: true });
+  }
+  $(".tourbox__close").addEventListener("click", () => tourbox.close());
+  tourbox.addEventListener("close", () => {
+    tframe.src = "about:blank"; // libera a GPU no celular
+    document.body.classList.remove("is-locked");
+    onScroll();
+  });
 
   /* ---------- filme ---------- */
   function renderFilm() {
@@ -345,6 +418,7 @@
       ...$$("[data-reveal]"),
       ...$$(".reveal-img"),
       ...$$(".lot"),
+      ...$$(".tour-card"),
       ...new Set($$(".ln").map((l) => l.parentElement).filter((p) => !p.closest(".hero"))),
     ];
     if (reduce || !("IntersectionObserver" in window)) return targets.forEach((t) => t.classList.add("is-in"));
@@ -438,7 +512,7 @@
 
     if (dock && !dock.hidden) {
       const c = $("#contato").getBoundingClientRect();
-      const show = y > vh * 0.85 && c.top > vh * 0.9 && !root.classList.contains("menu-open") && !lb.open;
+      const show = y > vh * 0.85 && c.top > vh * 0.9 && !root.classList.contains("menu-open") && !lb.open && !tourbox.open;
       dock.classList.toggle("is-on", show);
     }
   }

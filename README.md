@@ -9,6 +9,7 @@ js/config.js        ← configuração central: contatos, imagens, filme, planta
 js/main.js          renderização a partir da configuração, movimento e interações
 assets/img/         imagens em WebP (800 e 1600 px)
 assets/fonts/       Cormorant Garamond + Manrope (woff2)
+tours/              visitas 360° autocontidas (uma página HTML por ambiente)
 ```
 
 ## Rodar localmente
@@ -31,6 +32,7 @@ Tudo fica em `js/config.js`. **Campo vazio = elemento oculto.** O site nunca mos
 | Filme | `film.src` (MP4 1080p H.264) | troca a prévia em imagens pelo player sob demanda |
 | Clipe do quintal | `clips.backyard` (MP4 curto, mudo) | vídeo em loop no fundo da seção "Ao ar livre" |
 | Plantas | `plans[].src` + `planDownload` | visualizador com alternância cotada/mobiliada e zoom |
+| Visitas 360° | `tours[]` (arquivo em `tours/` + poster) | seção "Visita 360°"; com 2 ou mais, aparece a lista de ambientes |
 | Localização | `location.confirmed: true` + campos | endereço, mapa e distâncias |
 
 ### Adicionar as imagens que faltam

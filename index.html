@@ -58,6 +58,7 @@
   </a>
   <nav class="hdr__nav" aria-label="Principal">
     <a href="#casa">A casa</a>
+    <a href="#visita-360">360°</a>
     <a href="#ambientes">Ambientes</a>
     <a href="#planta">Planta</a>
     <a href="#localizacao">Localização</a>
@@ -72,11 +73,12 @@
 <div class="menu" id="menu" hidden>
   <nav class="menu__nav" aria-label="Menu">
     <a href="#casa"><small>01</small>A casa</a>
-    <a href="#ambientes"><small>02</small>Ambientes</a>
-    <a href="#exterior"><small>03</small>Ao ar livre</a>
-    <a href="#planta"><small>04</small>Planta</a>
-    <a href="#localizacao"><small>05</small>Localização</a>
-    <a href="#contato"><small>06</small>Contato</a>
+    <a href="#visita-360"><small>02</small>Visita 360°</a>
+    <a href="#ambientes"><small>03</small>Ambientes</a>
+    <a href="#exterior"><small>04</small>Ao ar livre</a>
+    <a href="#planta"><small>05</small>Planta</a>
+    <a href="#localizacao"><small>06</small>Localização</a>
+    <a href="#contato"><small>07</small>Contato</a>
   </nav>
   <div class="menu__foot">
     <a class="btn btn--light js-wa" data-msg="message" href="#" hidden>
@@ -168,11 +170,31 @@
   </div>
 </section>
 
+<!-- ============ 03b VISITA 360 ============ -->
+<section class="tour360" id="visita-360" data-header="dark" aria-labelledby="tour-title">
+  <div class="wrap">
+    <div class="tour360__head">
+      <p class="eyebrow eyebrow--light"><span class="idx">03</span> Convivência · Visita 360°</p>
+      <h2 class="display display--md" id="tour-title">
+        <span class="ln"><span>Onde os melhores</span></span>
+        <span class="ln"><span><em>momentos</em></span></span>
+        <span class="ln"><span>acontecem.</span></span>
+      </h2>
+    </div>
+    <div class="tour360__body">
+      <p class="tour360__lede" data-reveal>Sala e cozinha integradas em 6,70 m. Entre, gire o olhar e sinta a escala do espaço, construído a partir da planta.</p>
+      <p class="tour360__deg" aria-hidden="true">360<sup>°</sup></p>
+    </div>
+  </div>
+  <div class="tour360__stage js-tour-stage"></div>
+  <ol class="wrap tour360__list js-tour-list" role="list" hidden></ol>
+</section>
+
 <!-- ============ 04 AMBIENTES ============ -->
 <section class="rooms" id="ambientes" data-header="light" aria-labelledby="rooms-title">
   <div class="wrap">
     <div class="sec-head sec-head--split">
-      <p class="eyebrow"><span class="idx">03</span> Privacidade</p>
+      <p class="eyebrow"><span class="idx">04</span> Privacidade</p>
       <h2 class="display display--md" id="rooms-title">
         <span class="ln"><span>Três quartos.</span></span>
         <span class="ln"><span><em>Infinitas</em> histórias.</span></span>
@@ -236,7 +258,7 @@
   </div>
   <div class="outside__shade" aria-hidden="true"></div>
   <div class="outside__content wrap">
-    <p class="eyebrow eyebrow--light"><span class="idx">04</span> Área externa</p>
+    <p class="eyebrow eyebrow--light"><span class="idx">05</span> Área externa</p>
     <h2 class="display" id="outside-title">
       <span class="ln"><span>O seu mundo</span></span>
       <span class="ln"><span><em>ao ar livre.</em></span></span>
@@ -282,7 +304,7 @@
 <!-- ============ 07 FILME ============ -->
 <section class="film" id="filme" data-header="dark" aria-labelledby="film-title">
   <div class="wrap">
-    <p class="eyebrow eyebrow--light"><span class="idx">05</span> O filme</p>
+    <p class="eyebrow eyebrow--light"><span class="idx">06</span> O filme</p>
     <h2 class="display" id="film-title">
       <span class="ln"><span>Imagine-se</span></span>
       <span class="ln"><span><em>vivendo aqui.</em></span></span>
@@ -298,7 +320,7 @@
 <section class="plan" id="planta" data-header="light" aria-labelledby="plan-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow"><span class="idx">06</span> Arquitetura</p>
+      <p class="eyebrow"><span class="idx">07</span> Arquitetura</p>
       <h2 class="display display--md" id="plan-title">
         <span class="ln"><span>Conheça</span></span>
         <span class="ln"><span><em>cada detalhe.</em></span></span>
@@ -345,7 +367,7 @@
   <div class="place__big" aria-hidden="true"><span>Caraguatatuba</span><span>Caraguatatuba</span></div>
   <div class="wrap place__grid">
     <div>
-      <p class="eyebrow eyebrow--light"><span class="idx">07</span> Localização</p>
+      <p class="eyebrow eyebrow--light"><span class="idx">08</span> Localização</p>
       <h2 class="display display--md" id="place-title">
         <span class="ln"><span>Perto do que faz</span></span>
         <span class="ln"><span><em>a vida melhor.</em></span></span>
@@ -361,7 +383,7 @@
 <!-- ============ 10 CONTATO ============ -->
 <section class="contact" id="contato" data-header="light" aria-labelledby="contact-title">
   <div class="wrap">
-    <p class="eyebrow"><span class="idx">08</span> Contato</p>
+    <p class="eyebrow"><span class="idx">09</span> Contato</p>
     <h2 class="display contact__title" id="contact-title">
       <span class="ln"><span>Seu próximo</span></span>
       <span class="ln"><span><em>capítulo</em></span></span>
@@ -412,6 +434,15 @@
   <svg aria-hidden="true"><use href="#wa"/></svg>
   <span>Conversar pelo WhatsApp</span>
 </a>
+
+<!-- Visita 360 em tela cheia -->
+<dialog class="tourbox" aria-label="Visita 360°">
+  <div class="tourbox__top">
+    <button class="tourbox__close" aria-label="Fechar visita 360°"><span></span><span></span></button>
+    <p class="tourbox__title"></p>
+  </div>
+  <iframe class="tourbox__frame" title="Visita 360°" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>
+</dialog>
 
 <!-- Lightbox -->
 <dialog class="lb" aria-label="Visualização ampliada">
