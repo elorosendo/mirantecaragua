@@ -201,8 +201,8 @@ em{font-style:italic}
 .thumb:hover{transform:translateY(-50%) scale(1.06)}
 .thumb:focus-visible{outline-offset:3px;border-radius:50%}
 .fact.has-thumb{padding-right:84px}
-.fact--xl .thumb{width:84px;height:84px}
-.fact--xl.has-thumb{padding-right:104px}
+.fact--xl.has-thumb{padding-right:0}
+.fact--xl .fact__l{flex:1;position:relative;padding-right:84px}
 .fact__n{font-family:var(--serif);font-weight:300;font-size:clamp(4.5rem,24vw,11rem);line-height:.8;letter-spacing:-.04em;color:var(--oliva)}
 .fact__n--word{font-size:clamp(2.1rem,9.5vw,5rem);line-height:.95;letter-spacing:-.02em;color:var(--ink)}
 .fact__n--word i{color:var(--madeira)}
@@ -561,10 +561,11 @@ figure{margin:0}
   .facts .fact--xl{flex-wrap:wrap;align-content:center;align-items:flex-end;overflow:hidden}
   .facts .fact--xl .fact__n{font-size:min(17vw,15rem);line-height:.8}
   .facts .fact.has-thumb{padding-right:112px}
-  .facts .fact--xl.has-thumb{padding-right:140px}
+  .facts .fact--xl.has-thumb{padding-right:24px}
+  .facts .fact--xl .fact__l{padding-right:96px}
   .facts .thumb{right:24px;width:72px;height:72px}
   .facts .fact__n--word{font-size:clamp(2.2rem,3.3vw,3.6rem)}
-  .facts .fact--xl .thumb{width:96px;height:96px}
+  .facts .fact--xl .thumb{right:0}
   .casa__feature,.tour-card,.film__frame{--r:var(--r-img);border-radius:var(--r-img)}
   .film__frame{aspect-ratio:16/9;margin-inline:var(--gutter);max-width:calc(1680px - var(--gutter)*2)}
   @supports (margin-inline:max(0px)){.film__frame{margin-inline:max(var(--gutter),calc((100vw - 1680px)/2 + var(--gutter)))}}

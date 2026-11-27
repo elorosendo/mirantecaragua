@@ -204,7 +204,8 @@
       i.src = `${S.images[keys[0]].base}-800.webp`; i.alt = ""; i.loading = "lazy"; i.decoding = "async";
       b.append(i);
       b.addEventListener("click", () => openLB(keys.map((k) => toSlide({ key: k, room: roomOf(k) || li.dataset.label })), 0));
-      li.append(b);
+      // no item grande (3 quartos), o círculo se alinha ao texto "quartos / sendo 1 suíte", não ao número
+      (li.classList.contains("fact--xl") ? $(".fact__l", li) : li).append(b);
     });
   }
 
