@@ -34,16 +34,17 @@ Tudo fica em `js/config.js`. **Campo vazio = elemento oculto.** O site nunca mos
 | Plantas | `plans[].src` + `planDownload` | visualizador com alternância cotada/mobiliada e zoom |
 | Visitas 360° | `tours[]` (arquivo em `tours/` + poster) | seção "Visita 360°"; com 2 ou mais, aparece a lista de ambientes |
 | Área construída | `areas.builtArea` (m², ex.: `86.5`) | substitui a área do terreno no destaque da seção Arquitetura |
+| Slideshow do hero | `heroSlides[]` (chave da imagem, legenda, enquadramento) + `heroInterval` | ordem e tempo das imagens de abertura |
 | Localização | `location.confirmed: true` + campos | endereço, mapa e distâncias |
 
 ### Adicionar as imagens que faltam
 
 O site já espera estes arquivos. Basta salvá-los em `assets/img/` com os nomes abaixo (duas larguras cada) que eles aparecem sozinhos, no lugar certo da narrativa e na galeria:
 
-- `a01-fachada-dia-800.webp` / `-1600.webp` → vira a imagem do hero e o poster do filme
+- `a01-fachada-dia-800.webp` / `-1600.webp` → entra na galeria (o slideshow do hero é definido em `heroSlides`)
 - `a02-sala-cozinha-…` → imagem panorâmica em "Cada espaço tem um propósito"
 - `a03-suite-…` → capítulo "A suíte"
-- `a07-banheiro-social-…`, `a09-corredor-…`, `a12-fachada-noite-…`
+- `a07-banheiro-social-…`, `a09-corredor-…`
 
 Para converter:
 

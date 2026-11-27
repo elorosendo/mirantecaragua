@@ -50,6 +50,7 @@
     renderFigures();
     renderGallery();
     renderTours();
+    renderFactThumbs();
     renderFilm();
     renderPlans();
     renderPlace();
@@ -61,20 +62,70 @@
     onScroll();
   });
 
-  /* ---------- hero ---------- */
-  let heroReady;
+  /* ---------- hero: slideshow ---------- */
+  let heroSlides = [], heroImgs = [], heroDots = [], heroIdx = 0, heroTimer = null, heroVisible = true;
   function renderHero() {
-    const key = S.heroOrder.find((k) => avail.has(k));
-    const el = $(".js-hero-img");
-    if (!key) return finishLoad();
-    const d = S.images[key];
-    el.alt = d.alt;
-    el.sizes = "100vw";
-    el.srcset = srcset(d.base);
-    el.src = `${d.base}-1600.webp`;
-    heroReady = el.decode ? el.decode().catch(() => {}) : Promise.resolve();
-    heroReady.then(finishLoad);
+    const box = $(".js-hero-slides"), dots = $(".js-hero-dots");
+    heroSlides = (S.heroSlides || []).filter((x) => avail.has(x.key));
+    if (!heroSlides.length) { dots.hidden = true; return finishLoad(); }
+    heroSlides.forEach((x, i) => {
+      const d = S.images[x.key];
+      const el = new Image();
+      el.className = "hero__img";
+      el.alt = d.alt; el.decoding = "async"; el.sizes = "100vw";
+      if (x.pos) el.style.objectPosition = x.pos;
+      if (i === 0) { el.fetchPriority = "high"; el.srcset = srcset(d.base); el.src = `${d.base}-1600.webp`; el.classList.add("on"); }
+      else { el.dataset.srcset = srcset(d.base); el.dataset.src = `${d.base}-1600.webp`; el.setAttribute("aria-hidden", "true"); }
+      box.append(el); heroImgs.push(el);
+    });
+    if (heroSlides.length > 1) {
+      heroSlides.forEach((x, i) => {
+        const b = document.createElement("button");
+        b.className = "hero__dot";
+        b.setAttribute("aria-label", `Mostrar: ${x.label || S.images[x.key].alt}`);
+        b.innerHTML = "<i></i>";
+        b.addEventListener("click", () => heroGo(i));
+        dots.append(b); heroDots.push(b);
+      });
+    } else dots.hidden = true;
+    setHeroLabel(0);
+    const first = heroImgs[0];
+    (first.decode ? first.decode().catch(() => {}) : Promise.resolve()).then(() => {
+      finishLoad();
+      // as outras imagens entram depois da primeira, sem disputar banda
+      heroImgs.slice(1).forEach((el) => { el.srcset = el.dataset.srcset; el.src = el.dataset.src; });
+      heroGo(0);
+    });
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; heroSchedule(); }, { threshold: 0.1 }).observe($(".hero"));
+    document.addEventListener("visibilitychange", heroSchedule);
   }
+  function setHeroLabel(i) {
+    const l = heroSlides[i] && heroSlides[i].label;
+    $(".js-hero-label").textContent = l ? `${l} · ` : "";
+  }
+  function heroGo(i) {
+    heroIdx = i;
+    heroImgs.forEach((el, j) => {
+      el.classList.toggle("on", j === i);
+      if (j === i) el.removeAttribute("aria-hidden"); else el.setAttribute("aria-hidden", "true");
+    });
+    heroDots.forEach((d, j) => {
+      d.classList.remove("run");
+      d.classList.toggle("done", j < i);
+      if (j === i) { d.setAttribute("aria-current", "true"); void d.offsetWidth; d.classList.add("run"); }
+      else d.removeAttribute("aria-current");
+    });
+    setHeroLabel(i);
+    heroSchedule();
+  }
+  function heroSchedule() {
+    clearTimeout(heroTimer); heroTimer = null;
+    const paused = reduce || heroSlides.length < 2 || !heroVisible || document.hidden;
+    root.classList.toggle("hero-paused", paused);
+    if (paused) return;
+    heroTimer = setTimeout(() => heroGo((heroIdx + 1) % heroSlides.length), S.heroInterval || 6000);
+  }
+  root.style.setProperty("--hero-int", `${(S.heroInterval || 6000) / 1000}s`);
 
   /* ---------- loader ---------- */
   const t0 = performance.now();
@@ -107,10 +158,15 @@
     });
   }
 
-  /* ---------- galeria ---------- */
+  /* ---------- galeria em grade ---------- */
   let galleryItems = [];
+  const roomOf = (k) => (S.gallery.find((g) => g.key === k) || {}).room || "";
+  const toSlide = (g) => {
+    const d = S.images[g.key];
+    return { src: `${d.base}-1600.webp`, alt: d.alt, cap: g.room || roomOf(g.key), sub: "Imagem ilustrativa" };
+  };
   function renderGallery() {
-    const track = $(".js-gallery");
+    const grid = $(".js-gallery");
     galleryItems = S.gallery.filter((g) => avail.has(g.key));
     galleryItems.forEach((g, i) => {
       const li = document.createElement("li");
@@ -118,67 +174,47 @@
       const b = document.createElement("button");
       b.className = "g-btn";
       b.setAttribute("aria-label", `Ampliar: ${g.room}`);
-      b.append(img(g.key, { sizes: "(min-width:900px) 38vw, 84vw" }));
-      const idx = document.createElement("span");
-      idx.className = "g-idx"; idx.textContent = pad(i + 1);
-      b.append(idx);
+      b.append(img(g.key, { sizes: "(min-width:900px) 50vw, 100vw" }));
+      b.insertAdjacentHTML("beforeend", `<span class="g-cap"><span class="g-room"></span><span class="g-note"></span></span><span class="g-idx">${pad(i + 1)}</span>`);
+      $(".g-room", b).textContent = g.room;
+      $(".g-note", b).textContent = g.note;
       b.addEventListener("click", () => openLB(galleryItems.map(toSlide), i));
-      const meta = document.createElement("div");
-      meta.className = "g-meta";
-      meta.innerHTML = `<span class="g-room"></span><span class="g-note"></span>`;
-      meta.children[0].textContent = g.room;
-      meta.children[1].textContent = g.note;
-      li.append(b, meta);
-      track.append(li);
+      li.append(b);
+      grid.append(li);
     });
     $(".js-g-total").textContent = pad(galleryItems.length);
-
-    const step = (dir) => {
-      const it = track.querySelector(".g-item");
-      if (!it) return;
-      track.scrollBy({ left: dir * (it.getBoundingClientRect().width + 12), behavior: reduce ? "auto" : "smooth" });
-    };
-    $(".js-g-prev").addEventListener("click", () => step(-1));
-    $(".js-g-next").addEventListener("click", () => step(1));
-    let raf;
-    track.addEventListener("scroll", () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const items = $$(".g-item", track);
-        const left = track.getBoundingClientRect().left;
-        let best = 0, bd = Infinity;
-        items.forEach((it, i) => {
-          const d = Math.abs(it.getBoundingClientRect().left - left - parseFloat(getComputedStyle(track).paddingLeft));
-          if (d < bd) { bd = d; best = i; }
-        });
-        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = items.length - 1;
-        $(".js-g-cur").textContent = pad(best + 1);
-      });
-    }, { passive: true });
-
-    // arrastar com mouse no desktop
-    let down = false, sx = 0, sl = 0, moved = false;
-    track.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "mouse") return;
-      down = true; moved = false; sx = e.clientX; sl = track.scrollLeft;
-      track.style.scrollSnapType = "none";
-    });
-    window.addEventListener("pointermove", (e) => {
-      if (!down) return;
-      const dx = e.clientX - sx;
-      if (Math.abs(dx) > 4) moved = true;
-      track.scrollLeft = sl - dx;
-    });
-    window.addEventListener("pointerup", () => {
-      if (!down) return;
-      down = false; track.style.scrollSnapType = "";
-    });
-    track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    $(".js-photo-count").textContent = `(${galleryItems.length})`;
+    $(".js-g-all").addEventListener("click", () => openLB(galleryItems.map(toSlide), 0));
   }
-  const toSlide = (g) => {
-    const d = S.images[g.key];
-    return { src: `${d.base}-1600.webp`, alt: d.alt, cap: g.room, sub: "Imagem ilustrativa" };
-  };
+
+  /* ---------- miniaturas nos números da casa ---------- */
+  function renderFactThumbs() {
+    $$(".fact[data-photos]").forEach((li) => {
+      const keys = li.dataset.photos.split(",").map((k) => k.trim()).filter((k) => avail.has(k));
+      const tour = li.dataset.tour && (S.tours || []).find((t) => t.id === li.dataset.tour && t.src);
+      if (!keys.length && !tour) return;
+      const b = document.createElement("button");
+      b.className = "thumbs";
+      const stack = document.createElement("span");
+      stack.className = "thumbs__stack";
+      const srcs = keys.length ? keys.slice(0, 3).map((k) => `${S.images[k].base}-800.webp`) : [`${tour.poster}-800.webp`];
+      srcs.forEach((src) => { const i = new Image(); i.src = src; i.alt = ""; i.loading = "lazy"; i.decoding = "async"; stack.append(i); });
+      const label = document.createElement("span");
+      label.className = "thumbs__label";
+      if (keys.length) {
+        label.textContent = keys.length === 1 ? "Ver foto" : `${keys.length} fotos`;
+        b.setAttribute("aria-label", `Ver ${keys.length === 1 ? "a foto" : `as ${keys.length} fotos`}: ${li.dataset.label}`);
+        b.addEventListener("click", () => openLB(keys.map((k) => toSlide({ key: k })), 0));
+      } else {
+        b.classList.add("thumbs--360");
+        label.textContent = "Visita 360°";
+        b.setAttribute("aria-label", `Entrar na visita 360° de ${tour.room}`);
+        b.addEventListener("click", () => openTour(tour));
+      }
+      b.append(stack, label);
+      li.append(b);
+    });
+  }
 
   /* ---------- visitas 360 ---------- */
   function renderTours() {
@@ -256,7 +292,7 @@
   function renderFilm() {
     const box = $(".js-film");
     const meta = $(".js-film-meta");
-    const posterKey = avail.has(S.film.poster) ? S.film.poster : S.heroOrder.find((k) => avail.has(k));
+    const posterKey = avail.has(S.film.poster) ? S.film.poster : (heroSlides[0] || {}).key;
 
     if (S.film.src) {
       const p = document.createElement("button");

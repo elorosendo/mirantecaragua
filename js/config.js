@@ -44,6 +44,7 @@ window.SITE = {
      Para incluir uma imagem nova, basta salvar os arquivos com o nome
      indicado em assets/img/. */
   images: {
+    facadeFront: { base: "assets/img/a01-fachada-frontal", alt: "Fachada frontal da casa ao entardecer, com janela, porta de madeira, faixas de piso e grama no estacionamento e passagem lateral" },
     facadeDay:   { base: "assets/img/a01-fachada-dia",     alt: "Fachada da casa ao entardecer, com jardim frontal e caminho de acesso",                optional: true },
     living:      { base: "assets/img/a02-sala-cozinha",    alt: "Sala e cozinha integradas, com sofá, mesa de centro e bancada",                         optional: true },
     suite:       { base: "assets/img/a03-suite",           alt: "Suíte com cama de casal, armário e janela com luz natural",                              optional: true },
@@ -54,15 +55,22 @@ window.SITE = {
     laundry:     { base: "assets/img/a08-lavanderia",      alt: "Lavanderia externa aberta com máquina, tanque e prateleira" },
     corridor:    { base: "assets/img/a09-corredor",        alt: "Corredor lateral gramado ao longo da casa",                                              optional: true },
     backyard:    { base: "assets/img/a11-quintal",         alt: "Quintal com gramado, piso e mesa de jardim ao fim da tarde" },
-    facadeNight: { base: "assets/img/a12-fachada-noite",   alt: "Fachada da casa à noite com a janela iluminada",                                        optional: true },
+    facadeNight: { base: "assets/img/a12-fachada-noite",   alt: "Fachada da casa ao anoitecer, com a janela iluminada, jardim frontal e a passagem lateral com arandelas acesas" },
   },
 
-  /* Imagem do hero: tenta a primeira disponível da lista. */
-  heroOrder: ["facadeDay", "backyard"],
+  /* Slideshow do hero, na ordem. Imagens ausentes são puladas.
+     label: legenda discreta exibida junto ao aviso de imagem ilustrativa. */
+  heroSlides: [
+    { key: "facadeNight", label: "Fachada ao anoitecer", pos: "36% 50%" },
+    { key: "facadeFront", label: "Fachada", pos: "45% 50%" },
+    { key: "backyard",    label: "Quintal", pos: "38% 55%" },
+  ],
+  heroInterval: 6000,      // ms por imagem
 
   /* ---------- Galeria (ordem = narrativa) ---------- */
   gallery: [
-    { key: "facadeDay",  room: "Fachada",          note: "Chegar em casa" },
+    { key: "facadeFront",room: "Fachada",          note: "Chegar em casa" },
+    { key: "facadeDay",  room: "Fachada",          note: "Jardim frontal" },
     { key: "living",     room: "Sala e cozinha",   note: "Integradas, 6,70 m" },
     { key: "suite",      room: "Suíte",            note: "Descanso" },
     { key: "kids",       room: "Segundo quarto",   note: "Para crescer" },
@@ -70,8 +78,9 @@ window.SITE = {
     { key: "suiteBath",  room: "Banheiro da suíte",note: "Luz natural" },
     { key: "socialBath", room: "Banheiro social",  note: "Para a família" },
     { key: "laundry",    room: "Lavanderia",       note: "Externa e aberta" },
-    { key: "corridor",   room: "Corredor lateral", note: "1,95 m de respiro" },
+    { key: "corridor",   room: "Corredor lateral", note: "Passagem de 1,95 m" },
     { key: "backyard",   room: "Quintal",          note: "Ao ar livre" },
+    { key: "facadeNight",room: "Ao anoitecer",     note: "A casa acesa" },
   ],
 
   /* ---------- Filme ----------
@@ -79,7 +88,7 @@ window.SITE = {
      aprovada: o bloco vira uma sequência cinematográfica de imagens. */
   film: {
     src: "",                 // ex.: "assets/video/filme-residencia-1080.mp4"
-    poster: "facadeDay",     // chave de imagem; se não existir usa o hero
+    poster: "facadeNight",     // chave de imagem; se não existir usa o hero
     duration: "82 s",
   },
 

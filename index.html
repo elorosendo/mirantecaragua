@@ -17,7 +17,7 @@
   <meta property="og:image" content="assets/img/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Quintal da casa ao fim da tarde, com gramado e mesa de jardim">
+  <meta property="og:image:alt" content="Fachada da casa ao anoitecer, com a janela iluminada e o jardim frontal">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -59,7 +59,7 @@
   <nav class="hdr__nav" aria-label="Principal">
     <a href="#casa">A casa</a>
     <a href="#visita-360">360°</a>
-    <a href="#ambientes">Ambientes</a>
+    <a href="#galeria">Fotos</a>
     <a href="#planta">Planta</a>
     <a href="#localizacao">Localização</a>
     <a href="#contato">Contato</a>
@@ -75,7 +75,7 @@
     <a href="#casa"><small>01</small>A casa</a>
     <a href="#visita-360"><small>02</small>Visita 360°</a>
     <a href="#ambientes"><small>03</small>Ambientes</a>
-    <a href="#exterior"><small>04</small>Ao ar livre</a>
+    <a href="#galeria"><small>04</small>Fotos</a>
     <a href="#planta"><small>05</small>Planta</a>
     <a href="#localizacao"><small>06</small>Localização</a>
     <a href="#contato"><small>07</small>Contato</a>
@@ -93,7 +93,7 @@
 <!-- ============ 01 HERO ============ -->
 <section class="hero" id="inicio" data-header="dark" aria-labelledby="hero-title">
   <div class="hero__media" data-parallax="0.25">
-    <img class="hero__img js-hero-img" alt="" fetchpriority="high" decoding="async">
+    <div class="hero__slides js-hero-slides" aria-roledescription="carrossel" aria-label="Imagens da casa"></div>
   </div>
   <div class="hero__shade" aria-hidden="true"></div>
 
@@ -110,9 +110,11 @@
         <a class="btn btn--light" href="#casa">Conheça a casa <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="btn btn--ghost-light" href="#filme"><svg aria-hidden="true"><use href="#play"/></svg> Assista ao filme</a>
       </div>
+      <a class="hero__photos js-hero-photos" href="#galeria">Ver todas as fotos <span class="js-photo-count"></span></a>
     </div>
   </div>
-  <span class="tag-ill tag-ill--hero">Imagem ilustrativa</span>
+  <div class="hero__dots js-hero-dots" role="group" aria-label="Escolher imagem"></div>
+  <span class="tag-ill tag-ill--hero"><span class="js-hero-label"></span>Imagem ilustrativa</span>
   <div class="hero__scroll" aria-hidden="true"><span></span></div>
 </section>
 
@@ -148,12 +150,12 @@
     </div>
 
     <ol class="facts" role="list">
-      <li class="fact fact--xl" data-reveal><span class="fact__n">3</span><span class="fact__l">quartos<small>sendo 1 suíte</small></span></li>
-      <li class="fact" data-reveal><span class="fact__n">2</span><span class="fact__l">banheiros</span></li>
-      <li class="fact fact--wide" data-reveal><span class="fact__n fact__n--word">Sala <i>+</i> cozinha</span><span class="fact__l">integradas · 6,70 m</span></li>
-      <li class="fact" data-reveal><span class="fact__n fact__n--word">Quintal</span><span class="fact__l">privativo, nos fundos</span></li>
-      <li class="fact" data-reveal><span class="fact__n fact__n--word">Lavanderia</span><span class="fact__l">externa e aberta</span></li>
-      <li class="fact" data-reveal><span class="fact__n fact__n--word">Garagem</span><span class="fact__l">descoberta, 6,00 × 5,40 m</span></li>
+      <li class="fact fact--xl" data-reveal data-photos="suite,kids,flex" data-label="Quartos"><span class="fact__n">3</span><span class="fact__l">quartos<small>sendo 1 suíte</small></span></li>
+      <li class="fact" data-reveal data-photos="suiteBath,socialBath" data-label="Banheiros"><span class="fact__n">2</span><span class="fact__l">banheiros</span></li>
+      <li class="fact fact--wide" data-reveal data-photos="living" data-tour="sala-cozinha" data-label="Sala e cozinha"><span class="fact__n fact__n--word">Sala <i>+</i> cozinha</span><span class="fact__l">integradas · 6,70 m</span></li>
+      <li class="fact" data-reveal data-photos="backyard" data-label="Quintal"><span class="fact__n fact__n--word">Quintal</span><span class="fact__l">privativo, nos fundos</span></li>
+      <li class="fact" data-reveal data-photos="laundry,corridor" data-label="Lavanderia"><span class="fact__n fact__n--word">Lavanderia</span><span class="fact__l">externa e aberta</span></li>
+      <li class="fact" data-reveal data-photos="facadeFront,facadeNight" data-label="Frente"><span class="fact__n fact__n--word">Garagem</span><span class="fact__l">descoberta, 6,00 × 5,40 m</span></li>
     </ol>
 
     <figure class="casa__feature reveal-img js-img" data-img="living" data-requires="living">
@@ -292,13 +294,12 @@
       <span class="ln"><span><em>a casa.</em></span></span>
     </h2>
     <div class="gallery__ctrl">
-      <span class="gallery__count"><b class="js-g-cur">01</b> / <span class="js-g-total">00</span></span>
-      <button class="round js-g-prev" aria-label="Imagem anterior"><svg style="transform:scaleX(-1)"><use href="#arrow"/></svg></button>
-      <button class="round js-g-next" aria-label="Próxima imagem"><svg><use href="#arrow"/></svg></button>
+      <span class="gallery__count"><b class="js-g-total">00</b> imagens</span>
+      <button class="btn btn--line js-g-all">Ver em tela cheia <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </div>
-  <ul class="gallery__track js-gallery" role="list" aria-label="Galeria dos ambientes. Toque em uma imagem para ampliar."></ul>
-  <p class="wrap gallery__hint">Deslize para explorar · toque para ampliar</p>
+  <ul class="wrap gallery__grid js-gallery" role="list" aria-label="Galeria dos ambientes. Toque em uma imagem para ampliar."></ul>
+  <p class="wrap gallery__hint">Toque em uma imagem para ampliar · deslize para a próxima</p>
 </section>
 
 <!-- ============ 07 FILME ============ -->
