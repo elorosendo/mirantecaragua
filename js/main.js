@@ -588,14 +588,15 @@
     const A = S.areas || {};
     if (A.builtArea) {
       const n = $(".js-area-num"), cap = $(".js-area-cap");
-      const f = (v) => Number(v).toFixed(2).replace(".", ",");
+      const f = (v) => (Number.isInteger(+v) ? String(+v) : Number(v).toFixed(2).replace(".", ","));
       n.dataset.to = A.builtArea;
       n.textContent = f(A.builtArea);
-      cap.innerHTML = `de área construída, num terreno de <b>6,00 × 31,10 m</b> (${f(A.lot)} m²). Da rua ao quintal:`;
+      if (cap) cap.innerHTML = `de área construída, num terreno de <b>6,00 × 31,10 m</b> (${f(A.lot)} m²). Da rua ao quintal:`;
     }
     $$(".js-count").forEach((el) => {
       const to = parseFloat(el.dataset.to);
-      const fmt = (v) => v.toFixed(2).replace(".", ",");
+      const dec = Number.isInteger(to) ? 0 : 2;
+      const fmt = (v) => v.toFixed(dec).replace(".", ",");
       if (reduce) return;
       el.textContent = fmt(0);
       new IntersectionObserver(([e], o) => {

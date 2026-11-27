@@ -46,6 +46,7 @@ window.SITE = {
   images: {
     facadeDay:   { base: "assets/img/a01-fachada-dia",     alt: "Fachada frontal da casa ao entardecer, com a janela da sala, jardim, faixas de piso no estacionamento e a passagem lateral gramada" },
     living:      { base: "assets/img/a02-sala-cozinha",    alt: "Sala de estar vista do balcão da cozinha, com sofá, mesa de centro, rack de madeira e janela" },
+    livingWide:  { base: "assets/img/a02-sala-vista-sofa",  alt: "Sala de estar vista do sofá, com a cozinha integrada, a porta de serviço e o corredor dos quartos ao fundo" },
     kitchen:     { base: "assets/img/a02-cozinha",         alt: "Cozinha com armários verde-oliva, geladeira, balcão com pia e banquetas; ao fundo, o corredor dos quartos" },
     suite:       { base: "assets/img/a03-suite",           alt: "Suíte com cama de casal, criados-mudos, guarda-roupa verde-oliva e janela com cortina" },
     kids:        { base: "assets/img/a04-quarto-infantil", alt: "Segundo quarto ambientado como quarto infantil, com cama de solteiro, armário e escrivaninha" },
@@ -72,6 +73,7 @@ window.SITE = {
   gallery: [
     { key: "facadeDay",  room: "Fachada",          note: "Chegar em casa" },
     { key: "living",     room: "Sala de estar",    note: "Integrada à cozinha" },
+    { key: "livingWide", room: "Sala e cozinha",   note: "6,70 m integrados" },
     { key: "kitchen",    room: "Cozinha",          note: "Balcão com pia" },
     { key: "suite",      room: "Suíte",            note: "Descanso" },
     { key: "kids",       room: "Segundo quarto",   note: "Para crescer" },
@@ -140,7 +142,7 @@ window.SITE = {
      Enquanto vazia, a seção Arquitetura destaca a área do terreno. */
   areas: {
     builtArea: null,
-    lot: 186.6,          // 6,00 × 31,10 m
+    lot: 180,            // área do terreno exibida na seção Arquitetura
   },
 
   location: {
