@@ -44,8 +44,7 @@ window.SITE = {
      Para incluir uma imagem nova, basta salvar os arquivos com o nome
      indicado em assets/img/. */
   images: {
-    facadeFront: { base: "assets/img/a01-fachada-frontal", alt: "Fachada frontal da casa ao entardecer, com janela, porta de madeira, faixas de piso e grama no estacionamento e passagem lateral" },
-    facadeDay:   { base: "assets/img/a01-fachada-dia",     alt: "Fachada da casa ao entardecer, com jardim frontal e caminho de acesso",                optional: true },
+    facadeDay:   { base: "assets/img/a01-fachada-dia",     alt: "Fachada frontal da casa ao entardecer, com a janela da sala, jardim, faixas de piso no estacionamento e a passagem lateral gramada" },
     living:      { base: "assets/img/a02-sala-cozinha",    alt: "Sala e cozinha integradas, com sofá, mesa de centro e bancada",                         optional: true },
     suite:       { base: "assets/img/a03-suite",           alt: "Suíte com cama de casal, armário e janela com luz natural",                              optional: true },
     kids:        { base: "assets/img/a04-quarto-infantil", alt: "Segundo quarto ambientado como quarto infantil, com cama de solteiro, armário e escrivaninha" },
@@ -62,15 +61,14 @@ window.SITE = {
      label: legenda discreta exibida junto ao aviso de imagem ilustrativa. */
   heroSlides: [
     { key: "facadeNight", label: "Fachada ao anoitecer", pos: "36% 50%" },
-    { key: "facadeFront", label: "Fachada", pos: "45% 50%" },
+    { key: "facadeDay",   label: "Fachada", pos: "40% 50%" },
     { key: "backyard",    label: "Quintal", pos: "38% 55%" },
   ],
   heroInterval: 6000,      // ms por imagem
 
   /* ---------- Galeria (ordem = narrativa) ---------- */
   gallery: [
-    { key: "facadeFront",room: "Fachada",          note: "Chegar em casa" },
-    { key: "facadeDay",  room: "Fachada",          note: "Jardim frontal" },
+    { key: "facadeDay",  room: "Fachada",          note: "Chegar em casa" },
     { key: "living",     room: "Sala e cozinha",   note: "Integradas, 6,70 m" },
     { key: "suite",      room: "Suíte",            note: "Descanso" },
     { key: "kids",       room: "Segundo quarto",   note: "Para crescer" },

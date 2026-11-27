@@ -41,7 +41,6 @@ Tudo fica em `js/config.js`. **Campo vazio = elemento oculto.** O site nunca mos
 
 O site já espera estes arquivos. Basta salvá-los em `assets/img/` com os nomes abaixo (duas larguras cada) que eles aparecem sozinhos, no lugar certo da narrativa e na galeria:
 
-- `a01-fachada-dia-800.webp` / `-1600.webp` → entra na galeria (o slideshow do hero é definido em `heroSlides`)
 - `a02-sala-cozinha-…` → imagem panorâmica em "Cada espaço tem um propósito"
 - `a03-suite-…` → capítulo "A suíte"
 - `a07-banheiro-social-…`, `a09-corredor-…`
