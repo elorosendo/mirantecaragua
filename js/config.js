@@ -51,7 +51,7 @@ window.SITE = {
     kids:        { base: "assets/img/a04-quarto-infantil", alt: "Segundo quarto ambientado como quarto infantil, com cama de solteiro, armário e escrivaninha" },
     flex:        { base: "assets/img/a05-quarto-flexivel", alt: "Terceiro quarto ambientado como home office e quarto de hóspedes" },
     suiteBath:   { base: "assets/img/a06-banheiro-suite",  alt: "Banheiro da suíte com bancada escura, box de vidro e janela" },
-    socialBath:  { base: "assets/img/a07-banheiro-social", alt: "Banheiro social com box de vidro e bancada",                                                optional: true },
+    socialBath:  { base: "assets/img/a07-banheiro-social", alt: "Banheiro social com bancada escura, vaso, box de vidro com ducha e janela alta" },
     laundry:     { base: "assets/img/a08-lavanderia",      alt: "Lavanderia externa aberta com máquina, tanque e prateleira" },
     corridor:    { base: "assets/img/a09-corredor",        alt: "Corredor lateral gramado ao longo da casa",                                              optional: true },
     backyard:    { base: "assets/img/a11-quintal",         alt: "Quintal com gramado, piso e mesa de jardim ao fim da tarde" },
