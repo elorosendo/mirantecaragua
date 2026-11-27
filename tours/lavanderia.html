@@ -45,8 +45,8 @@ button:focus-visible{outline:2px solid #d8c48e;outline-offset:2px}
  #info h1{font-size:17px}
  #info p{font-size:12px}
  #rooms button{font-size:12.5px;padding:8px 4px}
- #acts .hint{display:none}
- #acts{justify-content:stretch}
+ #acts{justify-content:stretch;flex-wrap:wrap}
+ #acts .hint{flex-basis:100%;text-align:center;padding:2px 0 4px}
  #acts button{flex:1;font-size:12.5px}
  #bar{padding:8px}
  .rot{width:42px;height:42px;margin-top:-21px;top:46%}
@@ -57,15 +57,15 @@ button:focus-visible{outline:2px solid #d8c48e;outline-offset:2px}
 </head>
 <body>
 <div id="stage"><canvas id="gl" tabindex="0" aria-label="Vista 360° da área externa. Arraste ou use as setas do teclado para girar."></canvas></div>
-<div id="info" class="panel"><p class="tag">Demonstração ilustrativa · planta v3.1</p><h1 id="rname"></h1><p id="rdesc"></p></div>
+<div id="info" class="panel"><p class="tag">Demonstração ilustrativa</p><h1 id="rname"></h1><p id="rdesc"></p></div>
 <div id="map" class="panel"><canvas id="mapc" width="200" height="200" style="width:100px;height:100px"></canvas><span>planta · fundo ↑</span></div>
 <button id="rotl" class="rot" type="button" aria-label="Girar para a esquerda">◀</button>
 <button id="rotr" class="rot" type="button" aria-label="Girar para a direita">▶</button>
 <div id="bar" class="panel">
  <div id="rooms" role="group" aria-label="Ponto de vista"><button type="button" aria-pressed="true" disabled>Lavanderia</button></div>
- <div id="acts"><span class="hint">Arraste, use as setas ou os botões laterais para girar 360°</span><button id="reset" type="button">Voltar à vista inicial</button><button id="seephoto" type="button">Ver imagem aprovada</button></div>
+ <div id="acts"><span class="hint">Arraste para olhar ao redor</span><button id="reset" type="button">Voltar à vista inicial</button><button id="seephoto" type="button">Ver imagem</button></div>
 </div>
-<div id="photo" role="dialog" aria-modal="true" aria-label="Imagem aprovada"><div id="ptabs"></div><img id="pimg" alt="Imagem aprovada do ambiente"><p id="pcap"></p><button id="pclose" type="button">Fechar</button></div>
+<div id="photo" role="dialog" aria-modal="true" aria-label="Imagem do ambiente"><div id="ptabs"></div><img id="pimg" alt="Imagem do ambiente"><p id="pcap"></p><button id="pclose" type="button">Fechar</button></div>
 <div id="nogl">Não foi possível iniciar a visualização 3D neste navegador (WebGL indisponível).</div>
 
 <script id="vs" type="x-shader/x-vertex">
@@ -402,7 +402,7 @@ function buildScene(){
 
 /* ---------- stations ---------- */
 var ROOMS=[
-  {id:'lavanderia',name:'Lavanderia',desc:'Lavanderia externa aberta · 1,15 × 2,45 m · vista rasante pela passagem lateral de 1,95 m, junto à divisa direita, com o nicho aberto à esquerda.',photo:0,
+  {id:'lavanderia',name:'Lavanderia',desc:'Lavanderia externa aberta · 1,15 × 2,45 m',photo:0,
   eye:[5.35,11.8,1.55],yaw:-46,pitch:-5,hf:104,map:[1.0,8.9,6.0,17.2]}
 ];
 var SUN=[0.3,-0.3,0.88];
@@ -525,7 +525,7 @@ window.addEventListener('keydown',function(e){
 /* approved photo comparison */
 function showPhoto(){var r=ROOMS[cur],list=PHOTOS[r.photo],p=list[Math.min(pidx,list.length-1)];
  document.getElementById('pimg').src=p.s;
- document.getElementById('pcap').textContent='Imagem aprovada · '+p.l+' — referência de comparação; a vista 360° é um modelo 3D ilustrativo, não uma foto panorâmica.';
+ document.getElementById('pcap').textContent=p.l+' — referência de comparação; a vista 360° é um modelo 3D ilustrativo, não uma foto panorâmica.';
  var t=document.getElementById('ptabs');t.innerHTML='';
  if(list.length>1)list.forEach(function(q,i){var b=document.createElement('button');b.type='button';b.textContent=q.l;b.setAttribute('aria-pressed',i===pidx?'true':'false');b.addEventListener('click',function(){pidx=i;showPhoto();});t.appendChild(b);});
  document.getElementById('photo').classList.add('on');}

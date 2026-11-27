@@ -40,8 +40,8 @@ button:focus-visible{outline:2px solid #d8c48e;outline-offset:2px}
  #info h1{font-size:17px}
  #info p{font-size:12px}
  #rooms button{font-size:12.5px;padding:8px 4px}
- #acts .hint{display:none}
- #acts{justify-content:stretch}
+ #acts{justify-content:stretch;flex-wrap:wrap}
+ #acts .hint{flex-basis:100%;text-align:center;padding:2px 0 4px}
  #acts button{flex:1;font-size:12.5px}
  #bar{padding:8px}
 }
@@ -51,13 +51,13 @@ button:focus-visible{outline:2px solid #d8c48e;outline-offset:2px}
 </head>
 <body>
 <div id="stage"><canvas id="gl" tabindex="0" aria-label="Vista 360° do ambiente. Arraste ou use as setas do teclado para girar."></canvas></div>
-<div id="info" class="panel"><p class="tag">Demonstração ilustrativa · planta v3.1</p><h1 id="rname"></h1><p id="rdesc"></p></div>
+<div id="info" class="panel"><p class="tag">Demonstração ilustrativa</p><h1 id="rname"></h1><p id="rdesc"></p></div>
 <div id="map" class="panel"><canvas id="mapc" width="200" height="200" style="width:100px;height:100px"></canvas><span>planta · fundo ↑</span></div>
 <div id="bar" class="panel">
  <div id="rooms" role="group" aria-label="Ambiente"><button type="button" aria-pressed="true" disabled>Quarto de solteiro</button></div>
- <div id="acts"><span class="hint">Arraste ou use as setas para girar</span><button id="reset" type="button">Voltar à vista inicial</button><button id="seephoto" type="button">Ver imagem aprovada</button></div>
+ <div id="acts"><span class="hint">Arraste para olhar ao redor</span><button id="reset" type="button">Voltar à vista inicial</button><button id="seephoto" type="button">Ver imagem</button></div>
 </div>
-<div id="photo" role="dialog" aria-modal="true"><img id="pimg" alt="Imagem aprovada do ambiente"><p id="pcap"></p><button id="pclose" type="button">Fechar</button></div>
+<div id="photo" role="dialog" aria-modal="true"><img id="pimg" alt="Imagem do ambiente"><p id="pcap"></p><button id="pclose" type="button">Fechar</button></div>
 <div id="nogl">Não foi possível iniciar a visualização 3D neste navegador (WebGL indisponível).</div>
 
 <script>
@@ -151,7 +151,7 @@ function lamp(x,y,z,shadeC,h){
 var K={cream:'#eee2cd',sand:'#d9c7a5',oak:'#c99d62',oakD:'#b48650',sage:'#86946a',olive:'#6f7a52',white:'#f7f3eb',oat:'#d6c5a4',dark:'#2f2b27',metal:'#bdb9ae'};
 var ROOMS=[];
 
-ROOMS.push({id:'q2',name:'Quarto de solteiro',desc:'Quarto 2 · 2,65 × 3,20 m · cama junto à parede esquerda, guarda-roupa ao fundo e mesa sob a janela.',photo:'q2',
+ROOMS.push({id:'q2',name:'Quarto de solteiro',desc:'Quarto 2 · 2,65 × 3,20 m',photo:'q2',
  rect:[1.225,18.32,3.875,21.52],H:2.8,eye:[2.5,18.85,1.55],yaw:10,pitch:-2,hf:100,
  lights:[[2.55,19.92,2.55,1.35,1.28,1.15],[2.3,21.35,.95,.55,.42,.25],[3.6,19.92,1.7,.4,.44,.46],[2.0,19.2,1.5,.3,.28,.25]],
  plan:[[1.225,19.62,2.125,21.52,'#c99d62'],[2.175,21.12,2.575,21.52,'#c99d62'],[2.65,20.97,3.85,21.52,'#c99d62'],[3.325,19.32,3.875,20.52,'#c99d62'],[2.85,19.595,3.3,20.045,'#86946a']],
@@ -330,7 +330,7 @@ window.addEventListener('keydown',function(e){
  else if(e.key==='Home'){document.getElementById('reset').click();}
 });
 /* photo */
-function showPhoto(){var r=ROOMS[cur];document.getElementById('pimg').src=PHOTOS[r.photo];document.getElementById('pcap').textContent='Imagem aprovada · '+r.name+' (imagem de referência, não é a vista 360°)';document.getElementById('photo').classList.add('on');}
+function showPhoto(){var r=ROOMS[cur];document.getElementById('pimg').src=PHOTOS[r.photo];document.getElementById('pcap').textContent=r.name+' (imagem de referência, não é a vista 360°)';document.getElementById('photo').classList.add('on');}
 function hidePhoto(){document.getElementById('photo').classList.remove('on');cv.focus({preventScroll:true});}
 document.getElementById('seephoto').addEventListener('click',showPhoto);
 document.getElementById('pclose').addEventListener('click',hidePhoto);
