@@ -36,6 +36,7 @@
   --gutter:clamp(20px,5.5vw,72px);
   --sec:clamp(96px,18vw,220px);
   --radius:2px;
+  --r-img:14px;
   --ease:cubic-bezier(.22,1,.36,1);
   --ease-io:cubic-bezier(.76,0,.24,1);
   --hdr:64px;
@@ -228,13 +229,13 @@ figure{margin:0}
 .js-img{position:relative;overflow:hidden;background:var(--linho)}
 .js-img img{width:100%;height:100%;object-fit:cover}
 .js-img figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 16px;font-size:.8rem;font-weight:600;color:var(--marfim);background:linear-gradient(0deg,rgba(20,24,16,.55),transparent);z-index:2}
-.reveal-img{clip-path:inset(12% 6% 12% 6%);transition:clip-path 1.4s var(--ease)}
+.reveal-img{clip-path:inset(12% 6% 12% 6% round var(--r,0px));transition:clip-path 1.4s var(--ease)}
 .reveal-img img{transform:scale(1.18);transition:transform 1.8s var(--ease)}
-.reveal-img.is-in{clip-path:inset(0)}
+.reveal-img.is-in{clip-path:inset(0 round var(--r,0px))}
 .reveal-img.is-in img{transform:scale(1)}
-.arch{border-radius:999px 999px 0 0}
-.arch.reveal-img{clip-path:inset(18% 0 0 0 round 999px 999px 0 0)}
-.arch.reveal-img.is-in{clip-path:inset(0 0 0 0 round 999px 999px 0 0)}
+.arch{border-radius:999px 999px var(--r-img) var(--r-img)}
+.arch.reveal-img{clip-path:inset(18% 0 0 0 round 999px 999px var(--r-img) var(--r-img))}
+.arch.reveal-img.is-in{clip-path:inset(0 0 0 0 round 999px 999px var(--r-img) var(--r-img))}
 
 /* marquee */
 .marquee{padding-block:clamp(56px,12vw,140px);overflow:hidden;border-bottom:1px solid var(--line)}
@@ -477,6 +478,11 @@ figure{margin:0}
 .tourbox__close span+span{transform:rotate(-45deg)}
 .tourbox__title{display:none;font-family:var(--serif);font-size:1.3rem;padding:8px 16px;border-radius:999px;background:rgba(38,29,21,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
+
+/* Fotos emolduradas (com respiro ao redor): cantos arredondados. Fotos de tela cheia ficam retas. */
+.g-btn,.baths__img,.laundry__img,.plan__stage{--r:var(--r-img);border-radius:var(--r-img)}
+.g-btn:focus-visible{outline-offset:2px;border-radius:var(--r-img)}
+
 /* ==========================================================================
    >= 600
    ========================================================================== */
@@ -553,6 +559,7 @@ figure{margin:0}
   .facts .fact--xl .fact__n{font-size:min(17vw,15rem);line-height:.8}
   .facts .fact--xl .thumbs{flex-basis:100%}
   .facts .thumbs{position:static!important;flex-direction:row!important;align-items:center!important;margin-top:auto!important;padding-top:18px}
+  .casa__feature,.tour-card,.film__frame{--r:var(--r-img);border-radius:var(--r-img)}
   .film__frame{aspect-ratio:16/9;margin-inline:var(--gutter);max-width:calc(1680px - var(--gutter)*2)}
   @supports (margin-inline:max(0px)){.film__frame{margin-inline:max(var(--gutter),calc((100vw - 1680px)/2 + var(--gutter)))}}
 

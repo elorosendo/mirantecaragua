@@ -61,8 +61,8 @@ window.SITE = {
      label: legenda discreta exibida junto ao aviso de imagem ilustrativa. */
   heroSlides: [
     { key: "facadeNight", label: "Fachada ao anoitecer", pos: "36% 50%" },
-    { key: "facadeDay",   label: "Fachada", pos: "40% 50%" },
     { key: "backyard",    label: "Quintal", pos: "38% 55%" },
+    { key: "laundry",     label: "Lavanderia externa", pos: "50% 55%" },
   ],
   heroInterval: 6000,      // ms por imagem
 
