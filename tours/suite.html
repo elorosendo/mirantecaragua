@@ -139,14 +139,14 @@ function door(ax,c,d,a0,a1,col,fcol,hingeLow){
  B(hp-0.03,0.99,hp+0.03,1.06,'#8f8c84',0,0.02,-0.028);
 }
 function win(ax,c,d,a0,a1,z0,z1,o){
- o=o||{};var W='#f4f1ea';
+ o=o||{};var W='#f4f1ea',BK='#17181a';
  function B(p0,q0,p1,q1,cc,k,off0,off1,al){if(ax==='y')box(p0,c+d*off0,q0,p1,c+d*off1,q1,cc,k,al);else box(c+d*off0,p0,q0,c+d*off1,p1,q1,cc,k,al);}
  B(a0,z0,a1,z1,o.glow||'#ffffff',o.glow?6:9,0.05,0.06);
  var m=(a0+a1)/2;
  if(o.louver){var n=Math.round((z1-z0)/0.055);for(var i=0;i<n;i++){var zz=z0+0.03+i*(z1-z0-0.06)/n;B(a0+0.03,zz,m-0.01,zz+0.03,'#f7f4ec',0,0.015,0.032);}}
  B(m+0.01,z0+0.03,a1-0.03,z1-0.03,'#cfe6ea',0,0.02,0.022,0.14);
- B(a0,z0,a0+0.04,z1,W,0,-0.01,0.05);B(a1-0.04,z0,a1,z1,W,0,-0.01,0.05);B(a0,z0,a1,z0+0.04,W,0,-0.01,0.05);B(a0,z1-0.04,a1,z1,W,0,-0.01,0.05);
- if(o.louver){B(m-0.02,z0,m+0.02,z1,W,0,-0.02,0.05);B(m-0.02,z0+0.4*(z1-z0),m+0.02,z0+0.4*(z1-z0)+0.01,'#9a978f',0,-0.026,-0.02);}
+ B(a0,z0,a0+0.04,z1,BK,0,-0.01,0.05);B(a1-0.04,z0,a1,z1,BK,0,-0.01,0.05);B(a0,z0,a1,z0+0.04,BK,0,-0.01,0.05);B(a0,z1-0.04,a1,z1,BK,0,-0.01,0.05);
+ if(o.louver){B(m-0.02,z0,m+0.02,z1,BK,0,-0.02,0.05);B(m-0.02,z0+0.4*(z1-z0),m+0.02,z0+0.4*(z1-z0)+0.01,'#0c0c0e',0,-0.026,-0.02);}
  if(o.sill)B(a0-0.04,z0-0.03,a1+0.04,z0,W,0,-0.05,0.05);
  if(o.curtain){var cc='#f6f2e8',w=0.34;
   B(a0-0.32,0.05,a0+w-0.32+0.2,2.65,cc,8,-0.1,-0.115,0.55);B(a1-0.2+0.0,0.05,a1+0.32,2.65,cc,8,-0.1,-0.115,0.55);
@@ -395,7 +395,7 @@ window.addEventListener('keydown',function(e){
  else if(e.key==='Home'){document.getElementById('reset').click();}
 });
 /* photo */
-function showPhoto(){var r=ROOMS[cur];document.getElementById('pimg').src=PHOTOS[r.photo];document.getElementById('pcap').textContent=r.pcap;document.getElementById('photo').classList.add('on');}
+function showPhoto(){var r=ROOMS[cur];document.getElementById('pimg').src=PHOTOS[r.photo];document.getElementById('pcap').textContent=r.pcap+' · Cor das esquadrias na foto anterior a esta revisão (referência histórica, não alterada)';document.getElementById('photo').classList.add('on');}
 function hidePhoto(){document.getElementById('photo').classList.remove('on');cv.focus({preventScroll:true});}
 document.getElementById('seephoto').addEventListener('click',showPhoto);
 Array.prototype.forEach.call(roomsEl.children,function(b){b.addEventListener('click',function(){setRoom(+b.getAttribute('data-i'));cv.focus({preventScroll:true});});});
