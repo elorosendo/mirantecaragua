@@ -1,0 +1,114 @@
+/* ==========================================================================
+   CONFIGURAÇÃO CENTRAL DO LANÇAMENTO
+   --------------------------------------------------------------------------
+   Tudo o que muda entre empreendimentos vive aqui. Para um próximo
+   lançamento, duplique o projeto e edite apenas este arquivo + /assets.
+
+   Regra de ouro: campo vazio ("" ou null) = o site esconde aquele elemento.
+   Nunca preencha com dados não confirmados.
+   ========================================================================== */
+
+window.SITE = {
+  /* ---------- Marca ---------- */
+  brand: {
+    name: "Estância Mirante",          // nome de trabalho (confirmar)
+    tagline: "Uma casa. Infinitas possibilidades.",
+    city: "Caraguatatuba",
+    state: "SP",
+  },
+
+  /* ---------- Contato comercial ----------
+     whatsapp: apenas dígitos, com DDI + DDD. Ex.: "5512999999999".
+     Enquanto estiver vazio, todos os botões de WhatsApp ficam ocultos
+     e o bloco de contato mostra a mensagem "canal em configuração". */
+  contact: {
+    whatsapp: "",
+    message: "Olá! Vi o site da Estância Mirante e quero conhecer a casa.",
+    visitMessage: "Olá! Gostaria de agendar uma visita à casa da Estância Mirante.",
+    agentName: "",       // ex.: "Nome do corretor"
+    creci: "",           // ex.: "CRECI 000000-F"
+    phoneDisplay: "",    // ex.: "(12) 99999-9999"
+    email: "",
+    instagram: "",       // URL completa
+  },
+
+  /* ---------- Download do book / apresentação ---------- */
+  downloads: {
+    book: "",            // ex.: "assets/docs/apresentacao.pdf"
+  },
+
+  /* ---------- Imagens ----------
+     Cada imagem usa dois tamanhos: <base>-800.webp e <base>-1600.webp.
+     `optional: true` = arquivo ainda não enviado. O site testa se ele
+     existe; se não existir, simplesmente não aparece (sem quebrar layout).
+     Para incluir uma imagem nova, basta salvar os arquivos com o nome
+     indicado em assets/img/. */
+  images: {
+    facadeDay:   { base: "assets/img/a01-fachada-dia",     alt: "Fachada da casa ao entardecer, com jardim frontal e caminho de acesso",                optional: true },
+    living:      { base: "assets/img/a02-sala-cozinha",    alt: "Sala e cozinha integradas, com sofá, mesa de centro e bancada",                         optional: true },
+    suite:       { base: "assets/img/a03-suite",           alt: "Suíte com cama de casal, armário e janela com luz natural",                              optional: true },
+    kids:        { base: "assets/img/a04-quarto-infantil", alt: "Segundo quarto ambientado como quarto infantil, com cama de solteiro, armário e escrivaninha" },
+    flex:        { base: "assets/img/a05-quarto-flexivel", alt: "Terceiro quarto ambientado como home office e quarto de hóspedes" },
+    suiteBath:   { base: "assets/img/a06-banheiro-suite",  alt: "Banheiro da suíte com bancada escura, box de vidro e janela" },
+    socialBath:  { base: "assets/img/a07-banheiro-social", alt: "Banheiro social com box de vidro e bancada",                                                optional: true },
+    laundry:     { base: "assets/img/a08-lavanderia",      alt: "Lavanderia externa aberta com máquina, tanque e prateleira" },
+    corridor:    { base: "assets/img/a09-corredor",        alt: "Corredor lateral gramado ao longo da casa",                                              optional: true },
+    backyard:    { base: "assets/img/a11-quintal",         alt: "Quintal com gramado, piso e mesa de jardim ao fim da tarde" },
+    facadeNight: { base: "assets/img/a12-fachada-noite",   alt: "Fachada da casa à noite com a janela iluminada",                                        optional: true },
+  },
+
+  /* Imagem do hero: tenta a primeira disponível da lista. */
+  heroOrder: ["facadeDay", "backyard"],
+
+  /* ---------- Galeria (ordem = narrativa) ---------- */
+  gallery: [
+    { key: "facadeDay",  room: "Fachada",          note: "Chegar em casa" },
+    { key: "living",     room: "Sala e cozinha",   note: "Integradas, 6,70 m" },
+    { key: "suite",      room: "Suíte",            note: "Descanso" },
+    { key: "kids",       room: "Segundo quarto",   note: "Para crescer" },
+    { key: "flex",       room: "Terceiro quarto",  note: "Trabalho e hóspedes" },
+    { key: "suiteBath",  room: "Banheiro da suíte",note: "Luz natural" },
+    { key: "socialBath", room: "Banheiro social",  note: "Para a família" },
+    { key: "laundry",    room: "Lavanderia",       note: "Externa e aberta" },
+    { key: "corridor",   room: "Corredor lateral", note: "1,95 m de respiro" },
+    { key: "backyard",   room: "Quintal",          note: "Ao ar livre" },
+  ],
+
+  /* ---------- Filme ----------
+     src: MP4 web (1080p, H.264). Deixe vazio enquanto não houver versão
+     aprovada: o bloco vira uma sequência cinematográfica de imagens. */
+  film: {
+    src: "",                 // ex.: "assets/video/filme-residencia-1080.mp4"
+    poster: "facadeDay",     // chave de imagem; se não existir usa o hero
+    duration: "82 s",
+  },
+
+  /* Clipes curtos (6 s) para momentos pontuais. Opcional. */
+  clips: {
+    backyard: "",            // ex.: "assets/video/v02-quintal.mp4"
+  },
+
+  /* ---------- Plantas ---------- */
+  plans: [
+    { id: "cotada",    label: "Cotada",     src: "", alt: "Planta baixa cotada, sem móveis" },     // ex.: "assets/plantas/p01-cotada.webp"
+    { id: "mobiliada", label: "Mobiliada",  src: "", alt: "Planta baixa mobiliada e cotada" },     // ex.: "assets/plantas/p02-mobiliada.webp"
+  ],
+  planDownload: "",          // ex.: "assets/plantas/planta-cotada.pdf"
+
+  /* ---------- Localização ----------
+     Preencher SOMENTE após confirmação. Campos vazios = ocultos. */
+  location: {
+    confirmed: false,
+    neighborhood: "",        // ex.: "Estância Mirante"
+    address: "",
+    mapsEmbed: "",           // URL de embed do Google Maps
+    mapsLink: "",
+    nearby: [
+      // { place: "Praia ...", time: "5 min de carro" },
+    ],
+  },
+
+  /* ---------- Textos legais ---------- */
+  legal:
+    "Imagens ilustrativas geradas digitalmente. Mobiliário, decoração, paisagismo e acessórios não estão incluídos. Acabamentos sujeitos ao memorial descritivo.",
+};
