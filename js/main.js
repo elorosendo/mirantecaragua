@@ -275,26 +275,11 @@
       });
       $(".js-tour-rooms").hidden = false;
 
-      // setas: na seção deslizam os botões; na tela cheia vão ao ambiente anterior/próximo
-      const strip = $(".js-tour-chips"), arrows = $(".js-chips-arrows");
-      const page = (d) => strip.scrollBy({ left: d * strip.clientWidth * 0.7, behavior: reduce ? "auto" : "smooth" });
-      $(".js-chips-prev").addEventListener("click", () => page(-1));
-      $(".js-chips-next").addEventListener("click", () => page(1));
-      const fit = () => { arrows.hidden = strip.scrollWidth <= strip.clientWidth + 2; };
-      fit(); window.addEventListener("resize", fit);
-      $$("img", strip).forEach((i) => i.addEventListener("load", fit));
+      const strip = $(".js-tour-chips");
       scrollable(strip);
       scrollable(nav);
-      const step = (d) => {
-        const i = tourChips.findIndex((c) => c.hasAttribute("aria-current"));
-        openTour(tours[(i + d + tours.length) % tours.length]);
-      };
-      $(".js-tour-prev").addEventListener("click", () => step(-1));
-      $(".js-tour-next").addEventListener("click", () => step(1));
     } else {
       nav.hidden = true;
-      $(".js-tour-prev").hidden = true;
-      $(".js-tour-next").hidden = true;
     }
 
     $$(".js-open-tour").forEach((btn) => {
