@@ -29,7 +29,7 @@ Tudo fica em `js/config.js`. **Campo vazio = elemento oculto.** O site nunca mos
 | WhatsApp | `contact.whatsapp` (só dígitos, ex.: `5512999999999`) | ativa os botões de contato, o CTA fixo e o botão do menu |
 | Corretor | `contact.agentName`, `creci`, `phoneDisplay`, `email` | bloco de identificação abaixo dos botões |
 | Apresentação | `downloads.book` | botão "Baixar apresentação" |
-| Filme | `film.src` (MP4 1080p H.264) | troca a prévia em imagens pelo player sob demanda |
+| Filme | `film.src` (MP4 H.264), `film.poster`, `film.portrait` | player sob demanda; `portrait: true` para vídeo vertical |
 | Clipe do quintal | `clips.backyard` (MP4 curto, mudo) | vídeo em loop no fundo da seção "Ao ar livre" |
 | Plantas | `plans[].src` + `planDownload` | visualizador com alternância cotada/mobiliada e zoom |
 | Visitas 360° | `tours[]` (arquivo em `tours/` + poster) | seção "Visita 360°"; com 2 ou mais, aparecem os botões de ambiente na seção e na barra da tela cheia |

@@ -55,6 +55,7 @@ window.SITE = {
     laundry:     { base: "assets/img/a08-lavanderia",      alt: "Lavanderia externa aberta com máquina, tanque e prateleira" },
     corridor:    { base: "assets/img/a09-corredor",        alt: "Corredor lateral gramado ao longo da casa",                                              optional: true },
     backyard:    { base: "assets/img/a11-quintal",         alt: "Quintal com gramado, piso e mesa de jardim ao fim da tarde" },
+    filmPoster:  { base: "assets/img/filme-capa",          alt: "Capa do filme: fachada da casa com o título Um novo lugar para chamar de seu" },
     facadeNight: { base: "assets/img/a12-fachada-noite",   alt: "Fachada da casa ao anoitecer, com a janela iluminada, jardim frontal e a passagem lateral com arandelas acesas" },
   },
 
@@ -87,9 +88,10 @@ window.SITE = {
      src: MP4 web (1080p, H.264). Deixe vazio enquanto não houver versão
      aprovada: o bloco vira uma sequência cinematográfica de imagens. */
   film: {
-    src: "",                 // ex.: "assets/video/filme-residencia-1080.mp4"
-    poster: "facadeNight",     // chave de imagem; se não existir usa o hero
-    duration: "82 s",
+    src: "assets/filme_final_leve.mp4",
+    poster: "filmPoster",    // chave de imagem; se não existir usa o hero
+    duration: "55 s",
+    portrait: true,          // vídeo vertical (898 × 1590): o quadro segue essa proporção
   },
 
   /* Clipes curtos (6 s) para momentos pontuais. Opcional. */

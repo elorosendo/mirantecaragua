@@ -363,10 +363,11 @@
     const posterKey = avail.has(S.film.poster) ? S.film.poster : (heroSlides[0] || {}).key;
 
     if (S.film.src) {
+      if (S.film.portrait) box.classList.add("film__frame--portrait");
       const p = document.createElement("button");
       p.className = "film__poster";
       p.setAttribute("aria-label", "Reproduzir o filme da residência");
-      if (posterKey) p.append(img(posterKey, { sizes: "100vw" }));
+      if (posterKey) p.append(img(posterKey, { sizes: S.film.portrait ? "(min-width:900px) 50vh, 100vw" : "100vw" }));
       p.insertAdjacentHTML("beforeend", `<span class="film__play"><svg aria-hidden="true"><use href="#play"/></svg></span>`);
       p.addEventListener("click", () => {
         const v = document.createElement("video");
