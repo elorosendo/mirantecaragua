@@ -57,6 +57,7 @@ window.SITE = {
     corridor:    { base: "assets/img/a09-corredor",        alt: "Passagem lateral gramada ao longo da casa, com a lavanderia aberta e o quintal ao fundo" },
     backyard:    { base: "assets/img/a11-quintal",         alt: "Quintal com gramado, piso e mesa de jardim ao fim da tarde" },
     filmPoster:  { base: "assets/img/filme-capa",          alt: "Capa do filme: fachada da casa com o título Um novo lugar para chamar de seu" },
+    garage:      { base: "assets/img/a10-garagem",         alt: "Garagem descoberta com faixas de concreto no gramado, muros bege e portão preto de lâminas horizontais" },
     facadeNight: { base: "assets/img/a12-fachada-noite",   alt: "Fachada da casa ao anoitecer, com a janela iluminada, jardim frontal e a passagem lateral com arandelas acesas" },
   },
 
@@ -71,19 +72,20 @@ window.SITE = {
 
   /* ---------- Galeria (ordem = narrativa) ---------- */
   gallery: [
-    { key: "facadeDay",  room: "Fachada",          note: "Chegar em casa" },
-    { key: "living",     room: "Sala de estar",    note: "Integrada à cozinha" },
-    { key: "livingWide", room: "Sala e cozinha",   note: "6,70 m integrados" },
-    { key: "kitchen",    room: "Cozinha",          note: "Balcão com pia" },
-    { key: "suite",      room: "Suíte",            note: "Descanso" },
-    { key: "kids",       room: "Segundo quarto",   note: "Para crescer" },
-    { key: "flex",       room: "Terceiro quarto",  note: "Trabalho e hóspedes" },
-    { key: "suiteBath",  room: "Banheiro da suíte",note: "Luz natural" },
-    { key: "socialBath", room: "Banheiro social",  note: "Para a família" },
-    { key: "laundry",    room: "Lavanderia",       note: "Externa e aberta" },
-    { key: "corridor",   room: "Passagem lateral", note: "1,95 m até o quintal" },
-    { key: "backyard",   room: "Quintal",          note: "Ao ar livre" },
-    { key: "facadeNight",room: "Ao anoitecer",     note: "A casa acesa" },
+    { key: "facadeDay",  room: "Fachada",           note: "Chegar em casa" },
+    { key: "living",     room: "Sala de estar",     note: "3,70 × 4,50 m, integrada à cozinha" },
+    { key: "livingWide", room: "Sala e cozinha",    note: "6,70 m integrados" },
+    { key: "kitchen",    room: "Cozinha",           note: "3,70 × 2,20 m, com balcão e pia" },
+    { key: "suite",      room: "Suíte",             note: "3,70 × 3,20 m, com banheiro próprio" },
+    { key: "suiteBath",  room: "Banheiro da suíte", note: "Com janela no box" },
+    { key: "kids",       room: "Quarto 2",          note: "2,65 × 3,20 m · hoje infantil, amanhã estudos" },
+    { key: "flex",       room: "Quarto 3",          note: "2,65 × 3,20 m · home office ou hóspedes" },
+    { key: "socialBath", room: "Banheiro social",   note: "Para a família e as visitas" },
+    { key: "laundry",    room: "Lavanderia",        note: "Externa e aberta" },
+    { key: "corridor",   room: "Passagem lateral",  note: "1,95 m até o quintal" },
+    { key: "backyard",   room: "Quintal",           note: "6,00 × 4,50 m, privativo" },
+    { key: "garage",     room: "Garagem",           note: "Descoberta, 6,00 × 5,40 m" },
+    { key: "facadeNight",room: "Ao anoitecer",      note: "A casa acesa" },
   ],
 
   /* ---------- Filme ----------

@@ -53,6 +53,12 @@
     renderFactThumbs();
     renderFilm();
     renderPlans();
+    const ps = $(".js-plan-simple");
+    if (ps) {
+      drawPlan(ps, true);
+      const pc = $(".js-plan-cotada"), P = (S.plans || []).filter((x) => x.src);
+      if (pc && P.length) pc.addEventListener("click", () => openLB(P.map((x) => ({ src: x.zoom || x.src, alt: x.alt, cap: `Planta ${x.label.toLowerCase()}`, sub: "Role para percorrer · toque para aproximar" })), 0, true));
+    }
     renderPlace();
     renderContact();
     initReveals();
@@ -361,7 +367,7 @@
     if (parent) parent.append(e);
     return e;
   };
-  function drawPlan() {
+  function drawPlan(stage = tplanStage, inPage = false) {
     const rooms = S.planRooms || [];
     const LOT = [6, 31.1], LX = 6.7, FS = 0.62, PAD = 0.4;
     // etiquetas clicáveis à direita, na altura do cômodo (afastadas se ficarem coladas)
@@ -377,7 +383,7 @@
     // cômodos
     rooms.forEach((r) => {
       const [x0, y0, x1, y1] = r.r, y = LOT[1] - y1, h = y1 - y0;
-      const here = r.tour && r.tour === curTourId;
+      const here = !inPage && r.tour && r.tour === curTourId;
       el("rect", { x: x0, y, width: x1 - x0, height: h, class: "tp-room" + (r.open ? " is-open" : "") + (r.tour ? " has-tour" : "") + (here ? " is-here" : "") }, svg);
       const cx = (x0 + x1) / 2, cy = y + h / 2;
       if (r.vertical) {
@@ -394,7 +400,7 @@
     el("rect", { x: 0.1, y: LOT[1] - 26.6, width: 3.85, height: 21.2, class: "tp-house" }, svg);
     // etiquetas
     tags.forEach(({ r, cy, ty }) => {
-      const t = tours.find((x) => x.id === r.tour), here = r.tour === curTourId;
+      const t = tours.find((x) => x.id === r.tour), here = !inPage && r.tour === curTourId;
       const cx = (r.r[0] + r.r[2]) / 2;
       el("path", { d: `M${cx} ${cy} L${LX - 0.25} ${cy} L${LX} ${ty}`, class: "tp-lead" + (here ? " is-here" : "") }, svg);
       const g = el("g", { class: "tp-tag" + (here ? " is-here" : ""), tabindex: 0, role: "button", "aria-label": here ? `${r.label} (você está aqui)` : `Abrir a visita 360° de ${r.label}` }, svg);
@@ -402,12 +408,12 @@
       const txt = el("text", { x: LX + PAD, y: ty, class: "tp-label" }, g);
       txt.textContent = here ? `${r.label} · você está aqui` : r.label;
       g.dataset.w = (here ? r.label.length + 17 : r.label.length);
-      const go = () => { closePlan(); if (t.id !== curTourId) openTour(t); };
+      const go = () => { closePlan(); if (inPage || t.id !== curTourId) openTour(t); };
       g.addEventListener("click", go);
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
       g._pill = pill; g._txt = txt;
     });
-    tplanStage.replaceChildren(svg);
+    stage.replaceChildren(svg);
     // largura das etiquetas pelo texto real
     $$(".tp-tag", svg).forEach((g) => {
       let w;
@@ -533,6 +539,7 @@
 
   /* ---------- plantas ---------- */
   async function renderPlans() {
+    if (!$(".js-plan-stage")) { const dl = $(".js-plan-dl"); if (dl && S.planDownload) { dl.href = S.planDownload; dl.target = "_blank"; dl.rel = "noopener"; dl.hidden = false; } return; }
     const tog = $(".js-plan-toggle"), stage = $(".js-plan-stage");
     const ok = await Promise.all(S.plans.map((p) => probe(p.src)));
     const plans = S.plans.filter((_, i) => ok[i]);

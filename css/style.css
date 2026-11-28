@@ -548,6 +548,24 @@ figure{margin:0}
 .suite .btn{justify-self:start;margin-top:6px}
 .baths__grid figure:only-of-type{width:auto;margin:0}
 
+/* ---------- versão enxuta ---------- */
+.casa__lede{margin-top:20px;max-width:40ch;color:var(--ink-soft);font-size:1.02rem}
+.casa--short{padding-bottom:var(--sec)}
+.film--compact{padding-block:calc(var(--sec) * .6)}
+.film--compact .display{font-size:clamp(2.6rem,11vw,5.5rem);margin-bottom:clamp(24px,5vw,48px)}
+.film--compact .film__frame{width:min(100% - 2 * var(--gutter),340px);height:auto;margin-inline:auto;border-radius:var(--r-img);--r:var(--r-img)}
+.plan__simple{display:grid;gap:16px;justify-items:center}
+.plan__draw{width:100%;max-width:440px;height:min(78svh,720px);background:var(--oliva-deep);border-radius:var(--r-img);padding:16px 14px;color:var(--marfim)}
+.plan__draw .tplan__svg{position:static;width:100%;height:100%}
+.plan__hint{font-size:.85rem;color:var(--ink-soft);text-align:center}
+.plan__simple .plan__actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0}
+.plan__specs{width:100%;max-width:560px;border-top:1px solid var(--ink)}
+.plan__specs summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px;font-family:var(--serif);font-size:1.4rem}
+.plan__specs summary::-webkit-details-marker{display:none}
+.plan__specs summary::after{content:"+";font-family:var(--sans);font-size:1.4rem;transition:transform .3s}
+.plan__specs[open] summary::after{transform:rotate(45deg)}
+.plan__specs .specs{border-top:0}
+
 /* ==========================================================================
    >= 600
    ========================================================================== */
@@ -636,6 +654,7 @@ figure{margin:0}
   .casa__feature,.tour-card,.film__frame{--r:var(--r-img);border-radius:var(--r-img)}
   .film__frame{aspect-ratio:16/9;margin-inline:var(--gutter);max-width:calc(1680px - var(--gutter)*2)}
   @supports (margin-inline:max(0px)){.film__frame{margin-inline:max(var(--gutter),calc((100vw - 1680px)/2 + var(--gutter)))}}
+  .film--compact .film__frame.film__frame--portrait{height:min(70vh,640px)}
   .film__frame.film__frame--portrait{aspect-ratio:974/1682;height:min(86vh,980px);width:auto;max-width:none;margin-inline:auto}
   .film__meta{text-align:center}
 
