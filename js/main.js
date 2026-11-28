@@ -681,39 +681,78 @@
   $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("menu-open")) { setMenu(false); mbtn.focus(); } });
 
-  /* ---------- lightbox ---------- */
+  /* ---------- lightbox ----------
+     Fotos: faixa com rolagem lateral (deslizar, rodinha, arrastar) e
+     seletor de barras embaixo. Planta: imagem única com zoom. */
   const lb = $(".lb");
   const lbImg = $(".lb__stage img", lb), lbStage = $(".lb__stage", lb);
-  let slides = [], li = 0;
+  const lbTrack = $(".lb__track", lb), lbDots = $(".lb__dots", lb);
+  let slides = [], li = 0, isPlanLB = false;
   function openLB(list, i, isPlan = false) {
-    slides = list; li = i;
+    slides = list; li = i; isPlanLB = isPlan;
     lb.classList.toggle("lb--plan", isPlan);
-    $(".lb__nav", lb).hidden = list.length < 2;
-    showLB();
+    lbStage.hidden = !isPlan;
+    lbTrack.hidden = isPlan;
+    lbDots.replaceChildren();
+    lbDots.hidden = list.length < 2;
+    if (isPlan) {
+      lbStage.classList.remove("is-zoom");
+      lbStage.scrollTop = 0; lbStage.scrollLeft = 0;
+      lbImg.src = list[i].src; lbImg.alt = list[i].alt;
+    } else {
+      lbTrack.replaceChildren(...list.map((s) => {
+        const f = document.createElement("figure");
+        f.className = "lb__slide";
+        const im = new Image();
+        im.src = s.src; im.alt = s.alt; im.decoding = "async"; im.draggable = false;
+        f.append(im);
+        return f;
+      }));
+    }
+    list.forEach((s, j) => {
+      const d = document.createElement("button");
+      d.type = "button"; d.className = "lb__dot"; d.innerHTML = "<i></i>";
+      d.setAttribute("aria-label", `Foto ${j + 1}: ${s.cap}`);
+      d.addEventListener("click", () => goTo(j));
+      lbDots.append(d);
+    });
     lb.showModal();
     document.body.classList.add("is-locked");
+    if (!isPlan) lbTrack.scrollLeft = i * lbTrack.clientWidth;
+    setLB(i);
     onScroll();
   }
-  function showLB() {
-    const s = slides[li];
-    lbStage.classList.remove("is-zoom");
-    lbStage.scrollTop = 0;
-    lbStage.scrollLeft = 0;
-    lbImg.style.opacity = 0;
-    const n = new Image();
-    n.onload = () => { lbImg.src = s.src; lbImg.alt = s.alt; lbImg.style.opacity = 1; };
-    n.src = s.src;
-    $(".lb__count", lb).textContent = `${pad(li + 1)} / ${pad(slides.length)}`;
+  function setLB(i) {
+    li = i;
+    const s = slides[i];
+    $(".lb__count", lb).textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
     const cap = $(".lb__cap", lb);
     cap.textContent = s.cap;
     if (s.sub) { const sm = document.createElement("small"); sm.textContent = s.sub; cap.append(sm); }
+    $$(".lb__dot", lbDots).forEach((d, j) => {
+      d.classList.toggle("on", j === i);
+      if (j === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+    });
   }
-  const go = (d) => { if (slides.length < 2) return; li = (li + d + slides.length) % slides.length; showLB(); };
-  $(".lb__prev", lb).addEventListener("click", () => go(-1));
-  $(".lb__next", lb).addEventListener("click", () => go(1));
+  function goTo(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (isPlanLB) { lbImg.src = slides[i].src; lbImg.alt = slides[i].alt; lbStage.classList.remove("is-zoom"); setLB(i); return; }
+    lbTrack.scrollTo({ left: i * lbTrack.clientWidth, behavior: reduce ? "auto" : "smooth" });
+  }
+  let lbRaf;
+  lbTrack.addEventListener("scroll", () => {
+    cancelAnimationFrame(lbRaf);
+    lbRaf = requestAnimationFrame(() => {
+      const i = Math.round(lbTrack.scrollLeft / lbTrack.clientWidth);
+      if (i !== li && slides[i]) setLB(i);
+    });
+  }, { passive: true });
+  scrollable(lbTrack);
+  window.addEventListener("resize", () => { if (lb.open && !isPlanLB) lbTrack.scrollLeft = li * lbTrack.clientWidth; });
   $(".lb__close", lb).addEventListener("click", () => lb.close());
   lb.addEventListener("close", () => { document.body.classList.remove("is-locked"); onScroll(); });
-  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") goTo(li + 1); if (e.key === "ArrowLeft") goTo(li - 1); });
+  // zoom só na planta
   lbImg.addEventListener("click", (e) => {
     const z = lbStage.classList.toggle("is-zoom");
     if (z) {
@@ -724,14 +763,4 @@
       });
     }
   });
-  // swipe
-  let tx = null, ty = 0;
-  lbStage.addEventListener("touchstart", (e) => { if (e.touches.length === 1 && !lbStage.classList.contains("is-zoom")) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
-  lbStage.addEventListener("touchend", (e) => {
-    if (tx === null || lb.classList.contains("lb--plan")) return; // na planta, o gesto vertical é rolagem
-    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
-    else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) lb.close();
-    tx = null;
-  }, { passive: true });
 })();

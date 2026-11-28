@@ -443,7 +443,17 @@ figure{margin:0}
 .lb--plan .lb__stage.is-zoom img{width:max(220%,1400px)}
 .lb__cap{font-family:var(--serif);font-size:1.4rem;line-height:1.1}
 .lb__cap small{display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-top:4px}
-.lb__nav{display:flex;gap:8px}
+.lb__track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;min-height:0;cursor:grab}
+.lb__track::-webkit-scrollbar{display:none}
+.lb__slide{flex:0 0 100%;margin:0;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always;padding-inline:var(--gutter);min-height:0}
+.lb__slide img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;border-radius:var(--r-img)}
+.lb__bottom{flex-direction:column;align-items:stretch;gap:12px}
+.lb__dots{display:flex;gap:4px}
+.lb__dots[hidden]{display:none}
+.lb__dot{flex:1;min-width:0;height:28px;display:grid;align-items:center}
+.lb__dot i{display:block;height:2px;background:rgba(244,239,230,.28);transition:background .3s}
+.lb__dot.on i{background:var(--marfim)}
+.lb__dot:hover i{background:rgba(244,239,230,.6)}
 
 
 /* ---------- Visita 360 ---------- */
