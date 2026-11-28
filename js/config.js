@@ -107,6 +107,7 @@ window.SITE = {
      A primeira da lista é a visita em destaque. Lista vazia = seção oculta. */
   tours: [
     { id: "sala-cozinha",    room: "Sala e cozinha",     src: "tours/sala-cozinha.html",    poster: "assets/img/tour-sala-cozinha",    alt: "Vista 3D da sala e cozinha integradas, vazias, com o balcão de granito e frente verde",  note: "Demonstração ilustrativa" },
+    { id: "corredor",        room: "Corredor",           src: "tours/corredor.html",        poster: "assets/img/tour-corredor",        alt: "Vista 3D do corredor interno com as portas de madeira dos quartos e do banheiro social", note: "Demonstração ilustrativa" },
     { id: "banheiro-social", room: "Banheiro social",    src: "tours/banheiro-social.html", poster: "assets/img/tour-banheiro-social", alt: "Vista 3D do banheiro social com bancada de granito, vaso e janela alta preta",          note: "Demonstração ilustrativa" },
     { id: "suite",           room: "Suíte",              src: "tours/suite.html",           poster: "assets/img/tour-suite",           alt: "Vista 3D da suíte vazia, com janela preta",                                               note: "Demonstração ilustrativa" },
     { id: "banheiro-suite",  room: "Banheiro da suíte",  src: "tours/banheiro-suite.html",  poster: "assets/img/tour-banheiro-suite",  alt: "Vista 3D do banheiro da suíte com bancada de granito e vaso",                             note: "Demonstração ilustrativa" },
@@ -128,7 +129,7 @@ window.SITE = {
     { label: "Quarto 2",          tour: "quarto-solteiro", r: [1.225, 18.2, 3.875, 21.4] },
     { label: "Banheiro da suíte", tour: "banheiro-suite",  r: [1.225, 21.55, 3.875, 23.1] },
     { label: "Suíte",             tour: "suite",           r: [0.175, 23.25, 3.875, 26.45] },
-    { label: "Corredor", r: [0.175, 12.39, 1.075, 23.1], vertical: true },
+    { label: "Corredor",          tour: "corredor",        r: [0.175, 12.39, 1.075, 21.52] },
     { label: "Passagem lateral", r: [3.95, 5.4, 6, 26.6], vertical: true, open: true },
     { label: "Quintal",           tour: "quintal",         r: [0, 26.6, 6, 31.1], open: true },
   ],

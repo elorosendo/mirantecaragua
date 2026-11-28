@@ -504,7 +504,7 @@ figure{margin:0}
 .tourbox__close span+span{transform:rotate(-45deg)}
 .tourbox__nav{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-right:8px;min-width:0;scroll-padding-inline:24px;-webkit-overflow-scrolling:touch}
 .tourbox__nav::-webkit-scrollbar{display:none}
-.tnav{flex:0 0 auto;background:rgba(255,255,255,.08);color:var(--marfim);min-height:44px;padding-right:16px;font-size:.85rem}
+.tnav{flex:0 0 auto;background:rgba(255,255,255,.08);color:var(--marfim);min-height:44px;padding:0 16px;font-size:.85rem}
 .tnav img{width:36px;height:36px}
 .tnav:hover{background:rgba(255,255,255,.16)}
 .tnav[aria-current]{background:var(--marfim);color:var(--grafite)}

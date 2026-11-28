@@ -218,7 +218,7 @@
     const b = document.createElement("button");
     b.className = cls;
     b.type = "button";
-    if (t.poster) {
+    if (t.poster && cls !== "tnav") { // na barra da tela cheia, só o nome
       const i = new Image();
       i.src = `${t.poster}-800.webp`; i.alt = ""; i.loading = "lazy"; i.decoding = "async";
       b.append(i);
