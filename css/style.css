@@ -517,15 +517,26 @@ figure{margin:0}
 .tplan__close{flex:none;width:44px;height:44px;border-radius:50%;position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
 .tplan__close span{position:absolute;left:13px;right:13px;top:50%;height:1.5px;background:currentColor;transform:rotate(45deg)}
 .tplan__close span+span{transform:rotate(-45deg)}
-.tplan__scroll{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 var(--gutter) calc(24px + var(--safe-b));min-height:0}
-.tplan__map{position:relative;width:min(100%,520px);margin-inline:auto;background:#F5F1E8;border-radius:var(--r-img);overflow:hidden}
-.tplan__map img{display:block;width:100%;height:auto;aspect-ratio:2096/7042}
-.tplan__room{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 7px;border-radius:999px;background:var(--oliva-deep);color:var(--marfim);font-size:.74rem;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(0,0,0,.5);transition:transform .25s var(--ease),background .25s}
-.tplan__room i{width:9px;height:9px;border-radius:50%;background:var(--sol);flex:none}
-.tplan__room:hover{transform:translate(-50%,-50%) scale(1.06)}
-.tplan__room.is-here{background:var(--marfim);color:var(--grafite)}
-.tplan__room.is-here i{background:var(--oliva)}
-.tplan__room.is-here::after{content:"Você está aqui";position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);font-size:.62rem;font-weight:600;color:var(--grafite);background:var(--marfim);padding:2px 7px;border-radius:999px;opacity:.9}
+.tplan__stage{position:relative;min-height:0}
+.tplan__svg{position:absolute;top:0;left:var(--gutter);width:calc(100% - 2 * var(--gutter));height:calc(100% - 14px - var(--safe-b));display:block;overflow:visible;font-family:var(--sans)}
+.tp-lot{fill:none;stroke:rgba(244,239,230,.28);stroke-width:.06;stroke-dasharray:.25 .2}
+.tp-room{fill:#F5F1E8;stroke:#2f2b27;stroke-width:.1}
+.tp-room.is-open{fill:#d9d0bd;stroke:rgba(47,43,39,.35);stroke-width:.05}
+.tp-room.has-tour{cursor:default}
+.tp-room.is-here{fill:#c9d1b1}
+.tp-house{fill:none;stroke:#1f1b17;stroke-width:.18}
+.tp-name{fill:#6b6355;font-size:.5px;font-weight:600;text-anchor:middle;dominant-baseline:central;letter-spacing:.01px}
+.tp-name--v{font-size:.42px}
+.tp-dot{fill:var(--sol)}
+.tp-dot.is-here{fill:var(--oliva)}
+.tp-lead{fill:none;stroke:rgba(244,239,230,.45);stroke-width:.05}
+.tp-lead.is-here{stroke:var(--marfim);stroke-width:.07}
+.tp-tag{cursor:pointer;outline:none}
+.tp-pill{fill:var(--oliva);stroke:rgba(244,239,230,.25);stroke-width:.04;transition:fill .2s}
+.tp-label{fill:var(--marfim);font-size:.62px;font-weight:700;dominant-baseline:central}
+.tp-tag:hover .tp-pill,.tp-tag:focus-visible .tp-pill{fill:var(--oliva-deep);stroke:var(--marfim)}
+.tp-tag.is-here .tp-pill{fill:var(--marfim)}
+.tp-tag.is-here .tp-label{fill:var(--grafite)}
 
 
 /* Fotos emolduradas (com respiro ao redor): cantos arredondados. Fotos de tela cheia ficam retas. */

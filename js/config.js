@@ -121,17 +121,21 @@ window.SITE = {
     { id: "quintal",         room: "Quintal",            src: "tours/quintal.html",         poster: "assets/img/tour-quintal",         alt: "Vista 3D do quintal gramado com mesa e quatro cadeiras",                             note: "Demonstração ilustrativa" },
   ],
 
-  /* Cômodos clicáveis na planta aberta a partir das visitas 360° (botão "Ver planta").
-     x/y em % da imagem da planta; só aparecem os que têm visita em `tours`. */
+  /* Planta simplificada aberta pelo botão "Ver planta" das visitas 360°.
+     Retângulos em metros (x a partir da divisa esquerda, y a partir da rua),
+     conforme a planta cotada. `tour` liga o cômodo à visita; sem `tour`, só o nome aparece. */
   planRooms: [
-    { tour: "quintal",         label: "Quintal",            x: 48.8, y: 13.2 },
-    { tour: "suite",           label: "Suíte",              x: 58.6, y: 27.1 },
-    { tour: "banheiro-suite",  label: "Banheiro da suíte",  x: 60.0, y: 32.4 },
-    { tour: "quarto-solteiro", label: "Quarto 2",           x: 55.4, y: 37.6 },
-    { tour: "banheiro-social", label: "Banheiro social",    x: 41.0, y: 56.6 },
-    { tour: "lavanderia",      label: "Lavanderia",         x: 76.0, y: 54.0 },
-    { tour: "sala-cozinha",    label: "Sala e cozinha",     x: 48.0, y: 68.8 },
-    { tour: "garagem",         label: "Garagem",            x: 69.5, y: 86.1 },
+    { label: "Garagem",           tour: "garagem",         r: [0, 0, 6, 5.4], open: true },
+    { label: "Sala e cozinha",    tour: "sala-cozinha",    r: [0.175, 5.55, 3.875, 12.25] },
+    { label: "Banheiro social",   tour: "banheiro-social", r: [1.225, 12.39, 2.725, 14.7] },
+    { label: "Lavanderia",        tour: "lavanderia",      r: [2.725, 12.39, 3.875, 14.7], open: true },
+    { label: "Quarto 3",                                   r: [1.225, 14.85, 3.875, 18.05] },
+    { label: "Quarto 2",          tour: "quarto-solteiro", r: [1.225, 18.2, 3.875, 21.4] },
+    { label: "Banheiro da suíte", tour: "banheiro-suite",  r: [1.225, 21.55, 3.875, 23.1] },
+    { label: "Suíte",             tour: "suite",           r: [0.175, 23.25, 3.875, 26.45] },
+    { label: "Corredor", r: [0.175, 12.39, 1.075, 23.1], vertical: true },
+    { label: "Passagem lateral", r: [3.95, 5.4, 6, 26.6], vertical: true, open: true },
+    { label: "Quintal",           tour: "quintal",         r: [0, 26.6, 6, 31.1], open: true },
   ],
 
   /* ---------- Plantas ---------- */

@@ -351,36 +351,75 @@
       } catch (e) { /* visita hospedada em outro domínio */ }
     }, { once: true });
   }
-  /* planta com cômodos clicáveis, aberta pelo botão "Ver planta" de dentro da visita */
-  const tplan = $(".js-tplan"), tplanMap = $(".js-tplan-map");
-  let tplanBuilt = false, curTourId = null;
-  function buildPlan() {
-    if (tplanBuilt || !tplanMap) return;
-    tplanBuilt = true;
-    (S.planRooms || []).forEach((r) => {
-      const t = tours.find((x) => x.id === r.tour);
-      if (!t) return;
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "tplan__room"; b.dataset.tour = r.tour;
-      b.style.left = r.x + "%"; b.style.top = r.y + "%";
-      b.innerHTML = "<i></i><span></span>";
-      $("span", b).textContent = r.label;
-      b.setAttribute("aria-label", `Abrir a visita 360° de ${r.label}`);
-      b.addEventListener("click", () => { closePlan(); if (t.id !== curTourId) openTour(t); });
-      tplanMap.append(b);
+  /* planta simplificada com cômodos clicáveis, aberta pelo botão "Ver planta" da visita */
+  const tplan = $(".js-tplan"), tplanStage = $(".js-tplan-stage");
+  const SVGNS = "http://www.w3.org/2000/svg";
+  let curTourId = null;
+  const el = (n, attrs, parent) => {
+    const e = document.createElementNS(SVGNS, n);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.append(e);
+    return e;
+  };
+  function drawPlan() {
+    const rooms = S.planRooms || [];
+    const LOT = [6, 31.1], LX = 6.7, FS = 0.62, PAD = 0.4;
+    // etiquetas clicáveis à direita, na altura do cômodo (afastadas se ficarem coladas)
+    const tags = rooms.filter((r) => r.tour && tours.some((t) => t.id === r.tour))
+      .map((r) => ({ r, cy: LOT[1] - (r.r[1] + r.r[3]) / 2 }))
+      .sort((p, q) => p.cy - q.cy);
+    for (let i = 1; i < tags.length; i++) tags[i].ty = Math.max(tags[i].cy, (tags[i - 1].ty ?? tags[i - 1].cy) + 1.35);
+    tags.forEach((t) => { if (t.ty == null) t.ty = t.cy; });
+    const W = LX + 7.6, H = LOT[1] + 0.2;
+    const svg = el("svg", { viewBox: `-0.3 -0.1 ${W + 0.3} ${H + 0.2}`, class: "tplan__svg", role: "group", "aria-label": "Planta simplificada da casa" });
+    // terreno
+    el("rect", { x: 0, y: 0, width: LOT[0], height: LOT[1], class: "tp-lot" }, svg);
+    // cômodos
+    rooms.forEach((r) => {
+      const [x0, y0, x1, y1] = r.r, y = LOT[1] - y1, h = y1 - y0;
+      const here = r.tour && r.tour === curTourId;
+      el("rect", { x: x0, y, width: x1 - x0, height: h, class: "tp-room" + (r.open ? " is-open" : "") + (r.tour ? " has-tour" : "") + (here ? " is-here" : "") }, svg);
+      const cx = (x0 + x1) / 2, cy = y + h / 2;
+      if (r.vertical) {
+        const t = el("text", { x: cx, y: cy, class: "tp-name tp-name--v", transform: `rotate(-90 ${cx} ${cy})` }, svg);
+        t.textContent = r.label;
+      } else if (!r.tour) {
+        const t = el("text", { x: cx, y: cy, class: "tp-name" }, svg);
+        t.textContent = r.label;
+      } else {
+        el("circle", { cx, cy, r: 0.22, class: "tp-dot" + (here ? " is-here" : "") }, svg);
+      }
+    });
+    // contorno da casa
+    el("rect", { x: 0.1, y: LOT[1] - 26.6, width: 3.85, height: 21.2, class: "tp-house" }, svg);
+    // etiquetas
+    tags.forEach(({ r, cy, ty }) => {
+      const t = tours.find((x) => x.id === r.tour), here = r.tour === curTourId;
+      const cx = (r.r[0] + r.r[2]) / 2;
+      el("path", { d: `M${cx} ${cy} L${LX - 0.25} ${cy} L${LX} ${ty}`, class: "tp-lead" + (here ? " is-here" : "") }, svg);
+      const g = el("g", { class: "tp-tag" + (here ? " is-here" : ""), tabindex: 0, role: "button", "aria-label": here ? `${r.label} (você está aqui)` : `Abrir a visita 360° de ${r.label}` }, svg);
+      const pill = el("rect", { x: LX, y: ty - 0.55, height: 1.1, rx: 0.55, class: "tp-pill" }, g);
+      const txt = el("text", { x: LX + PAD, y: ty, class: "tp-label" }, g);
+      txt.textContent = here ? `${r.label} · você está aqui` : r.label;
+      g.dataset.w = (here ? r.label.length + 17 : r.label.length);
+      const go = () => { closePlan(); if (t.id !== curTourId) openTour(t); };
+      g.addEventListener("click", go);
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      g._pill = pill; g._txt = txt;
+    });
+    tplanStage.replaceChildren(svg);
+    // largura das etiquetas pelo texto real
+    $$(".tp-tag", svg).forEach((g) => {
+      let w;
+      try { w = g._txt.getComputedTextLength(); } catch (e) { w = 0; }
+      if (!w) w = g.dataset.w * FS * 0.55;
+      g._pill.setAttribute("width", w + PAD * 2);
     });
   }
   function openPlan() {
     if (!tplan) return;
-    buildPlan();
-    $$(".tplan__room", tplanMap).forEach((b) => {
-      const on = b.dataset.tour === curTourId;
-      b.classList.toggle("is-here", on);
-      if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
-    });
     tplan.hidden = false;
-    const here = $(".tplan__room.is-here", tplanMap), sc = $(".js-tplan-scroll");
-    requestAnimationFrame(() => { if (here) sc.scrollTop = here.offsetTop - sc.clientHeight / 2; });
+    drawPlan();
     $(".js-tplan-close").focus({ preventScroll: true });
   }
   function closePlan() { if (tplan) tplan.hidden = true; }
