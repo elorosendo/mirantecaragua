@@ -25,11 +25,7 @@
   <style>
     html,body{height:100%;overflow:hidden;background:#1f1a14}
     .v360{position:fixed;inset:0;width:100%;height:100%}
-    .v360__home{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--marfim);text-decoration:none;font-family:var(--serif);font-size:1.05rem;white-space:nowrap}
-    .v360__home:hover{background:rgba(255,255,255,.16)}
-    .v360__home .mark{width:14px;height:19px}
-    .v360__home em{font-style:italic}
-    @media (max-width:520px){.v360__home span{display:none}.v360__home{padding:0 14px}}
+    a.tourbox__close{display:block;color:var(--marfim)}
   </style>
 </head>
 <body>
@@ -43,7 +39,7 @@
 
 <main class="tourbox v360" open aria-label="Visita 360° da casa">
   <div class="tourbox__top">
-    <a class="v360__home" href="./" aria-label="Estância Mirante: ir para o site"><svg class="mark" viewBox="0 0 48 64" aria-hidden="true"><use href="#mark"/></svg><span>Estância <em>Mirante</em></span></a>
+    <a class="tourbox__close" href="./#visita-360" aria-label="Fechar a visita e ir para o site"><span></span><span></span></a>
     <nav class="tourbox__nav js-tour-nav" aria-label="Ambientes em 360°"></nav>
   </div>
   <iframe class="tourbox__frame" title="Visita 360°" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>
