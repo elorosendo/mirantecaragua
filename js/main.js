@@ -321,6 +321,8 @@
     strip.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
   function openTour(t) {
+    curTourId = t.id;
+    closePlan();
     tframe.title = `Visita 360° · ${t.room}`;
     tframe.src = t.src;
     tourChips.forEach((c, i) => {
@@ -349,15 +351,54 @@
       } catch (e) { /* visita hospedada em outro domínio */ }
     }, { once: true });
   }
-  // setas dentro de uma visita pedem para abrir outro ambiente
+  /* planta com cômodos clicáveis, aberta pelo botão "Ver planta" de dentro da visita */
+  const tplan = $(".js-tplan"), tplanMap = $(".js-tplan-map");
+  let tplanBuilt = false, curTourId = null;
+  function buildPlan() {
+    if (tplanBuilt || !tplanMap) return;
+    tplanBuilt = true;
+    (S.planRooms || []).forEach((r) => {
+      const t = tours.find((x) => x.id === r.tour);
+      if (!t) return;
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "tplan__room"; b.dataset.tour = r.tour;
+      b.style.left = r.x + "%"; b.style.top = r.y + "%";
+      b.innerHTML = "<i></i><span></span>";
+      $("span", b).textContent = r.label;
+      b.setAttribute("aria-label", `Abrir a visita 360° de ${r.label}`);
+      b.addEventListener("click", () => { closePlan(); if (t.id !== curTourId) openTour(t); });
+      tplanMap.append(b);
+    });
+  }
+  function openPlan() {
+    if (!tplan) return;
+    buildPlan();
+    $$(".tplan__room", tplanMap).forEach((b) => {
+      const on = b.dataset.tour === curTourId;
+      b.classList.toggle("is-here", on);
+      if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+    tplan.hidden = false;
+    const here = $(".tplan__room.is-here", tplanMap), sc = $(".js-tplan-scroll");
+    requestAnimationFrame(() => { if (here) sc.scrollTop = here.offsetTop - sc.clientHeight / 2; });
+    $(".js-tplan-close").focus({ preventScroll: true });
+  }
+  function closePlan() { if (tplan) tplan.hidden = true; }
+  if (tplan) $(".js-tplan-close").addEventListener("click", closePlan);
+  tourbox.addEventListener("cancel", (e) => { if (tplan && !tplan.hidden) { e.preventDefault(); closePlan(); } });
+
+  // mensagens de dentro da visita: trocar de ambiente (setas) ou abrir a planta
   window.addEventListener("message", (e) => {
     const d = e.data;
-    if (!d || d.type !== "mirante-tour" || e.source !== tframe.contentWindow) return;
+    if (!d || e.source !== tframe.contentWindow) return;
+    if (d.type === "mirante-plan") return openPlan();
+    if (d.type !== "mirante-tour") return;
     const t = tours.find((x) => x.id === d.id);
     if (t) openTour(t);
   });
   $(".tourbox__close").addEventListener("click", () => tourbox.close());
   tourbox.addEventListener("close", () => {
+    closePlan();
     tframe.src = "about:blank"; // libera a GPU no celular
     document.body.classList.remove("is-locked");
     onScroll();

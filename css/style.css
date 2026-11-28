@@ -508,7 +508,24 @@ figure{margin:0}
 .tnav img{width:36px;height:36px}
 .tnav:hover{background:rgba(255,255,255,.16)}
 .tnav[aria-current]{background:var(--marfim);color:var(--grafite)}
-.tourbox__frame{width:100%;height:100%;border:0;display:block;min-height:0}
+.tourbox__frame{grid-row:2;grid-column:1;width:100%;height:100%;border:0;display:block;min-height:0}
+.tplan{grid-row:2;grid-column:1;position:relative;z-index:3;display:grid;grid-template-rows:auto 1fr;background:rgba(31,26,20,.97);min-height:0;animation:lbIn .35s var(--ease)}
+.tplan[hidden]{display:none}
+.tplan__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter)}
+.tplan__title{font-family:var(--serif);font-size:1.5rem;line-height:1}
+.tplan__title span{font-family:var(--sans);font-size:.78rem;opacity:.7}
+.tplan__close{flex:none;width:44px;height:44px;border-radius:50%;position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.tplan__close span{position:absolute;left:13px;right:13px;top:50%;height:1.5px;background:currentColor;transform:rotate(45deg)}
+.tplan__close span+span{transform:rotate(-45deg)}
+.tplan__scroll{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 var(--gutter) calc(24px + var(--safe-b));min-height:0}
+.tplan__map{position:relative;width:min(100%,520px);margin-inline:auto;background:#F5F1E8;border-radius:var(--r-img);overflow:hidden}
+.tplan__map img{display:block;width:100%;height:auto;aspect-ratio:2096/7042}
+.tplan__room{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 7px;border-radius:999px;background:var(--oliva-deep);color:var(--marfim);font-size:.74rem;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(0,0,0,.5);transition:transform .25s var(--ease),background .25s}
+.tplan__room i{width:9px;height:9px;border-radius:50%;background:var(--sol);flex:none}
+.tplan__room:hover{transform:translate(-50%,-50%) scale(1.06)}
+.tplan__room.is-here{background:var(--marfim);color:var(--grafite)}
+.tplan__room.is-here i{background:var(--oliva)}
+.tplan__room.is-here::after{content:"Você está aqui";position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);font-size:.62rem;font-weight:600;color:var(--grafite);background:var(--marfim);padding:2px 7px;border-radius:999px;opacity:.9}
 
 
 /* Fotos emolduradas (com respiro ao redor): cantos arredondados. Fotos de tela cheia ficam retas. */

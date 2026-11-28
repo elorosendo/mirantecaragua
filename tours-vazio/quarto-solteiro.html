@@ -345,5 +345,16 @@ window.__hsDraw=function(M,W,H,room){
 };
 })();
 </script>
+
+<script>
+/* Dentro do site: "Voltar à vista inicial" vira "Ver planta" (a planta abre no site, por cima da visita). */
+(function(){
+  if(!window.parent||window.parent===window) return;
+  var b=document.getElementById('reset')||document.getElementById('breset');
+  if(!b) return;
+  b.textContent='Ver planta';
+  b.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();window.parent.postMessage({type:'mirante-plan'},'*');},true);
+})();
+</script>
 </body>
 </html>

@@ -121,6 +121,19 @@ window.SITE = {
     { id: "quintal",         room: "Quintal",            src: "tours/quintal.html",         poster: "assets/img/tour-quintal",         alt: "Vista 3D do quintal gramado com mesa e quatro cadeiras",                             note: "Demonstração ilustrativa" },
   ],
 
+  /* Cômodos clicáveis na planta aberta a partir das visitas 360° (botão "Ver planta").
+     x/y em % da imagem da planta; só aparecem os que têm visita em `tours`. */
+  planRooms: [
+    { tour: "quintal",         label: "Quintal",            x: 48.8, y: 13.2 },
+    { tour: "suite",           label: "Suíte",              x: 58.6, y: 27.1 },
+    { tour: "banheiro-suite",  label: "Banheiro da suíte",  x: 60.0, y: 32.4 },
+    { tour: "quarto-solteiro", label: "Quarto 2",           x: 55.4, y: 37.6 },
+    { tour: "banheiro-social", label: "Banheiro social",    x: 41.0, y: 56.6 },
+    { tour: "lavanderia",      label: "Lavanderia",         x: 76.0, y: 54.0 },
+    { tour: "sala-cozinha",    label: "Sala e cozinha",     x: 48.0, y: 68.8 },
+    { tour: "garagem",         label: "Garagem",            x: 69.5, y: 86.1 },
+  ],
+
   /* ---------- Plantas ---------- */
   /* src: versão para a página (1000 px de largura); zoom: versão para ampliar (2000 px).
      Planta vazia = não aparece. Com duas ou mais, surge o seletor. */
