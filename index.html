@@ -60,6 +60,7 @@
     <a href="#casa">A casa</a>
     <a href="#visita-360">360°</a>
     <a href="#galeria">Fotos</a>
+    <a href="#filme">Filme</a>
     <a href="#planta">Planta</a>
     <a href="#localizacao">Localização</a>
     <a href="#contato">Contato</a>
@@ -74,8 +75,8 @@
   <nav class="menu__nav" aria-label="Menu">
     <a href="#casa"><small>01</small>A casa</a>
     <a href="#visita-360"><small>02</small>Visita 360°</a>
-    <a href="#ambientes"><small>03</small>Ambientes</a>
-    <a href="#galeria"><small>04</small>Fotos</a>
+    <a href="#galeria"><small>03</small>Fotos</a>
+    <a href="#filme"><small>04</small>Filme</a>
     <a href="#planta"><small>05</small>Planta</a>
     <a href="#localizacao"><small>06</small>Localização</a>
     <a href="#contato"><small>07</small>Contato</a>
@@ -107,8 +108,9 @@
     <div class="hero__foot" data-reveal>
       <p class="hero__lede">A vida que você imagina começa aqui.</p>
       <div class="hero__ctas">
-        <a class="btn btn--light" href="#casa">Conheça a casa <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="btn btn--light js-open-tour" data-tour="sala-cozinha" href="#visita-360">Visita 360° <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="btn btn--ghost-light js-open-film" href="#filme"><svg aria-hidden="true"><use href="#play"/></svg> Assista ao filme</a>
+        <a class="btn btn--ghost-light js-wa" data-msg="message" href="#" hidden><svg aria-hidden="true"><use href="#wa"/></svg> WhatsApp</a>
       </div>
       <a class="hero__photos js-hero-photos" href="#galeria">Ver todas as fotos <span class="js-photo-count"></span></a>
     </div>
@@ -118,35 +120,16 @@
   <div class="hero__scroll" aria-hidden="true"><span></span></div>
 </section>
 
-<!-- ============ 02 MANIFESTO ============ -->
-<section class="manifesto" data-header="dark" aria-labelledby="manifesto-title">
-  <div class="wrap">
-    <p class="eyebrow eyebrow--light"><span class="idx">01</span> Um novo começo</p>
-    <h2 class="manifesto__title display" id="manifesto-title">
-      <span class="ln"><span>Mais do que</span></span>
-      <span class="ln"><span>uma casa.</span></span>
-      <span class="ln"><span><em>Um novo</em></span></span>
-      <span class="ln"><span><em>começo.</em></span></span>
-    </h2>
-    <p class="manifesto__scrub js-scrub">
-      Feita para viver. Feita para você. Uma casa pensada para acompanhar as diferentes fases da vida, numa cidade onde a praia faz parte da rotina, e não só das férias. Conforto, privacidade e liberdade para cada família criar o seu próprio jeito de viver.
-    </p>
-    <div class="manifesto__aside" data-reveal>
-      <svg class="mark mark--lg" viewBox="0 0 48 64" aria-hidden="true"><use href="#mark"/></svg>
-      <p>O projeto nasce de uma experiência familiar na construção de residências. A filosofia é simples: casas funcionais e acolhedoras, onde o essencial é bem resolvido e o resto fica por conta de quem mora.</p>
-    </div>
-  </div>
-</section>
-
 <!-- ============ 03 A CASA ============ -->
 <section class="casa" id="casa" data-header="light" aria-labelledby="casa-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow"><span class="idx">02</span> O projeto</p>
+      <p class="eyebrow"><span class="idx">01</span> A casa</p>
       <h2 class="display display--md" id="casa-title">
-        <span class="ln"><span>Cada espaço</span></span>
-        <span class="ln"><span>tem um <em>propósito.</em></span></span>
+        <span class="ln"><span>Tudo no térreo,</span></span>
+        <span class="ln"><span><em>180 m² de terreno.</em></span></span>
       </h2>
+      <p class="casa__lede" data-reveal>Casa térrea pensada para acompanhar as fases da família, numa cidade onde a praia faz parte da rotina. Toque nas fotos para ver cada ambiente.</p>
     </div>
 
     <ol class="facts" role="list">
@@ -160,20 +143,13 @@
 
   </div>
 
-  <!-- Faixa de texto em movimento -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>Conforto <i>·</i> Privacidade <i>·</i> Liberdade <i>·</i> Conforto <i>·</i> Privacidade <i>·</i> Liberdade <i>·</i>&nbsp;</span>
-      <span>Conforto <i>·</i> Privacidade <i>·</i> Liberdade <i>·</i> Conforto <i>·</i> Privacidade <i>·</i> Liberdade <i>·</i>&nbsp;</span>
-    </div>
-  </div>
 </section>
 
 <!-- ============ 03b VISITA 360 ============ -->
 <section class="tour360" id="visita-360" data-header="dark" aria-labelledby="tour-title">
   <div class="wrap">
     <div class="tour360__head">
-      <p class="eyebrow eyebrow--light"><span class="idx">03</span> Visita 360°</p>
+      <p class="eyebrow eyebrow--light"><span class="idx">02</span> Visita 360°</p>
       <h2 class="display display--md" id="tour-title">
         <span class="ln"><span>Conheça</span></span>
         <span class="ln"><span><em>a casa</em></span></span>
@@ -191,95 +167,13 @@
   <div class="tour360__stage js-tour-stage"></div>
 </section>
 
-<!-- ============ 04 AMBIENTES ============ -->
-<section class="rooms" id="ambientes" data-header="light" aria-labelledby="rooms-title">
-  <div class="wrap">
-    <div class="sec-head sec-head--split">
-      <p class="eyebrow"><span class="idx">04</span> Privacidade</p>
-      <h2 class="display display--md" id="rooms-title">
-        <span class="ln"><span>Três quartos.</span></span>
-        <span class="ln"><span><em>Infinitas</em> histórias.</span></span>
-      </h2>
-    </div>
-  </div>
-
-  <!-- i. A suíte: bloco escuro com a foto do quarto (A03) -->
-  <div class="baths suite" data-header="dark">
-    <div class="wrap baths__grid">
-      <div class="baths__txt" data-reveal>
-        <p class="chapter__n chapter__n--light">i.</p>
-        <h3 class="display display--sm">A suíte.<br><em>Descanso com banheiro só seu.</em></h3>
-        <p>Quarto principal de 3,70 × 3,20 m, com guarda-roupa embutido, e banheiro privativo de 2,65 × 1,45 m, com janela.</p>
-        <button class="btn btn--ghost-light js-open-tour" data-tour="suite" hidden>Ver a suíte em 360° <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      </div>
-      <figure class="baths__img reveal-img js-img" data-img="suite" data-requires="suite">
-        <figcaption><span>Suíte</span><span class="tag-ill">Imagem ilustrativa</span></figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <article class="chapter chapter--bleed">
-    <figure class="chapter__img reveal-img js-img" data-img="kids" data-parallax-img></figure>
-    <div class="chapter__txt wrap" data-reveal>
-      <p class="chapter__n">ii.</p>
-      <h3 class="h3">Um quarto para <em>crescer</em></h3>
-      <p>O segundo quarto acompanha a família: hoje quarto infantil, amanhã o canto de estudos de alguém que cresceu rápido demais.</p>
-      <span class="tag-ill">Ambientação ilustrativa</span>
-    </div>
-  </article>
-
-  <article class="chapter chapter--bleed chapter--window">
-    <figure class="chapter__img reveal-img js-img" data-img="flex"></figure>
-    <div class="chapter__txt wrap" data-reveal>
-      <p class="chapter__n">iii.</p>
-      <h3 class="h3">O quarto que vira <em>o que você precisar</em></h3>
-      <p>Home office durante a semana, quarto de hóspedes no feriado. Flexível como a vida real.</p>
-      <span class="tag-ill">Ambientação ilustrativa</span>
-    </div>
-  </article>
-
-</section>
-
-<!-- ============ 05 EXTERIOR ============ -->
-<section class="outside" id="exterior" data-header="dark" aria-labelledby="outside-title">
-  <div class="outside__media" data-parallax="0.18">
-    <img class="js-img-el" data-img="backyard" alt="" loading="lazy" decoding="async">
-    <video class="outside__clip" muted playsinline loop preload="none" hidden></video>
-  </div>
-  <div class="outside__shade" aria-hidden="true"></div>
-  <div class="outside__content wrap">
-    <p class="eyebrow eyebrow--light"><span class="idx">05</span> Área externa</p>
-    <h2 class="display" id="outside-title">
-      <span class="ln"><span>O seu mundo</span></span>
-      <span class="ln"><span><em>ao ar livre.</em></span></span>
-    </h2>
-    <p class="outside__lede" data-reveal>Um quintal privativo de 4,50 m nos fundos para o almoço de domingo, a horta, o cachorro, a rede. Do seu jeito.</p>
-  </div>
-  <span class="tag-ill tag-ill--hero">Imagem ilustrativa · Mesa e churrasqueira são ambientação</span>
-</section>
-
-<section class="laundry" data-header="light" aria-label="Lavanderia e corredor">
-  <div class="wrap laundry__grid">
-    <figure class="laundry__img reveal-img js-img" data-img="laundry">
-      <figcaption><span>Lavanderia externa</span><span class="tag-ill">Imagem ilustrativa</span></figcaption>
-    </figure>
-    <div class="laundry__txt" data-reveal>
-      <p class="big-num">1,95<small>m</small></p>
-      <h3 class="h3">Passagem lateral e lavanderia <em>aberta</em></h3>
-      <p>A lavanderia fica num recuo externo aberto, ao lado da passagem lateral de 1,95 m que liga a frente ao quintal. Roupa secando ao sol, casa sem cheiro de sabão.</p>
-    </div>
-    <figure class="laundry__img laundry__img--2 reveal-img js-img" data-img="corridor" data-requires="corridor">
-      <figcaption><span>Corredor lateral</span></figcaption>
-    </figure>
-  </div>
-</section>
-
 <!-- ============ 06 GALERIA ============ -->
 <section class="gallery" id="galeria" data-header="light" aria-labelledby="gallery-title">
   <div class="wrap gallery__head">
+    <p class="eyebrow"><span class="idx">03</span> Fotos</p>
     <h2 class="display display--md" id="gallery-title">
-      <span class="ln"><span>Percorra</span></span>
-      <span class="ln"><span><em>a casa.</em></span></span>
+      <span class="ln"><span>Cada</span></span>
+      <span class="ln"><span><em>ambiente.</em></span></span>
     </h2>
     <div class="gallery__ctrl">
       <span class="gallery__count"><b class="js-g-total">00</b> imagens</span>
@@ -291,9 +185,9 @@
 </section>
 
 <!-- ============ 07 FILME ============ -->
-<section class="film" id="filme" data-header="dark" aria-labelledby="film-title">
+<section class="film film--compact" id="filme" data-header="dark" aria-labelledby="film-title">
   <div class="wrap">
-    <p class="eyebrow eyebrow--light"><span class="idx">06</span> O filme</p>
+    <p class="eyebrow eyebrow--light"><span class="idx">04</span> O filme</p>
     <h2 class="display" id="film-title">
       <span class="ln"><span>Imagine-se</span></span>
       <span class="ln"><span><em>vivendo aqui.</em></span></span>
@@ -309,35 +203,23 @@
 <section class="plan" id="planta" data-header="light" aria-labelledby="plan-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow"><span class="idx">07</span> Arquitetura</p>
+      <p class="eyebrow"><span class="idx">05</span> Planta</p>
       <h2 class="display display--md" id="plan-title">
-        <span class="ln"><span>Conheça</span></span>
-        <span class="ln"><span><em>cada detalhe.</em></span></span>
+        <span class="ln"><span>Como a casa</span></span>
+        <span class="ln"><span><em>se organiza.</em></span></span>
       </h2>
     </div>
 
-    <!-- Lote em escala -->
-    <div class="lot" data-reveal>
-      <div class="lot__head">
-        <p class="lot__dim"><span class="js-count js-area-num" data-to="180">180</span><small>m²</small></p>
+    <div class="plan__simple">
+      <div class="plan__draw js-plan-simple" role="group" aria-label="Planta simplificada: toque em um cômodo para abrir a visita 360°"></div>
+      <p class="plan__hint">Toque em um cômodo para entrar na visita 360°.</p>
+      <div class="plan__actions">
+        <button class="btn btn--line js-plan-cotada" type="button">Ver planta cotada <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <a class="btn btn--line js-plan-dl" href="#" hidden>Baixar planta em PDF <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <div class="lot__bar" role="img" aria-label="Distribuição do terreno: 5,40 metros de frente, 21,20 metros de casa e 4,50 metros de quintal">
-        <div class="lot__seg lot__seg--front" style="--w:5.40"><b>5,40 m</b><span>Frente · garagem</span></div>
-        <div class="lot__seg lot__seg--house" style="--w:21.20"><b>21,20 m</b><span>Casa</span></div>
-        <div class="lot__seg lot__seg--yard" style="--w:4.50"><b>4,50 m</b><span>Quintal</span></div>
-      </div>
-    </div>
-
-    <div class="plan__grid">
-      <div class="plan__viewer">
-        <div class="seg-toggle js-plan-toggle" role="tablist" aria-label="Versão da planta"></div>
-        <button class="plan__stage js-plan-stage" aria-label="Ampliar planta"></button>
-        <div class="plan__actions">
-          <a class="btn btn--line js-plan-dl" href="#" download hidden>Baixar planta em PDF <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-
-      <dl class="specs" data-reveal>
+      <details class="plan__specs">
+        <summary>Medidas de cada ambiente</summary>
+      <dl class="specs">
         <p class="specs__group">Convivência</p>
         <div><dt>Sala de estar</dt><dd>3,70 × 4,50 m</dd></div>
         <div><dt>Cozinha</dt><dd>3,70 × 2,20 m</dd></div>
@@ -356,16 +238,16 @@
         <div><dt>Estacionamento</dt><dd>6,00 × 5,40 m</dd></div>
         <div><dt>Portão</dt><dd>3,00 m</dd></div>
       </dl>
+      </details>
     </div>
   </div>
 </section>
 
 <!-- ============ 09 LOCALIZAÇÃO ============ -->
 <section class="place" id="localizacao" data-header="dark" aria-labelledby="place-title">
-  <div class="place__big" aria-hidden="true"><span>Caraguatatuba</span><span>Caraguatatuba</span></div>
   <div class="wrap place__grid">
     <div>
-      <p class="eyebrow eyebrow--light"><span class="idx">08</span> Localização</p>
+      <p class="eyebrow eyebrow--light"><span class="idx">06</span> Localização</p>
       <h2 class="display display--md" id="place-title">
         <span class="ln"><span>Morar numa</span></span>
         <span class="ln"><span><em>cidade de praia.</em></span></span>
@@ -387,7 +269,7 @@
 <!-- ============ 10 CONTATO ============ -->
 <section class="contact" id="contato" data-header="light" aria-labelledby="contact-title">
   <div class="wrap">
-    <p class="eyebrow"><span class="idx">09</span> Contato</p>
+    <p class="eyebrow"><span class="idx">07</span> Contato</p>
     <h2 class="display contact__title" id="contact-title">
       <span class="ln"><span>Seu próximo</span></span>
       <span class="ln"><span><em>capítulo</em></span></span>
@@ -422,14 +304,11 @@
     <div class="ftr__top">
       <p class="ftr__claim">Uma casa.<br><em>Infinitas possibilidades.</em></p>
       <nav class="ftr__nav" aria-label="Rodapé">
-        <a href="#casa">A casa</a><a href="#ambientes">Ambientes</a><a href="#planta">Planta</a><a href="#localizacao">Localização</a><a href="#contato">Contato</a>
+        <a href="#casa">A casa</a><a href="#galeria">Fotos</a><a href="#planta">Planta</a><a href="#localizacao">Localização</a><a href="#contato">Contato</a>
       </nav>
     </div>
     <p class="ftr__legal js-legal"></p>
     <p class="ftr__meta"><span>Caraguatatuba · SP</span><span>© <span class="js-year"></span> Estância Mirante</span></p>
-  </div>
-  <div class="ftr__word" aria-hidden="true">
-    <svg class="mark" viewBox="0 0 48 64"><use href="#mark"/></svg><span>Mirante</span>
   </div>
 </footer>
 
