@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Teste · 360° com fotos · Estância Mirante</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Percorra a casa em 360°: sala e cozinha, quartos, banheiros, lavanderia, quintal e garagem. Lançamento residencial em Caraguatatuba (SP).">
+  <meta name="theme-color" content="#1f1a14">
+
+  <!-- Prévia ao compartilhar (WhatsApp, redes). Endereços absolutos do GitHub Pages. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Estância Mirante">
+  <meta property="og:title" content="Visita 360° · Estância Mirante">
+  <meta property="og:description" content="Percorra cada ambiente da casa em 360°. Caraguatatuba, SP.">
+  <meta property="og:url" content="https://elorosendo.github.io/mirantecaragua/360.html">
+  <meta property="og:image" content="https://elorosendo.github.io/mirantecaragua/assets/img/og-360.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vista 3D da sala e cozinha da casa">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    html,body{height:100%;overflow:hidden;background:#1f1a14}
+    .v360{position:fixed;inset:0;width:100%;height:100%}
+    .v360__home{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--marfim);text-decoration:none;font-family:var(--serif);font-size:1.05rem;white-space:nowrap}
+    .v360__home:hover{background:rgba(255,255,255,.16)}
+    .v360__home .mark{width:14px;height:19px}
+    .v360__home em{font-style:italic}
+    @media (max-width:520px){.v360__home span{display:none}.v360__home{padding:0 14px}}
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 48 64">
+    <path d="M4 62V24a20 20 0 0 1 40 0v38" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M4 44h40" stroke="currentColor" stroke-width="3"/>
+    <path d="M13 44a11 11 0 0 1 22 0z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<main class="tourbox v360" open aria-label="Visita 360° da casa">
+  <div class="tourbox__top">
+    <a class="v360__home" href="./" aria-label="Estância Mirante: ir para o site"><svg class="mark" viewBox="0 0 48 64" aria-hidden="true"><use href="#mark"/></svg><span>Estância <em>Mirante</em></span></a>
+    <nav class="tourbox__nav js-tour-nav" aria-label="Ambientes em 360°"></nav>
+  </div>
+  <iframe class="tourbox__frame" title="Visita 360°" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>
+  <div class="tplan js-tplan" hidden>
+    <div class="tplan__head">
+      <p class="tplan__title">Planta <span>· toque em um cômodo</span></p>
+      <button class="tplan__close js-tplan-close" type="button" aria-label="Fechar a planta"><span></span><span></span></button>
+    </div>
+    <div class="tplan__stage js-tplan-stage"></div>
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/config-fotos.js"></script>
+<script src="js/visita.js" defer></script>
+</body>
+</html>
