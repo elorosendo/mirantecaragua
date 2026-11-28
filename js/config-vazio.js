@@ -8,3 +8,11 @@ window.SITE.tours = window.SITE.tours.map(function (t) {
     note: vazio ? "Demonstração ilustrativa · sem móveis" : t.note,
   });
 });
+
+/* Garagem: por enquanto só no ambiente de teste */
+window.SITE.tours.push({
+  id: "garagem", room: "Garagem", src: "tours-vazio/garagem.html",
+  poster: "assets/img/tour-vazio-garagem",
+  alt: "Vista 3D da garagem descoberta com portão preto e faixas de concreto no gramado",
+  note: "Demonstração ilustrativa",
+});
