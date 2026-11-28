@@ -16,3 +16,11 @@ window.SITE.tours.push({
   alt: "Vista 3D da garagem descoberta com portão preto e faixas de concreto no gramado",
   note: "Demonstração ilustrativa",
 });
+
+/* Banheiro social (ao lado da cozinha): por enquanto só no ambiente de teste */
+window.SITE.tours.splice(1, 0, {
+  id: "banheiro-social", room: "Banheiro social", src: "tours-vazio/banheiro-social.html",
+  poster: "assets/img/tour-vazio-banheiro-social",
+  alt: "Vista 3D do banheiro social com bancada de granito, vaso e janela alta preta",
+  note: "Demonstração ilustrativa",
+});
