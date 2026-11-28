@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Tour 360 área externa</title>
+<title>Tour 360 quintal vazio</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#2a2620;color:#f1e9d8;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
@@ -63,9 +63,9 @@ button:focus-visible{outline:2px solid #d8c48e;outline-offset:2px}
 <button id="rotr" class="rot" type="button" aria-label="Girar para a direita">▶</button>
 <div id="bar" class="panel">
  <div id="rooms" role="group" aria-label="Ponto de vista"><button type="button" aria-pressed="true" disabled>Quintal</button></div>
- <div id="acts"><span class="hint">Arraste para olhar ao redor</span><button id="reset" type="button">Voltar à vista inicial</button><button id="seephoto" type="button">Ver imagem</button></div>
+ <div id="acts"><span class="hint">Arraste para olhar ao redor</span><button id="reset" type="button">Voltar à vista inicial</button><button id="seephoto" type="button">Ver imagem mobiliada</button></div>
 </div>
-<div id="photo" role="dialog" aria-modal="true" aria-label="Imagem do ambiente"><div id="ptabs"></div><img id="pimg" alt="Imagem do ambiente"><p id="pcap"></p><button id="pclose" type="button">Fechar</button></div>
+<div id="photo" role="dialog" aria-modal="true" aria-label="Referência mobiliada ilustrativa"><div id="ptabs"></div><img id="pimg" alt="Referência mobiliada ilustrativa (não é a vista atual)"><p id="pcap"></p><button id="pclose" type="button">Fechar</button></div>
 <div id="nogl">Não foi possível iniciar a visualização 3D neste navegador (WebGL indisponível).</div>
 
 <script id="vs" type="x-shader/x-vertex">
@@ -138,7 +138,7 @@ void main(){
  float inN=step(2.7,w.x)*step(w.x,4.06)*step(12.38,w.y)*step(w.y,14.85)*step(w.z,2.63);
  if(inN>0.5){
   vec3 lp=vec3(3.3,13.6,2.55);vec3 d=lp-w;float r2=dot(d,d);vec3 ld=normalize(d);
-  L=vec3(0.50,0.46,0.40)*(0.7+0.3*smoothstep(2.9,4.05,w.x))+vec3(1.0,0.95,0.86)*(max(dot(nw,ld),0.0)*0.65+0.35)/(1.0+r2*0.3);
+  L=vec3(0.98,0.95,0.90)*(0.86+0.14*smoothstep(2.9,4.05,w.x));
   ao*=1.0-0.18*exp(-abs(w.x-2.825)/0.2)-0.15*exp(-abs(w.y-14.84)/0.25)-0.12*exp(-abs(w.y-12.39)/0.25);
  }
  vec3 col=c*L*ao;
@@ -343,7 +343,7 @@ function buildScene(){
  /* corner return of the right wall at the street side of the niche (x 3.875-4.05) already in wall segment up to 12.39 */
  /* ceiling and lintel */
  box(2.725,12.39,2.6,4.05,14.84,H,'#f1e9d6',2);
- box(3.2,13.5,2.585,3.4,13.7,2.6,'#fff4d8',6);
+ 
  /* tile floor and base */
  box(2.825,12.39,-0.02,4.05,14.84,0.02,'#aaa7b0',3);
  box(2.825,12.39,0.02,2.838,14.84,0.1,'#97949d',0);box(2.825,12.39,0.02,3.875,12.402,0.1,'#97949d',0);box(2.825,14.828,0.02,4.05,14.84,0.1,'#97949d',0);
@@ -356,48 +356,9 @@ function buildScene(){
  box(3.0,13.46,0.89,3.2,13.84,0.9,'#d6dbda',0);
  /* tap */
  box(2.83,13.625,1.07,3.02,13.675,1.115,'#e9ebed',0);box(2.97,13.625,0.98,3.02,13.675,1.115,'#e9ebed',0);box(2.83,13.59,1.115,2.88,13.71,1.14,'#e9ebed',0);box(2.83,13.64,1.0,2.86,13.66,1.07,'#e9ebed',0);box(2.84,13.57,1.14,2.87,13.73,1.155,'#2f6fb0',0);
- /* washer F17 at y 14.14-14.74 */
- box(2.825,14.14,0,3.425,14.74,0.92,WHITE,0);
- box(2.825,14.14,0.92,3.425,14.74,0.935,'#fbfaf6',0);
- box(2.825,14.14,0.935,2.9,14.74,0.98,'#e6e8e8',0);
- box(2.95,14.2,0.935,3.38,14.68,0.945,'#e9ebea',0);
- box(3.0,14.52,0.945,3.07,14.6,0.955,'#8f9498',0);
- box(3.38,14.2,0.935,3.42,14.68,0.95,'#d8dbdb',0);
- box(3.0,14.18,0.93,3.4,14.2,0.93,'#cfd2d2',0);
- /* hook + striped towel */
- box(2.825,13.12,1.5,2.86,13.14,1.58,'#c9ccce',0);box(2.825,13.1,1.56,2.9,13.15,1.585,'#c9ccce',0);
- for(var s=0;s<6;s++){box(2.84,13.0,0.92+s*0.1,2.87,13.26,1.02+s*0.1,s%2?'#9fa09a':'#f0e8d4',10);}
- /* shelf with towels, basket and plant */
- box(2.825,13.25,1.42,3.14,14.0,1.445,WHITE,0);
- box(2.825,13.32,1.3,2.845,13.34,1.42,WHITE,0);box(2.825,13.9,1.3,2.845,13.92,1.42,WHITE,0);
- box(2.86,13.3,1.445,3.06,13.6,1.5,'#e5b3a6',10);box(2.865,13.31,1.5,3.055,13.59,1.55,'#f0c9bd',10);box(2.86,13.3,1.55,3.06,13.6,1.6,'#e5b3a6',10);
- frus(2.98,13.77,1.445,1.59,0.1,0.115,'#b88d58',10,14);
- cyl(2.96,13.92,1.445,1.5,0.045,WHITE,0,12);
- [[2.96,13.92,1.58,.06],[2.93,13.94,1.62,.05],[2.99,13.9,1.64,.05],[2.95,13.96,1.55,.05]].forEach(function(p,i){sph(p[0],p[1],p[2],p[3],p[3],p[3]*1.1,['#5f9048','#4d7e3b','#6d9c52','#558646'][i],9,8,6);});
- [[2.9,13.98,1.42,0.4],[2.87,13.9,1.42,0.3],[2.92,13.95,1.42,0.5]].forEach(function(p,i){
-  box(p[0],p[1],p[2]-p[3],p[0]+0.012,p[1]+0.012,p[2],'#4d7e3b',0);
-  for(var j=0;j<3;j++)sph(p[0]+0.006,p[1]+0.006,p[2]-p[3]*(0.3+0.3*j),0.012,0.035,0.028,'#5f9048',9,6,4);});
- /* ---- rear yard: table F11 + 4 chairs F12-F15, barbecue F43 ---- */
- var tx0=2.1,ty0=28.2,tx1=3.9,ty1=29.1;
- box(tx0,ty0,0.71,tx1,ty1,0.75,'#c49a62',4);
- box(tx0+0.05,ty0+0.05,0.66,tx1-0.05,ty1-0.05,0.71,'#b48650',4);
- [[tx0+0.06,ty0+0.06],[tx1-0.1,ty0+0.06],[tx0+0.06,ty1-0.1],[tx1-0.1,ty1-0.1]].forEach(function(p){box(p[0],p[1],0,p[0]+0.04,p[1]+0.04,0.71,'#b48650',4);});
- box(2.55,ty0,0.75,3.45,ty1,0.753,'#e4dcc4',10); /* table runner */
- [[2.4,28.4],[3.6,28.4],[2.4,28.9],[3.6,28.9]].forEach(function(p){cyl(p[0],p[1],0.75,0.762,0.115,'#f7f4ec',0,16);cyl(p[0],p[1],0.762,0.766,0.07,'#e8e3d6',0,16);});
- [[2.64,28.65],[3.3,28.45],[2.7,28.85]].forEach(function(p){cyl(p[0],p[1],0.75,0.85,0.03,'#cfe0df',5,10);});
- frus(3.0,28.65,0.75,0.8,0.1,0.14,'#f1ead8',0,16);
- [[2.96,28.62,.84],[3.05,28.68,.845],[3.0,28.66,.87],[2.94,28.7,.83]].forEach(function(p,i){sph(p[0],p[1],p[2],0.045,0.045,0.04,['#d9d45c','#c8d04e','#e0dc6a','#bccb4a'][i],0,8,6);});
- chair(2.35,27.65,1);chair(3.2,27.65,1);chair(2.35,29.2,-1);chair(3.2,29.2,-1);
- /* kettle barbecue in the 0.80 x 0.55 footprint (x 0.3-1.1, y 30.3-30.85) */
- var bx=0.58,by=30.575;
- [0,2.094,4.188].forEach(function(a){var lx=bx+Math.cos(a)*0.2,ly=by+Math.sin(a)*0.2;cyl(lx,ly,0,0.62,0.013,'#2e2c2a',0,8);});
- cyl(bx,by,0.28,0.3,0.2,'#2e2c2a',0,16);
- sph(bx,by,0.78,0.27,0.27,0.19,'#25231f',0,16,8);
- frus(bx,by,0.78,0.86,0.27,0.265,'#34312e',0,16);
- sph(bx,by,0.86,0.265,0.265,0.15,'#2b2926',0,16,8);
- box(bx-0.04,by-0.3,0.98,bx+0.04,by-0.26,1.0,'#8a8780',0);cyl(bx,by,1.0,1.04,0.015,'#9a968c',0,8);
- box(0.84,30.32,0.68,1.1,30.83,0.72,'#c49a62',4);box(0.86,30.34,0,0.9,30.38,0.68,'#b48650',4);box(1.04,30.34,0,1.08,30.38,0.68,'#b48650',4);box(0.86,30.77,0,0.9,30.81,0.68,'#b48650',4);box(1.04,30.77,0,1.08,30.81,0.68,'#b48650',4);
- /* green planting along the right boundary (thin, hugging the wall so the 1.95 m passage stays clear) */
+   /* máquina de lavar, gancho, toalha, prateleira e cesto removidos; canto livre */
+  /* mesa, cadeiras e churrasqueira removidas */
+/* green planting along the right boundary (thin, hugging the wall so the 1.95 m passage stays clear) */
  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
  for(var y=5.65;y<31.05;y+=0.26){
   for(var j=0;j<4;j++){var yy=y+(rnd()-0.5)*0.22,zz=0.14+j*0.22+rnd()*0.1;plantBlob(5.94+(rnd()-0.5)*0.02,yy,zz,0.55+rnd()*0.45,Math.floor(rnd()*5));}
@@ -476,11 +437,8 @@ function drawMap(){
  rect(0,5.4,4.05,26.6,'#efe4cf','#3a3226');
  rect(4.05,12.39,4.05,14.84);
  rect(2.725,12.39,4.05,14.84,'#b6b3bb');
- rect(2.825,13.4,3.375,13.9,'#fbfaf6','rgba(60,50,35,.6)');rect(2.825,14.14,3.425,14.74,'#fbfaf6','rgba(60,50,35,.6)');
- rect(2.1,28.2,3.9,29.1,'#c49a62','rgba(60,50,35,.6)');
- [[2.35,27.65],[3.2,27.65],[2.35,29.2],[3.2,29.2]].forEach(function(p){rect(p[0],p[1],p[0]+.45,p[1]+.45,'#7f8a4e');});
- rect(0.3,30.3,1.1,30.85,'#2b2926');
- /* openings on right wall */
+ rect(2.825,13.4,3.375,13.9,'#fbfaf6','rgba(60,50,35,.6)');
+  /* openings on right wall */
  mx.lineWidth=4;mx.lineCap='butt';
  RW.forEach(function(o){if(o.y1<y0||o.y0>y1)return;mx.strokeStyle=o.type==='door'?'#9a6b36':'#5b9bb0';mx.beginPath();mx.moveTo(X(4.05),Y(Math.min(o.y1,y1)));mx.lineTo(X(4.05),Y(Math.max(o.y0,y0)));mx.stroke();});
  mx.strokeStyle='#3a3226';mx.lineWidth=2;mx.strokeRect(X(Math.max(0,x0)),Y(Math.min(31.1,y1)),(Math.min(6,x1)-Math.max(0,x0))*s,(Math.min(31.1,y1)-Math.max(y0,0))*s);
@@ -495,7 +453,7 @@ var pidx=0;
 function setRoom(i){cur=i;tween=null;zoom=1;yaw=wrap(ROOMS[i].yaw);pitch=ROOMS[i].pitch;pidx=0;
  Array.prototype.forEach.call(roomsEl.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
  document.getElementById('rname').textContent=ROOMS[i].name;document.getElementById('rdesc').textContent=ROOMS[i].desc;
- document.title=ROOMS[i].name+' · Tour 360 área externa';
+ document.title=ROOMS[i].name+' vazio(a) · Tour 360';
  if(document.getElementById('photo').classList.contains('on'))showPhoto();
  render();}
 document.getElementById('reset').addEventListener('click',function(){
@@ -529,7 +487,7 @@ window.addEventListener('keydown',function(e){
 /* approved photo comparison */
 function showPhoto(){var r=ROOMS[cur],list=PHOTOS[r.photo],p=list[Math.min(pidx,list.length-1)];
  document.getElementById('pimg').src=p.s;
- document.getElementById('pcap').textContent=p.l+' (imagem de referência, não é a vista 360°)';
+ document.getElementById('pcap').textContent='Ambiente mobiliado (imagem ilustrativa de referência)';
  var t=document.getElementById('ptabs');t.innerHTML='';
  if(list.length>1)list.forEach(function(q,i){var b=document.createElement('button');b.type='button';b.textContent=q.l;b.setAttribute('aria-pressed',i===pidx?'true':'false');b.addEventListener('click',function(){pidx=i;showPhoto();});t.appendChild(b);});
  document.getElementById('photo').classList.add('on');}
@@ -582,6 +540,17 @@ window.__hsDraw=function(M,W,H,room){
     el.style.left=x+'px';el.style.top=y+'px';el.classList.add('on');
   });
 };
+})();
+</script>
+
+<script>
+/* Dentro do site: "Voltar à vista inicial" vira "Ver planta" (a planta abre no site, por cima da visita). */
+(function(){
+  if(!window.parent||window.parent===window) return;
+  var b=document.getElementById('reset')||document.getElementById('breset');
+  if(!b) return;
+  b.textContent='Ver planta';
+  b.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();window.parent.postMessage({type:'mirante-plan'},'*');},true);
 })();
 </script>
 </body>

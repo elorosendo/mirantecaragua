@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Tour 360 área íntima</title>
+<title>Tour 360 quarto de solteiro vazio</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#2a2620;color:#f1e9d8;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
@@ -55,9 +55,9 @@ button:focus-visible{outline:2px solid #d8c48e;outline-offset:2px}
 <div id="map" class="panel"><canvas id="mapc" width="200" height="200" style="width:100px;height:100px"></canvas><span>planta · fundo ↑</span></div>
 <div id="bar" class="panel">
  <div id="rooms" role="group" aria-label="Ambiente"><button type="button" aria-pressed="true" disabled>Quarto de solteiro</button></div>
- <div id="acts"><span class="hint">Arraste para olhar ao redor</span><button id="reset" type="button">Voltar à vista inicial</button><button id="seephoto" type="button">Ver imagem</button></div>
+ <div id="acts"><span class="hint">Arraste para olhar ao redor</span><button id="reset" type="button">Voltar à vista inicial</button><button id="seephoto" type="button">Ver imagem mobiliada</button></div>
 </div>
-<div id="photo" role="dialog" aria-modal="true"><img id="pimg" alt="Imagem do ambiente"><p id="pcap"></p><button id="pclose" type="button">Fechar</button></div>
+<div id="photo" role="dialog" aria-modal="true"><img id="pimg" alt="Referência mobiliada ilustrativa (não é a vista atual)"><p id="pcap"></p><button id="pclose" type="button">Fechar</button></div>
 <div id="nogl">Não foi possível iniciar a visualização 3D neste navegador (WebGL indisponível).</div>
 
 <script>
@@ -153,8 +153,8 @@ var ROOMS=[];
 
 ROOMS.push({id:'q2',name:'Quarto de solteiro',desc:'Quarto 2 · 2,65 × 3,20 m',photo:'q2',
  rect:[1.225,18.32,3.875,21.52],H:2.8,eye:[2.5,18.85,1.55],yaw:10,pitch:-2,hf:100,
- lights:[[2.55,19.92,2.55,1.35,1.28,1.15],[2.3,21.35,.95,.55,.42,.25],[3.6,19.92,1.7,.4,.44,.46],[2.0,19.2,1.5,.3,.28,.25]],
- plan:[[1.225,19.62,2.125,21.52,'#c99d62'],[2.175,21.12,2.575,21.52,'#c99d62'],[2.65,20.97,3.85,21.52,'#c99d62'],[3.325,19.32,3.875,20.52,'#c99d62'],[2.85,19.595,3.3,20.045,'#86946a']],
+ lights:[[2.55,19.92,2.55,1.35,1.28,1.15],[2.3,21.35,.95,0,0,0],[3.6,19.92,1.7,.4,.44,.46],[2.0,19.2,1.5,.3,.28,.25]],
+ plan:[],
  ops:[['x',1.225,18.59,19.39,'d'],['x',3.875,19.32,20.52,'w']],
  build:function(){var x0=1.225,x1=3.875,y0=18.32,y1=21.52,H=2.8;
   box(x0,y0,-.05,x1,y1,0,'#d3b98f',1);box(x0,y0,H,x1,y1,H+.05,K.white);
@@ -164,45 +164,8 @@ ROOMS.push({id:'q2',name:'Quarto de solteiro',desc:'Quarto 2 · 2,65 × 3,20 m',
   wall({ax:'x',c:x0,dir:-1,t:.15,a0:y0,a1:y1,H:H,bb:bb,zones:zn(y0,y1),ops:[{a0:18.59,a1:19.39,z0:0,z1:2.1}]});
   wall({ax:'x',c:x1,dir:1,t:.175,a0:y0,a1:y1,H:H,bb:bb,zones:zn(y0,y1),ops:[{a0:19.32,a1:20.52,z0:1.1,z1:2.1}]});
   door('x',x0,-1,18.59,19.39,'#cda56d','#d9b982',true);
-  win('x',x1,1,19.32,20.52,1.1,2.1,{louver:true,sill:true,curtain:true});
-  box(2.4,19.77,H-.02,2.7,20.07,H,'#fff6e2',6);
-  /* rug */
-  box(2.15,19.9,0,2.85,20.9,.012,'#c3a877',5);
-  /* bed F06 */
-  box(1.225,19.62,.1,2.125,21.52,.26,'#c99d62',4);
-  [[1.27,19.67],[2.08,19.67],[1.27,21.47],[2.08,21.47]].forEach(function(p){box(p[0]-.025,p[1]-.025,0,p[0]+.025,p[1]+.025,.12,'#b48650')});
-  box(1.225,21.44,.1,2.125,21.52,.98,'#cfa468',4);box(1.225,19.62,.1,2.125,19.67,.52,'#cfa468',4);
-  box(1.28,19.67,.26,2.07,21.44,.5,'#efe6d3');
-  box(1.27,19.7,.46,2.08,20.98,.56,'#7f8b5f',7);
-  box(1.26,19.72,.555,2.09,20.12,.575,'#dccaa3',5);
-  box(1.35,21.08,.5,1.82,21.38,.64,'#7f8b5f');box(1.62,21.12,.5,2.05,21.4,.62,'#f1ead9');
-  sph(1.95,20.92,.64,.07,.06,.08,'#f4efe6');sph(1.95,20.92,.74,.045,.045,.05,'#f4efe6');sph(1.93,20.92,.83,.014,.014,.06,'#f4efe6');sph(1.97,20.92,.83,.014,.014,.06,'#f4efe6');
-  /* art */
-  box(1.225,20.25,1.3,1.245,21.05,2.0,'#d3a96e');box(1.245,20.29,1.34,1.255,21.01,1.96,'#faf6ee');
-  sph(1.256,20.5,1.62,.008,.1,.1,'#d28f6e');box(1.256,20.68,1.42,1.262,20.9,1.66,'#8d9b70');sph(1.256,20.79,1.66,.008,.11,.1,'#8d9b70');sph(1.256,20.6,1.45,.008,.07,.07,'#efe0c4');
-  /* side table F29 */
-  cyl(2.375,21.32,0,.5,.2,'#c99d62',4);cyl(2.375,21.32,.46,.5,.205,'#d3a96e',4);
-  cyl(2.3,21.4,.5,.56,.05,'#f3f0ea');cyl(2.3,21.4,.56,.86,.008,'#e8e4dc');
-  frus(2.3,21.4,.8,.98,.11,.07,'#fff3d8',6,1,18);
-  /* wardrobe F30 */
-  box(2.65,20.97,0,3.85,y1,2.2,'#c99d62',4);
-  [3.05,3.45].forEach(function(x){box(x-.004,20.955,.04,x+.004,20.97,2.16,'#8f6a3c');box(x-.05,20.94,.9,x-.038,20.955,1.45,'#bdb9ae');box(x+.038,20.94,.9,x+.05,20.955,1.45,'#bdb9ae');});
-  box(2.65,20.955,2.15,3.85,20.97,2.16,'#8f6a3c');
-  frus(3.0,21.25,2.2,2.4,.17,.19,'#b79763',5,1,16);
-  cyl(3.5,21.25,2.2,2.34,.08,'#c58c66');
-  [[3.5,21.25,2.45,.1],[3.43,21.2,2.4,.08],[3.57,21.3,2.42,.08],[3.5,21.15,2.38,.07]].forEach(function(p,i){sph(p[0],p[1],p[2],p[3],p[3],p[3]*1.1,['#5b8a49','#6f9a55','#4d7a3e','#5b8a49'][i]);});
-  [[3.62,21.05],[3.44,21.08],[3.56,21.03]].forEach(function(p,i){box(p[0]-.008,p[1]-.008,1.5+i*.15,p[0]+.008,p[1]+.008,2.3,'#5b8a49');sph(p[0],p[1],1.5+i*.15,.04,.03,.05,'#6f9a55');});
-  /* desk F09 */
-  box(3.325,19.32,.72,3.875,20.52,.75,'#c99d62',4);box(3.325,19.32,0,3.875,19.35,.72,'#cfa468',4);box(3.325,20.49,0,3.875,20.52,.72,'#cfa468',4);box(3.85,19.35,.3,3.875,20.49,.72,'#b48650');
-  box(3.5,19.45,.75,3.72,19.62,.79,'#d8c8a6');box(3.51,19.46,.79,3.7,19.6,.83,'#8d9b70');box(3.52,19.45,.83,3.69,19.6,.86,'#e5b88b');
-  cyl(3.6,20.2,.75,.86,.04,'#b79763',5);[['#d96b4c',-.01],['#5c8d63',.005],['#e7b94c',.0]].forEach(function(p,i){box(3.59+i*.012,20.19,.86,3.598+i*.012,20.2,.97+i*.02,p[0]);});
-  /* chair F31 */
-  box(2.88,19.62,.43,3.28,20.02,.46,'#8d9b70');box(2.85,19.62,.46,2.88,20.02,.88,'#8d9b70');
-  [[2.9,19.64],[3.25,19.64],[2.9,19.99],[3.25,19.99]].forEach(function(p){box(p[0]-.012,p[1]-.012,0,p[0]+.012,p[1]+.012,.43,'#c99d62')});
-  /* basket + toys */
-  frus(3.58,18.67,0,.4,.2,.23,'#b79763',5,1,18);
-  sph(3.58,18.67,.47,.11,.11,.11,'#f4f1ea');sph(3.52,18.64,.55,.025,.025,.025,'#33302c');sph(3.62,18.7,.55,.025,.025,.025,'#33302c');
-  sph(3.68,18.6,.5,.08,.07,.09,'#b9855a');sph(3.68,18.6,.62,.055,.055,.055,'#b9855a');sph(3.65,18.6,.67,.02,.02,.02,'#b9855a');sph(3.71,18.6,.67,.02,.02,.02,'#b9855a');
+  win('x',x1,1,19.32,20.52,1.1,2.1,{louver:true,sill:true,curtain:false});
+  
  }});
 
 /* ---------- WebGL ---------- */
@@ -305,7 +268,7 @@ var roomsEl=document.getElementById('rooms');
 function setRoom(i){cur=i;tween=null;zoom=1;yaw=ROOMS[i].yaw;pitch=ROOMS[i].pitch;
  Array.prototype.forEach.call(roomsEl.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
  document.getElementById('rname').textContent=ROOMS[i].name;document.getElementById('rdesc').textContent=ROOMS[i].desc;
- document.title=ROOMS[i].name+' · Tour 360 área íntima';
+ document.title=ROOMS[i].name+' · Tour 360 quarto de solteiro vazio';
  if(document.getElementById('photo').classList.contains('on'))showPhoto();
  render();}
 function wrap(a){a=a%360;if(a<0)a+=360;return a;}
@@ -330,7 +293,7 @@ window.addEventListener('keydown',function(e){
  else if(e.key==='Home'){document.getElementById('reset').click();}
 });
 /* photo */
-function showPhoto(){var r=ROOMS[cur];document.getElementById('pimg').src=PHOTOS[r.photo];document.getElementById('pcap').textContent=r.name+' (imagem de referência, não é a vista 360°)';document.getElementById('photo').classList.add('on');}
+function showPhoto(){var r=ROOMS[cur];document.getElementById('pimg').src=PHOTOS[r.photo];document.getElementById('pcap').textContent='Ambiente mobiliado (imagem ilustrativa de referência)';document.getElementById('photo').classList.add('on');}
 function hidePhoto(){document.getElementById('photo').classList.remove('on');cv.focus({preventScroll:true});}
 document.getElementById('seephoto').addEventListener('click',showPhoto);
 document.getElementById('pclose').addEventListener('click',hidePhoto);
@@ -380,6 +343,17 @@ window.__hsDraw=function(M,W,H,room){
     el.style.left=x+'px';el.style.top=y+'px';el.classList.add('on');
   });
 };
+})();
+</script>
+
+<script>
+/* Dentro do site: "Voltar à vista inicial" vira "Ver planta" (a planta abre no site, por cima da visita). */
+(function(){
+  if(!window.parent||window.parent===window) return;
+  var b=document.getElementById('reset')||document.getElementById('breset');
+  if(!b) return;
+  b.textContent='Ver planta';
+  b.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();window.parent.postMessage({type:'mirante-plan'},'*');},true);
 })();
 </script>
 </body>

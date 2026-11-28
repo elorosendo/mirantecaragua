@@ -106,19 +106,14 @@ window.SITE = {
      poster: base de imagem (<base>-800.webp e <base>-1600.webp).
      A primeira da lista é a visita em destaque. Lista vazia = seção oculta. */
   tours: [
-    {
-      id: "sala-cozinha",
-      room: "Sala e cozinha",
-      src: "tours/sala-cozinha.html",
-      poster: "assets/img/tour-sala-cozinha",
-      alt: "Vista 3D da cozinha integrada com bancada verde, banquetas e sala",
-      note: "Demonstração ilustrativa",
-    },
-    { id: "suite",           room: "Suíte",              src: "tours/suite.html",           poster: "assets/img/tour-suite",           alt: "Vista 3D da suíte com cama de casal, criados-mudos e guarda-roupa embutido",       note: "Demonstração ilustrativa" },
-    { id: "banheiro-suite",  room: "Banheiro da suíte",  src: "tours/banheiro-suite.html",  poster: "assets/img/tour-banheiro-suite",  alt: "Vista 3D do banheiro da suíte com box de vidro, vaso e bancada",                    note: "Demonstração ilustrativa" },
-    { id: "quarto-solteiro", room: "Quarto de solteiro", src: "tours/quarto-solteiro.html", poster: "assets/img/tour-quarto-solteiro", alt: "Vista 3D do quarto de solteiro com cama, guarda-roupa e mesa sob a janela",         note: "Demonstração ilustrativa" },
-    { id: "lavanderia",      room: "Lavanderia",         src: "tours/lavanderia.html",      poster: "assets/img/tour-lavanderia",      alt: "Vista 3D da lavanderia externa aberta junto à passagem lateral",                     note: "Demonstração ilustrativa" },
-    { id: "quintal",         room: "Quintal",            src: "tours/quintal.html",         poster: "assets/img/tour-quintal",         alt: "Vista 3D do quintal gramado com mesa e quatro cadeiras",                             note: "Demonstração ilustrativa" },
+    { id: "sala-cozinha",    room: "Sala e cozinha",     src: "tours/sala-cozinha.html",    poster: "assets/img/tour-sala-cozinha",    alt: "Vista 3D da sala e cozinha integradas, vazias, com o balcão de granito e frente verde",  note: "Demonstração ilustrativa" },
+    { id: "banheiro-social", room: "Banheiro social",    src: "tours/banheiro-social.html", poster: "assets/img/tour-banheiro-social", alt: "Vista 3D do banheiro social com bancada de granito, vaso e janela alta preta",          note: "Demonstração ilustrativa" },
+    { id: "suite",           room: "Suíte",              src: "tours/suite.html",           poster: "assets/img/tour-suite",           alt: "Vista 3D da suíte vazia, com janela preta",                                               note: "Demonstração ilustrativa" },
+    { id: "banheiro-suite",  room: "Banheiro da suíte",  src: "tours/banheiro-suite.html",  poster: "assets/img/tour-banheiro-suite",  alt: "Vista 3D do banheiro da suíte com bancada de granito e vaso",                             note: "Demonstração ilustrativa" },
+    { id: "quarto-solteiro", room: "Quarto de solteiro", src: "tours/quarto-solteiro.html", poster: "assets/img/tour-quarto-solteiro", alt: "Vista 3D do quarto de solteiro vazio, com janela preta",                                   note: "Demonstração ilustrativa" },
+    { id: "lavanderia",      room: "Lavanderia",         src: "tours/lavanderia.html",      poster: "assets/img/tour-lavanderia",      alt: "Vista 3D da lavanderia externa aberta, com tanque e a porta de serviço da cozinha",      note: "Demonstração ilustrativa" },
+    { id: "quintal",         room: "Quintal",            src: "tours/quintal.html",         poster: "assets/img/tour-quintal",         alt: "Vista 3D do quintal gramado, sem móveis",                                                 note: "Demonstração ilustrativa" },
+    { id: "garagem",         room: "Garagem",            src: "tours/garagem.html",         poster: "assets/img/tour-garagem",         alt: "Vista 3D da garagem descoberta com portão preto e faixas de concreto no gramado",         note: "Demonstração ilustrativa" },
   ],
 
   /* Planta simplificada aberta pelo botão "Ver planta" das visitas 360°.
