@@ -450,7 +450,7 @@ function render(){
  gl.uniform3f(sloc.uF,f[0],f[1],f[2]);gl.uniform3f(sloc.uR,rt[0],rt[1],rt[2]);gl.uniform3f(sloc.uU,u[0],u[1],u[2]);gl.uniform2f(sloc.uT,Math.tan(fv/2)*asp,Math.tan(fv/2));gl.uniform3f(sloc.uSunG,SUN[0],SUN[2],-SUN[1]);
  gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(sloc.aQ);
  gl.enable(gl.DEPTH_TEST);gl.useProgram(prog);
- gl.uniformMatrix4fv(loc.uVP,false,M);gl.uniform3f(loc.uEye,ex,ey,ez);gl.uniform3f(loc.uSun,SUN[0],SUN[1],SUN[2]);
+ gl.uniformMatrix4fv(loc.uVP,false,M);window.__hsDraw&&window.__hsDraw(M,W,Hh,r.id);gl.uniform3f(loc.uEye,ex,ey,ez);gl.uniform3f(loc.uSun,SUN[0],SUN[1],SUN[2]);
  gl.bindBuffer(gl.ARRAY_BUFFER,sceneBuf);var s44=44;
  gl.enableVertexAttribArray(loc.aP);gl.vertexAttribPointer(loc.aP,3,gl.FLOAT,false,s44,0);
  gl.enableVertexAttribArray(loc.aN);gl.vertexAttribPointer(loc.aN,3,gl.FLOAT,false,s44,12);
@@ -543,6 +543,46 @@ try{
 }catch(err){document.getElementById('nogl').style.display='flex';document.getElementById('nogl').textContent='Erro ao iniciar a visualização 3D: '+err.message;console.error(err);}
 setRoom(0);resize();
 window.__tour={setView:setView,state:function(){return {cur:cur,yaw:yaw,pitch:pitch}}};
+</script>
+
+<!-- setas para outros ambientes (site Estância Mirante) -->
+<style>
+.hs{position:fixed;left:0;top:0;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:6px;background:none!important;border:0;padding:0;color:#fbf7ec;cursor:pointer;z-index:6}
+.hs.on{display:flex}
+.hs__ring{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(251,247,236,.92);color:#2f2b27;box-shadow:0 0 0 6px rgba(251,247,236,.22),0 8px 20px rgba(0,0,0,.25);transition:transform .3s}
+.hs:hover .hs__ring{transform:scale(1.08)}
+.hs__ring svg{width:24px;height:24px}
+.hs__label{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(42,36,28,.82);border:1px solid rgba(233,223,201,.16);white-space:nowrap}
+body:has(#photo.on) .hs,body:has(#ref.on) .hs{display:none!important}
+</style>
+<script>
+(function(){
+var HS=[{"at": [3.47, 12.3, 1.0], "label": "Cozinha", "tour": "sala-cozinha"}, {"at": [4.95, 26.9, 1.0], "label": "Quintal", "tour": "quintal"}];
+var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var els=HS.map(function(h){
+  var b=document.createElement('button');b.type='button';b.className='hs';
+  b.innerHTML='<span class="hs__ring">'+ICON+'</span><span class="hs__label"></span>';
+  b.querySelector('.hs__label').textContent=h.label;b.setAttribute('aria-label','Ir para '+h.label);
+  b.addEventListener('click',function(){
+    if(window.parent&&window.parent!==window){window.parent.postMessage({type:'mirante-tour',id:h.tour},'*');}
+    else{location.href=h.tour+'.html';}
+  });
+  document.body.appendChild(b);return b;
+});
+// M: matriz de visão-projeção (coluna a coluna); mundo = [x, z, -y]
+window.__hsDraw=function(M,W,H,room){
+  HS.forEach(function(h,k){
+    var el=els[k];
+    if(h.room&&h.room!==room){el.classList.remove('on');return;}
+    var v=[h.at[0],h.at[2],-h.at[1],1],c=[0,0,0,0];
+    for(var j=0;j<4;j++){var s=0;for(var i=0;i<4;i++)s+=M[i*4+j]*v[i];c[j]=s;}
+    if(c[3]<=0.05){el.classList.remove('on');return;}
+    var x=(c[0]/c[3]+1)/2*W,y=(1-c[1]/c[3])/2*H;
+    if(x<40||x>W-40||y<70||y>H-150){el.classList.remove('on');return;}
+    el.style.left=x+'px';el.style.top=y+'px';el.classList.add('on');
+  });
+};
+})();
 </script>
 </body>
 </html>

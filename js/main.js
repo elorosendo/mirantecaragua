@@ -349,6 +349,13 @@
       } catch (e) { /* visita hospedada em outro domínio */ }
     }, { once: true });
   }
+  // setas dentro de uma visita pedem para abrir outro ambiente
+  window.addEventListener("message", (e) => {
+    const d = e.data;
+    if (!d || d.type !== "mirante-tour" || e.source !== tframe.contentWindow) return;
+    const t = tours.find((x) => x.id === d.id);
+    if (t) openTour(t);
+  });
   $(".tourbox__close").addEventListener("click", () => tourbox.close());
   tourbox.addEventListener("close", () => {
     tframe.src = "about:blank"; // libera a GPU no celular

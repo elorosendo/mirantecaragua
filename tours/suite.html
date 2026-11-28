@@ -291,7 +291,7 @@ function render(){
  var P=[t/asp,0,0,0, 0,t,0,0, 0,-0.16,(fa+n)/(n-fa),-1, 0,0,2*fa*n/(n-fa),0];
  var Vm=[rt[0],u[0],-f[0],0, rt[1],u[1],-f[1],0, rt[2],u[2],-f[2],0, tx,ty,tz,1];
  var M=new Float32Array(16);for(var i=0;i<4;i++)for(var j=0;j<4;j++){var s=0;for(var k=0;k<4;k++)s+=P[k*4+j]*Vm[i*4+k];M[i*4+j]=s;}
- gl.uniformMatrix4fv(loc.uVP,false,M);
+ gl.uniformMatrix4fv(loc.uVP,false,M);window.__hsDraw&&window.__hsDraw(M,W,Hh,r.id);
  placeHop(r,M);
  gl.uniform3f(loc.uMin,r.rect[0],0,-r.rect[3]);gl.uniform3f(loc.uMax,r.rect[2],r.H,-r.rect[1]);gl.uniform3f(loc.uEye,ex,ey,ez);
  var lp=[],lc=[];r.lights.forEach(function(l,li){var f=(li===4)?r.vl:1;lp.push(l[0],l[2],-l[1]);lc.push(l[3]*f,l[4]*f,l[5]*f);});
@@ -408,6 +408,46 @@ try{
 }catch(err){document.getElementById('nogl').style.display='flex';document.getElementById('nogl').textContent='Erro ao iniciar a visualização 3D: '+err.message;console.error(err);}
 setRoom(1);resize();
 window.__tour={setView:setView,setRoom:setRoom,toggleMap:toggleMap,state:function(){return {cur:cur,yaw:yaw,pitch:pitch}}};
+</script>
+
+<!-- setas para outros ambientes (site Estância Mirante) -->
+<style>
+.hs{position:fixed;left:0;top:0;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:6px;background:none!important;border:0;padding:0;color:#fbf7ec;cursor:pointer;z-index:6}
+.hs.on{display:flex}
+.hs__ring{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(251,247,236,.92);color:#2f2b27;box-shadow:0 0 0 6px rgba(251,247,236,.22),0 8px 20px rgba(0,0,0,.25);transition:transform .3s}
+.hs:hover .hs__ring{transform:scale(1.08)}
+.hs__ring svg{width:24px;height:24px}
+.hs__label{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(42,36,28,.82);border:1px solid rgba(233,223,201,.16);white-space:nowrap}
+body:has(#photo.on) .hs,body:has(#ref.on) .hs{display:none!important}
+</style>
+<script>
+(function(){
+var HS=[{"room": "entrada", "at": [1.6, 22.16, 1.1], "label": "Banheiro da suíte", "tour": "banheiro-suite"}, {"room": "entrada", "at": [0.62, 18.5, 1.45], "label": "Sala e cozinha", "tour": "sala-cozinha"}, {"room": "entrada", "at": [0.62, 20.3, 0.75], "label": "Quarto de solteiro", "tour": "quarto-solteiro"}];
+var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var els=HS.map(function(h){
+  var b=document.createElement('button');b.type='button';b.className='hs';
+  b.innerHTML='<span class="hs__ring">'+ICON+'</span><span class="hs__label"></span>';
+  b.querySelector('.hs__label').textContent=h.label;b.setAttribute('aria-label','Ir para '+h.label);
+  b.addEventListener('click',function(){
+    if(window.parent&&window.parent!==window){window.parent.postMessage({type:'mirante-tour',id:h.tour},'*');}
+    else{location.href=h.tour+'.html';}
+  });
+  document.body.appendChild(b);return b;
+});
+// M: matriz de visão-projeção (coluna a coluna); mundo = [x, z, -y]
+window.__hsDraw=function(M,W,H,room){
+  HS.forEach(function(h,k){
+    var el=els[k];
+    if(h.room&&h.room!==room){el.classList.remove('on');return;}
+    var v=[h.at[0],h.at[2],-h.at[1],1],c=[0,0,0,0];
+    for(var j=0;j<4;j++){var s=0;for(var i=0;i<4;i++)s+=M[i*4+j]*v[i];c[j]=s;}
+    if(c[3]<=0.05){el.classList.remove('on');return;}
+    var x=(c[0]/c[3]+1)/2*W,y=(1-c[1]/c[3])/2*H;
+    if(x<40||x>W-40||y<70||y>H-150){el.classList.remove('on');return;}
+    el.style.left=x+'px';el.style.top=y+'px';el.classList.add('on');
+  });
+};
+})();
 </script>
 </body>
 </html>

@@ -416,7 +416,7 @@ function render(){
   gl.disable(gl.DEPTH_TEST);gl.useProgram(PB);gl.uniform3fv(BL.uR,r);gl.uniform3fv(BL.uU,u);gl.uniform3fv(BL.uF,f);gl.uniform2f(BL.uT,Math.tan(fovy/2)*asp,Math.tan(fovy/2));
   gl.bindBuffer(gl.ARRAY_BUFFER,qb);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2);gl.drawArrays(gl.TRIANGLES,0,3);
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.useProgram(P);
-  gl.uniformMatrix4fv(UL.uVP,false,VP);gl.uniform3fv(UL.uCam,e);gl.uniform3fv(UL.uLP,LP);gl.uniform3fv(UL.uLC,LC);gl.uniform1fv(UL.uLR,LR);gl.uniform1i(UL.uTex,0);
+  gl.uniformMatrix4fv(UL.uVP,false,VP);window.__hsDraw&&window.__hsDraw(VP,W,Hh,'sala');gl.uniform3fv(UL.uCam,e);gl.uniform3fv(UL.uLP,LP);gl.uniform3fv(UL.uLC,LC);gl.uniform1fv(UL.uLR,LR);gl.uniform1i(UL.uTex,0);
   gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.enableVertexAttribArray(2);
   function draw(m){if(!m.n)return;gl.uniform1f(UL.uHasTex,m.tex?1:0);if(m.tex){gl.bindTexture(gl.TEXTURE_2D,TEX[m.tex])}
     gl.uniform3fv(UL.uCol,m.color);gl.uniform1f(UL.uScale,m.scale);gl.uniform1f(UL.uSpec,m.spec);gl.uniform1f(UL.uShin,m.shin);gl.uniform1f(UL.uEmis,m.emis);gl.uniform1f(UL.uAlpha,m.alpha);gl.uniform1f(UL.uRefl,m.refl);
@@ -467,6 +467,46 @@ setTimeout(function(){if(!st.used)document.getElementById('hint').style.opacity=
 setTimeout(function(){document.getElementById('hint').classList.add('off')},14000);
 resize();render();requestAnimationFrame(frame);
 window.__demo={state:st,plan:PLAN,setView:function(y,p){st.anim=null;st.yaw=st.tYaw=y;st.pitch=st.tPitch=p;dirty=true;render()},reset:resetView,hfov:function(){return hfovDeg}};
+})();
+</script>
+
+<!-- setas para outros ambientes (site Estância Mirante) -->
+<style>
+.hs{position:fixed;left:0;top:0;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:6px;background:none!important;border:0;padding:0;color:#fbf7ec;cursor:pointer;z-index:6}
+.hs.on{display:flex}
+.hs__ring{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(251,247,236,.92);color:#2f2b27;box-shadow:0 0 0 6px rgba(251,247,236,.22),0 8px 20px rgba(0,0,0,.25);transition:transform .3s}
+.hs:hover .hs__ring{transform:scale(1.08)}
+.hs__ring svg{width:24px;height:24px}
+.hs__label{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(42,36,28,.82);border:1px solid rgba(233,223,201,.16);white-space:nowrap}
+body:has(#photo.on) .hs,body:has(#ref.on) .hs{display:none!important}
+</style>
+<script>
+(function(){
+var HS=[{"at": [0.62, 13.2, 1.0], "label": "Quartos", "tour": "suite"}, {"at": [3.47, 12.3, 1.0], "label": "Lavanderia", "tour": "lavanderia"}];
+var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var els=HS.map(function(h){
+  var b=document.createElement('button');b.type='button';b.className='hs';
+  b.innerHTML='<span class="hs__ring">'+ICON+'</span><span class="hs__label"></span>';
+  b.querySelector('.hs__label').textContent=h.label;b.setAttribute('aria-label','Ir para '+h.label);
+  b.addEventListener('click',function(){
+    if(window.parent&&window.parent!==window){window.parent.postMessage({type:'mirante-tour',id:h.tour},'*');}
+    else{location.href=h.tour+'.html';}
+  });
+  document.body.appendChild(b);return b;
+});
+// M: matriz de visão-projeção (coluna a coluna); mundo = [x, z, -y]
+window.__hsDraw=function(M,W,H,room){
+  HS.forEach(function(h,k){
+    var el=els[k];
+    if(h.room&&h.room!==room){el.classList.remove('on');return;}
+    var v=[h.at[0],h.at[2],-h.at[1],1],c=[0,0,0,0];
+    for(var j=0;j<4;j++){var s=0;for(var i=0;i<4;i++)s+=M[i*4+j]*v[i];c[j]=s;}
+    if(c[3]<=0.05){el.classList.remove('on');return;}
+    var x=(c[0]/c[3]+1)/2*W,y=(1-c[1]/c[3])/2*H;
+    if(x<40||x>W-40||y<70||y>H-150){el.classList.remove('on');return;}
+    el.style.left=x+'px';el.style.top=y+'px';el.classList.add('on');
+  });
+};
 })();
 </script>
 </body>
